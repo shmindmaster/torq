@@ -1,0 +1,13 @@
+{
+  "_note": "Editable Maximo <-> SAP mapping. The real FAA appliance plant numbers must be confirmed in SE16N (T001K/T001W/T001L); edit 'plant' and 'sloc' here and nothing else changes.",
+  "organization": "EAGLENA",
+  "company_code": "1710",
+  "purch_org": "1710",
+  "pur_group": "001",
+  "shipping_point": "1710",
+  "storerooms": [
+    {"site": "BEDFORD", "storeroom": "CENTRAL",   "plant": "1710", "sloc": "171A"},
+    {"site": "BEDFORD", "storeroom": "SATELLITE", "plant": "1710", "sloc": "171B"},
+    {"site": "NASHUA",  "storeroom": "NASH-MAIN", "plant": "1720", "sloc": "172A"}
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "rebook_311",
+  "name": "Rebook after a transfer (311 put-away)",
+  "description": "After a transfer is received, the destination plant may keep the material in another storage location. The agent proposes a 311 inside that plant; it never auto-posts, so a person always approves (the Maintenance Manager for critical or high-value stock, otherwise the Storeroom Lead). Maximo already moved with the transfer, so only SAP is written.",
+  "version": 1,
+  "priority": 100,
+  "applies_to": {
+    "types": [
+      "rebook"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "trg_transfer",
+      "type": "trigger",
+      "label": "Transfer completed",
+      "kind": "transfer_completed",
+      "event": "Fulfilment pack of an executed transfer proposes a rebook"
+    },
+    {
+      "id": "det_rebook",
+      "type": "detect",
+      "label": "Put-away location exists",
+      "rule": "rebook_needed"
+    },
+    {
+      "id": "gate_value",
+      "type": "gate",
+      "label": "Value within approval threshold",
+      "kind": "value_threshold"
+    },
+    {
+      "id": "gate_critical",
+      "type": "gate",
+      "label": "Criticality not always-approve",
+      "kind": "criticality"
+    },
+    {
+      "id": "approve_manager",
+      "type": "approval",
+      "label": "Maintenance Manager approves",
+      "role": "maintenance_manager",
+      "sla_hours": 8
+    },
+    {
+      "id": "approve_lead",
+      "type": "approval",
+      "label": "Storeroom Lead approves",
+      "role": "storeroom_lead",
+      "sla_hours": 24
+    },
+    {
+      "id": "notify_rejected",
+      "type": "notify",
+      "label": "Draft: decision declined",
+      "mode": "draft",
+      "to_role": "maintenance_planner",
+      "template": "approval_rejected",
+      "status": "planned"
+    },
+    {
+      "id": "act_sap",
+      "type": "action",
+      "label": "SAP 311 storage-location transfer",
+      "action": "sap_311"
+    },
+    {
+      "id": "recon",
+      "type": "reconcile",
+      "label": "Reconcile SAP balances",
+      "systems": [
+        "SAP"
+      ],
+      "tolerance": 0
+    },
+    {
+      "id": "comp_sap",
+      "type": "compensation",
+      "label": "SAP 312 reverses the 311",
+      "compensates": "act_sap",
+      "mode": "automatic"
+    },
+    {
+      "id": "notify_done",
+      "type": "notify",
+      "label": "Draft: bin relabel after rebook",
+      "mode": "draft",
+      "to_role": "storeroom_lead",
+      "template": "rebook_completed",
+      "status": "planned"
+    },
+    {
+      "id": "notify_failed",
+      "type": "notify",
+      "label": "Draft: execution failed and reversed",
+      "mode": "draft",
+      "to_role": "maintenance_manager",
+      "template": "execution_failed",
+      "status": "planned"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trg_transfer",
+      "to": "det_rebook",
+      "condition": "always"
+    },
+    {
+      "from": "det_rebook",
+      "to": "gate_value",
+      "condition": "match"
+    },
+    {
+      "from": "gate_value",
+      "to": "gate_critical",
+      "condition": "pass"
+    },
+    {
+      "from": "gate_value",
+      "to": "approve_manager",
+      "condition": "fail"
+    },
+    {
+      "from": "gate_critical",
+      "to": "approve_lead",
+      "condition": "pass"
+    },
+    {
+      "from": "gate_critical",
+      "to": "approve_manager",
+      "condition": "fail"
+    },
+    {
+      "from": "approve_manager",
+      "to": "act_sap",
+      "condition": "approved"
+    },
+    {
+      "from": "approve_manager",
+      "to": "notify_rejected",
+      "condition": "rejected"
+    },
+    {
+      "from": "approve_lead",
+      "to": "act_sap",
+      "condition": "approved"
+    },
+    {
+      "from": "approve_lead",
+      "to": "notify_rejected",
+      "condition": "rejected"
+    },
+    {
+      "from": "act_sap",
+      "to": "recon",
+      "condition": "success"
+    },
+    {
+      "from": "act_sap",
+      "to": "comp_sap",
+      "condition": "failure"
+    },
+    {
+      "from": "recon",
+      "to": "notify_done",
+      "condition": "match"
+    },
+    {
+      "from": "recon",
+      "to": "comp_sap",
+      "condition": "mismatch"
+    },
+    {
+      "from": "comp_sap",
+      "to": "notify_failed",
+      "condition": "always"
+    }
+  ]
+}

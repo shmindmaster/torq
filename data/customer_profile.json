@@ -1,0 +1,36 @@
+{
+  "_note": "Single source of truth for the fictional customer used by the synthetic data, the console, notifications, delivery notes, labels and the audit trail. Ostrander Specialty Chemicals is fictional, as are its people, plants and street addresses (example domain, no real company or person). SAP and Maximo identifiers (plants 1710/1720, storage locations, Maximo sites and storerooms) are unchanged; the names below are display names.",
+  "customer": {"name": "Ostrander Specialty Chemicals, Inc.", "short": "Ostrander", "business": "coatings resins and adhesives", "hq": "Houston, TX", "email_domain": "ostrander-chem.example"},
+  "plants": {
+    "1710": {"name": "Pasadena Works", "site": "BEDFORD", "city": "Pasadena", "state": "TX", "street": "2200 Bayway Industrial Drive", "zip": "77507", "note": "on the Houston Ship Channel",
+             "slocs": {"171A": "Main Stores", "171B": "Unit 2 Satellite Crib"}},
+    "1720": {"name": "Geismar Works", "site": "NASHUA", "city": "Geismar", "state": "LA", "street": "8800 River Road Industrial Parkway", "zip": "70734", "note": "on the Mississippi River",
+             "slocs": {"172A": "Main Stores"}}
+  },
+  "people": [
+    {"id": "dwhitfield", "name": "Dana Whitfield", "role": "maintenance_planner", "title": "Maintenance Planner", "site": "NASHUA", "plant": "1720"},
+    {"id": "lortega", "name": "Luis Ortega", "role": "storeroom_lead", "title": "Storeroom Lead", "site": "BEDFORD", "plant": "1710"},
+    {"id": "praman", "name": "Priya Raman", "role": "reliability_engineer", "title": "Reliability Engineer", "site": "BEDFORD", "plant": "1710"},
+    {"id": "mbell", "name": "Marcus Bell", "role": "maintenance_manager", "title": "Maintenance Manager", "site": "BEDFORD", "plant": "1710"},
+    {"id": "echo", "name": "Elaine Cho", "role": "plant_controller", "title": "Plant Controller", "site": "BEDFORD", "plant": "1710"},
+    {"id": "tbrennan", "name": "Tom Brennan", "role": "master_data_steward", "title": "Master Data Steward", "site": "BEDFORD", "plant": "1710"},
+    {"id": "kdoyle", "name": "Kevin Doyle", "role": "buyer", "title": "Buyer", "site": "BEDFORD", "plant": "1710"}
+  ],
+  "approvers": {"critical": "maintenance_manager", "over_threshold": "maintenance_manager", "merge": "master_data_steward", "requisition": "buyer", "drift": "plant_controller", "default": "storeroom_lead"},
+  "crews": {"BEDFORD": ["Mechanical Crew A", "Rotating Equipment", "E&I Crew"], "NASHUA": ["Mechanical Crew B", "E&I Crew", "Outage Crew"]},
+  "assets": [
+    {"tag": "P-207A", "description": "Reactor Feed Pump", "unit": "Unit 2", "site": "NASHUA", "criticality": "A"},
+    {"tag": "R-3", "description": "Reactor Control PLC Rack", "unit": "Unit 3", "site": "NASHUA", "criticality": "A"},
+    {"tag": "D-110", "description": "Resin Dryer", "unit": "Unit 2", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "CV-14", "description": "Bagging Conveyor", "unit": "Packaging", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "K-301", "description": "Instrument Air Compressor", "unit": "Utilities", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "AG-12", "description": "Kettle Agitator Gearbox", "unit": "Unit 2", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "P-118", "description": "Resin Transfer Pump", "unit": "Unit 1", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "P-121", "description": "Solvent Recovery Pump", "unit": "Unit 1", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "CT-4", "description": "Cooling Tower Fan Drives", "unit": "Utilities", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "HPU-9", "description": "Press Hydraulic Power Unit", "unit": "Packaging", "site": "BEDFORD", "criticality": "B"},
+    {"tag": "CV-15", "description": "Drum Filling Conveyor", "unit": "Packaging", "site": "BEDFORD", "criticality": "C"},
+    {"tag": "P-310", "description": "Adhesive Metering Pump", "unit": "Unit 3", "site": "NASHUA", "criticality": "B"},
+    {"tag": "F-22", "description": "Thermal Oxidizer Fan", "unit": "Utilities", "site": "NASHUA", "criticality": "B"}
+  ]
+}

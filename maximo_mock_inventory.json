@@ -1,0 +1,18 @@
+{
+  "_note": "Synthetic data shaped like Maximo Manage MXAPIINVENTORY (lean=1) with child invbalances. Confirm field names against /maximo/api/os/mxapiinventory on the trial.",
+  "member": [
+    {"itemnum": "BRG-6205", "description": "Ball bearing 6205-2RS", "siteid": "BEDFORD", "orgid": "EAGLENA", "location": "CENTRAL", "status": "ACTIVE",
+     "issueunit": "EA", "minlevel": 4, "maxlevel": 20, "orderqty": 6, "curbaltotal": 18, "reservedqty": 2, "avblbalance": 16,
+     "invbalances": [{"binnum": "A-01", "lotnum": "", "conditioncode": "NEW", "curbal": 18}]},
+    {"itemnum": "BRG-6205", "description": "Ball bearing 6205-2RS", "siteid": "BEDFORD", "orgid": "EAGLENA", "location": "SATELLITE", "status": "ACTIVE",
+     "issueunit": "EA", "minlevel": 4, "maxlevel": 12, "orderqty": 4, "curbaltotal": 1, "reservedqty": 0, "avblbalance": 1,
+     "invbalances": [{"binnum": "B-07", "lotnum": "", "conditioncode": "NEW", "curbal": 1}]},
+    {"itemnum": "SEAL-KIT-77", "description": "Pump seal kit", "siteid": "BEDFORD", "orgid": "EAGLENA", "location": "CENTRAL", "status": "ACTIVE",
+     "issueunit": "EA", "minlevel": 2, "maxlevel": 6, "orderqty": 2, "curbaltotal": 3, "reservedqty": 2, "avblbalance": 1,
+     "invbalances": [{"binnum": "C-02", "lotnum": "", "conditioncode": "NEW", "curbal": 3}]},
+    {"itemnum": "SEAL-KIT-77", "description": "Pump seal kit", "siteid": "BEDFORD", "orgid": "EAGLENA", "location": "SATELLITE", "status": "ACTIVE",
+     "issueunit": "EA", "minlevel": 2, "maxlevel": 4, "orderqty": 2, "curbaltotal": 0, "reservedqty": 0, "avblbalance": 0,
+     "invbalances": []}
+  ],
+  "responseInfo": {"totalCount": 4, "pagenum": 1}
+}

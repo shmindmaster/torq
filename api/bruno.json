@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Torq integration calls (loopback mocks)",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

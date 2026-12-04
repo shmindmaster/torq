@@ -1,0 +1,4473 @@
+{
+ "items": [
+  {
+   "itemnum": "BRG-6205",
+   "description": "BRG 6205 2RS SKF FEED PUMP",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "SKF",
+     "modelnum": "6205-2RSH"
+    }
+   ]
+  },
+  {
+   "itemnum": "SEAL-3300",
+   "description": "SEAL MECH JC T21 1.75 (CRITICAL) P207A",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "SEAL",
+   "commodity": "31181700",
+   "itemmfr": [
+    {
+     "manufacturer": "John Crane",
+     "modelnum": "T21-1.750"
+    }
+   ]
+  },
+  {
+   "itemnum": "BLT-B68",
+   "description": "V BELT B68 GATES",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BELT",
+   "commodity": "31151500",
+   "itemmfr": [
+    {
+     "manufacturer": "Gates",
+     "modelnum": "B68"
+    }
+   ]
+  },
+  {
+   "itemnum": "IMP-PMP-4X3",
+   "description": "IMPELLER 4X3-13 CF8M GOULDS 3196",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "IMPELLER",
+   "commodity": "40151600",
+   "itemmfr": [
+    {
+     "manufacturer": "Goulds",
+     "modelnum": "4X3-13-IMP"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6310",
+   "description": "BRG 6310-2RS",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "SKF",
+     "modelnum": "6310-2RS1"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6310-SKF",
+   "description": "SKF DEEP GROOVE BALL BEARING 50X110X27 SEALED",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "SKF",
+     "modelnum": "6310 2RS1"
+    }
+   ]
+  },
+  {
+   "itemnum": "PLC-1756-IB16",
+   "description": "ALLEN BRADLEY 1756 IB16 INPUT MOD",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "PLC CARD",
+   "commodity": "32101600",
+   "itemmfr": [
+    {
+     "manufacturer": "Allen-Bradley",
+     "modelnum": "1756-IB16"
+    }
+   ]
+  },
+  {
+   "itemnum": "VFD-ACS580-15",
+   "description": "ABB VFD 15HP 480V ACS580",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "VFD",
+   "commodity": "39121000",
+   "itemmfr": [
+    {
+     "manufacturer": "ABB",
+     "modelnum": "ACS580-01-033A-4"
+    }
+   ]
+  },
+  {
+   "itemnum": "GSK-SPW-150",
+   "description": "GASKET SPIRAL 1.5 150# 316",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "GASKET",
+   "commodity": "31181500",
+   "itemmfr": [
+    {
+     "manufacturer": "Flexitallic",
+     "modelnum": "CG-1.5-150-316"
+    }
+   ]
+  },
+  {
+   "itemnum": "FLT-HYD-10M",
+   "description": "HYD FILTER ELEMENT 10U PARKER",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "FILTER",
+   "commodity": "40161500",
+   "itemmfr": [
+    {
+     "manufacturer": "Parker",
+     "modelnum": "937400"
+    }
+   ]
+  },
+  {
+   "itemnum": "VLV-BALL-2",
+   "description": "BALL VLV 2IN SS 600#",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "VALVE",
+   "commodity": "40141600",
+   "itemmfr": [
+    {
+     "manufacturer": "Apollo",
+     "modelnum": "76-104-01"
+    }
+   ]
+  },
+  {
+   "itemnum": "PLC-AI-8",
+   "description": "AB 1769 IF8 L ANALOG IN OLD",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "PLC CARD",
+   "commodity": "32101600",
+   "itemmfr": [
+    {
+     "manufacturer": "Allen-Bradley",
+     "modelnum": "1769-IF8-L"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6205-B",
+   "description": "SKF 6205 2RS1 DEEP GROOVE BALL BEARING 25X52X15 SEALED",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "S.K.F.",
+     "modelnum": "6205 2RS1"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6205-FAG",
+   "description": "FAG 6205 BEARING DEEP GROOVE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "FAG",
+     "modelnum": "6205-2RSR"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6205-NSK",
+   "description": "NSK BALL BEARING 25X52X15",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "NSK Ltd.",
+     "modelnum": "6205DDU"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6205-GEN",
+   "description": "BEARING 25X52X15 2RS",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "",
+     "modelnum": ""
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6204",
+   "description": "BEARING 6204 2RS",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "SKF",
+     "modelnum": "6204-2RSH"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6206",
+   "description": "6206-2RS BRG SKF",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "SKF",
+     "modelnum": "6206-2RSH"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-6305",
+   "description": "BRG 6305 2RS",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "SKF",
+     "modelnum": "6305-2RSH"
+    }
+   ]
+  },
+  {
+   "itemnum": "BRG-22210",
+   "description": "SPHERICAL ROLLER BRG 22210E",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BEARING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "SKF",
+     "modelnum": "22210 E"
+    }
+   ]
+  },
+  {
+   "itemnum": "SEAL-OIL-35",
+   "description": "OIL SEAL 35X52X7 NATL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "SEAL",
+   "commodity": "31181700",
+   "itemmfr": [
+    {
+     "manufacturer": "National",
+     "modelnum": "TC-35527"
+    }
+   ]
+  },
+  {
+   "itemnum": "SEAL-3310",
+   "description": "MECH SEAL JC T21 2.0 PUMP",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "SEAL",
+   "commodity": "31181700",
+   "itemmfr": [
+    {
+     "manufacturer": "John Crane",
+     "modelnum": "T21-2.000"
+    }
+   ]
+  },
+  {
+   "itemnum": "GSK-RF-300",
+   "description": "GASKET RF 3 300#",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "GASKET",
+   "commodity": "31181500",
+   "itemmfr": [
+    {
+     "manufacturer": "Garlock",
+     "modelnum": "3000-3-300"
+    }
+   ]
+  },
+  {
+   "itemnum": "GSK-OR-KIT",
+   "description": "O RING KIT BUNA 382",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "GASKET",
+   "commodity": "31181500",
+   "itemmfr": [
+    {
+     "manufacturer": "Parker",
+     "modelnum": "ORK-382N"
+    }
+   ]
+  },
+  {
+   "itemnum": "VFD-ACS580-5",
+   "description": "ABB ACS580 5HP",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "VFD",
+   "commodity": "39121000",
+   "itemmfr": [
+    {
+     "manufacturer": "ABB",
+     "modelnum": "ACS580-01-09A5-4"
+    }
+   ]
+  },
+  {
+   "itemnum": "VFD-PF525-10",
+   "description": "POWERFLEX 525 10HP AB",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "VFD",
+   "commodity": "39121000",
+   "itemmfr": [
+    {
+     "manufacturer": "Allen-Bradley",
+     "modelnum": "25B-D017N104"
+    }
+   ]
+  },
+  {
+   "itemnum": "MTR-5HP-1800",
+   "description": "MOTOR 5HP 1800 184T TEFC BALDOR",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "MOTOR",
+   "commodity": "26101100",
+   "itemmfr": [
+    {
+     "manufacturer": "Baldor",
+     "modelnum": "EM3615T"
+    }
+   ]
+  },
+  {
+   "itemnum": "MTR-10HP-1800",
+   "description": "MOTOR 10HP 215T TEFC",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "MOTOR",
+   "commodity": "26101100",
+   "itemmfr": [
+    {
+     "manufacturer": "Baldor",
+     "modelnum": "EM3774T"
+    }
+   ]
+  },
+  {
+   "itemnum": "MTR-1HP-1800",
+   "description": "WEG 1HP MOTOR 143T",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "MOTOR",
+   "commodity": "26101100",
+   "itemmfr": [
+    {
+     "manufacturer": "WEG",
+     "modelnum": "00118ET3E143T"
+    }
+   ]
+  },
+  {
+   "itemnum": "IMP-PMP-3X2",
+   "description": "IMPELLER 3X2-10 DURCO CF8M",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "IMPELLER",
+   "commodity": "40151600",
+   "itemmfr": [
+    {
+     "manufacturer": "Flowserve",
+     "modelnum": "MK3-3X2-10-IMP"
+    }
+   ]
+  },
+  {
+   "itemnum": "VLV-CHK-2",
+   "description": "CHECK VLV 2 SWING APOLLO",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "VALVE",
+   "commodity": "40141600",
+   "itemmfr": [
+    {
+     "manufacturer": "Apollo",
+     "modelnum": "61-104-01"
+    }
+   ]
+  },
+  {
+   "itemnum": "VLV-GATE-3",
+   "description": "GATE VALVE 3IN 150 CS CRANE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "VALVE",
+   "commodity": "40141600",
+   "itemmfr": [
+    {
+     "manufacturer": "Crane",
+     "modelnum": "465.5-3"
+    }
+   ]
+  },
+  {
+   "itemnum": "VLV-SOL-24",
+   "description": "SOL VALVE 24VDC 1/2 FESTO",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "VALVE",
+   "commodity": "40141600",
+   "itemmfr": [
+    {
+     "manufacturer": "Festo",
+     "modelnum": "VUVG-L14-M52-MT-G18-1P3"
+    }
+   ]
+  },
+  {
+   "itemnum": "FLT-AIR-220",
+   "description": "AIR FILTER ELEMENT 220CFM",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "FILTER",
+   "commodity": "40161500",
+   "itemmfr": [
+    {
+     "manufacturer": "Donaldson",
+     "modelnum": "P181064"
+    }
+   ]
+  },
+  {
+   "itemnum": "FLT-OIL-LF",
+   "description": "LUBE OIL FILTER BALDWIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "FILTER",
+   "commodity": "40161500",
+   "itemmfr": [
+    {
+     "manufacturer": "Baldwin",
+     "modelnum": "BT8328"
+    }
+   ]
+  },
+  {
+   "itemnum": "BLT-A42",
+   "description": "V-BELT A42",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BELT",
+   "commodity": "31151500",
+   "itemmfr": [
+    {
+     "manufacturer": "Gates",
+     "modelnum": "A42"
+    }
+   ]
+  },
+  {
+   "itemnum": "BLT-SYNC-8M",
+   "description": "SYNC BELT 8M 1200 30MM GATES",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "BELT",
+   "commodity": "31151500",
+   "itemmfr": [
+    {
+     "manufacturer": "Gates",
+     "modelnum": "8MGT-1200-30"
+    }
+   ]
+  },
+  {
+   "itemnum": "PLC-1756-OB16",
+   "description": "ALLEN-BRADLEY 1756-OB16E OUTPUT",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "PLC CARD",
+   "commodity": "32101600",
+   "itemmfr": [
+    {
+     "manufacturer": "Allen-Bradley",
+     "modelnum": "1756-OB16E"
+    }
+   ]
+  },
+  {
+   "itemnum": "PLC-1769-IQ16",
+   "description": "AB 1769-IQ16 INPUT",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "PLC CARD",
+   "commodity": "32101600",
+   "itemmfr": [
+    {
+     "manufacturer": "Allen-Bradley",
+     "modelnum": "1769-IQ16"
+    }
+   ]
+  },
+  {
+   "itemnum": "PLC-PS-24",
+   "description": "PHOENIX PWR SUPPLY 24V 5A",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "PLC CARD",
+   "commodity": "39121000",
+   "itemmfr": [
+    {
+     "manufacturer": "Phoenix Contact",
+     "modelnum": "2866763"
+    }
+   ]
+  },
+  {
+   "itemnum": "COUP-GRID-1060",
+   "description": "FALK GRID COUPLING 1060T",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "COUPLING",
+   "commodity": "31171500",
+   "itemmfr": [
+    {
+     "manufacturer": "Falk",
+     "modelnum": "1060T10"
+    }
+   ]
+  },
+  {
+   "itemnum": "SNS-PROX-M18",
+   "description": "PROX SENSOR M18 TURCK",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "SENSOR",
+   "commodity": "41110000",
+   "itemmfr": [
+    {
+     "manufacturer": "Turck",
+     "modelnum": "BI5-M18-AP6X"
+    }
+   ]
+  },
+  {
+   "itemnum": "FUS-30A",
+   "description": "FUSE 30A CLASS J BUSS",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "ELECTRICAL",
+   "commodity": "39121000",
+   "itemmfr": [
+    {
+     "manufacturer": "Bussmann",
+     "modelnum": "JJS-30"
+    }
+   ]
+  },
+  {
+   "itemnum": "CON-3P-40A",
+   "description": "SIEMENS CONTACTOR 3P 40A 24VDC",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "orderunit": "EA",
+   "itemtype": "ITEM",
+   "rotating": false,
+   "lottype": "NOLOT",
+   "commoditygroup": "ELECTRICAL",
+   "commodity": "39121000",
+   "itemmfr": [
+    {
+     "manufacturer": "Siemens",
+     "modelnum": "3RT2026-1BB40"
+    }
+   ]
+  }
+ ],
+ "inventory": [
+  {
+   "inventoryid": 1001,
+   "itemnum": "BLT-A42",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 14,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 9.28,
+   "lastcost": 9.28,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-10-18T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-39",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 9
+    }
+   ]
+  },
+  {
+   "inventoryid": 1002,
+   "itemnum": "BLT-A42",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 10,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 9.28,
+   "lastcost": 9.28,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-13T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-39",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1003,
+   "itemnum": "BLT-B68",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 16,
+   "sstock": 2,
+   "orderqty": 6,
+   "deliverytime": 4,
+   "abctype": "B",
+   "avgcost": 22.0,
+   "lastcost": 22.0,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-11T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-08",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 14
+    }
+   ]
+  },
+  {
+   "inventoryid": 1004,
+   "itemnum": "BLT-B68",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 10,
+   "sstock": 1,
+   "orderqty": 4,
+   "deliverytime": 4,
+   "abctype": "B",
+   "avgcost": 22.0,
+   "lastcost": 22.0,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-04T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-08",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 5
+    }
+   ]
+  },
+  {
+   "inventoryid": 1005,
+   "itemnum": "BLT-B68",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 12,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 4,
+   "abctype": "B",
+   "avgcost": 22.0,
+   "lastcost": 22.0,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-27T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-08",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1006,
+   "itemnum": "BLT-SYNC-8M",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 17,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 7,
+   "abctype": "B",
+   "avgcost": 73.84,
+   "lastcost": 73.84,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-07",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 12
+    }
+   ]
+  },
+  {
+   "inventoryid": 1007,
+   "itemnum": "BLT-SYNC-8M",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 12,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 7,
+   "abctype": "B",
+   "avgcost": 73.84,
+   "lastcost": 73.84,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-09T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-07",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1008,
+   "itemnum": "BLT-SYNC-8M",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 10,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 7,
+   "abctype": "B",
+   "avgcost": 73.84,
+   "lastcost": 73.84,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-23T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-07",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1009,
+   "itemnum": "BRG-22210",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 15,
+   "sstock": 1,
+   "orderqty": 6,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 90.26,
+   "lastcost": 90.26,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-08-04T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-32",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1010,
+   "itemnum": "BRG-22210",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 0,
+   "maxlevel": 3,
+   "sstock": 0,
+   "orderqty": 1,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 90.26,
+   "lastcost": 90.26,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2024-11-02T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-32",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1011,
+   "itemnum": "BRG-22210",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 12,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 90.26,
+   "lastcost": 90.26,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-15T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-32",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1012,
+   "itemnum": "BRG-6204",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 14,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 11.34,
+   "lastcost": 11.34,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-10-25T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-29",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 12
+    }
+   ]
+  },
+  {
+   "inventoryid": 1013,
+   "itemnum": "BRG-6204",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 17,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 11.34,
+   "lastcost": 11.34,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-29",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1014,
+   "itemnum": "BRG-6204",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 12,
+   "sstock": 2,
+   "orderqty": 2,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 11.34,
+   "lastcost": 11.34,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-10-13T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-29",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1015,
+   "itemnum": "BRG-6205",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 20,
+   "sstock": 2,
+   "orderqty": 6,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 14.2,
+   "lastcost": 14.2,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-10T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-30",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 18
+    }
+   ]
+  },
+  {
+   "inventoryid": 1016,
+   "itemnum": "BRG-6205",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 10,
+   "sstock": 1,
+   "orderqty": 4,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 14.2,
+   "lastcost": 14.2,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-03T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-30",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1017,
+   "itemnum": "BRG-6205",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 12,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 14.2,
+   "lastcost": 14.2,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-19T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-30",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 1
+    }
+   ]
+  },
+  {
+   "inventoryid": 1018,
+   "itemnum": "BRG-6205-B",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 8,
+   "sstock": 1,
+   "orderqty": 4,
+   "deliverytime": 6,
+   "abctype": "B",
+   "avgcost": 13.9,
+   "lastcost": 13.9,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-22T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-21",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 4
+    }
+   ]
+  },
+  {
+   "inventoryid": 1019,
+   "itemnum": "BRG-6205-FAG",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 8,
+   "sstock": 1,
+   "orderqty": 4,
+   "deliverytime": 12,
+   "abctype": "B",
+   "avgcost": 15.8,
+   "lastcost": 15.8,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-01",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1020,
+   "itemnum": "BRG-6205-FAG",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 12,
+   "abctype": "B",
+   "avgcost": 15.8,
+   "lastcost": 15.8,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-08-02T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-01",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 2
+    }
+   ]
+  },
+  {
+   "inventoryid": 1021,
+   "itemnum": "BRG-6205-GEN",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 7,
+   "abctype": "B",
+   "avgcost": 12.0,
+   "lastcost": 12.0,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-06-24T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-13",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1022,
+   "itemnum": "BRG-6205-NSK",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 10,
+   "abctype": "B",
+   "avgcost": 13.2,
+   "lastcost": 13.2,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-08-21T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-31",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 2
+    }
+   ]
+  },
+  {
+   "inventoryid": 1023,
+   "itemnum": "BRG-6206",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 17,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 15.93,
+   "lastcost": 15.93,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-09T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-31",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 13
+    }
+   ]
+  },
+  {
+   "inventoryid": 1024,
+   "itemnum": "BRG-6206",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 16,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 15.93,
+   "lastcost": 15.93,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-22T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-31",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1025,
+   "itemnum": "BRG-6206",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 17,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 15.93,
+   "lastcost": 15.93,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-25T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-31",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1026,
+   "itemnum": "BRG-6305",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 13,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 22.65,
+   "lastcost": 22.65,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-26T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-31",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 10
+    }
+   ]
+  },
+  {
+   "inventoryid": 1027,
+   "itemnum": "BRG-6305",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 16,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 5,
+   "abctype": "B",
+   "avgcost": 22.65,
+   "lastcost": 22.65,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-10-17T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-31",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1028,
+   "itemnum": "BRG-6310",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 12,
+   "sstock": 1,
+   "orderqty": 4,
+   "deliverytime": 6,
+   "abctype": "B",
+   "avgcost": 38.0,
+   "lastcost": 38.0,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-22T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-27",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 10
+    }
+   ]
+  },
+  {
+   "inventoryid": 1029,
+   "itemnum": "BRG-6310",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 6,
+   "abctype": "B",
+   "avgcost": 38.0,
+   "lastcost": 38.0,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-24T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-27",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1030,
+   "itemnum": "BRG-6310-SKF",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 8,
+   "sstock": 1,
+   "orderqty": 4,
+   "deliverytime": 9,
+   "abctype": "B",
+   "avgcost": 41.5,
+   "lastcost": 41.5,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-18T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 14
+    }
+   ]
+  },
+  {
+   "inventoryid": 1031,
+   "itemnum": "BRG-6310-SKF",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 9,
+   "abctype": "B",
+   "avgcost": 41.5,
+   "lastcost": 41.5,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-06T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1032,
+   "itemnum": "CON-3P-40A",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 16,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 8,
+   "abctype": "B",
+   "avgcost": 95.64,
+   "lastcost": 95.64,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-17T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-11",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 14
+    }
+   ]
+  },
+  {
+   "inventoryid": 1033,
+   "itemnum": "CON-3P-40A",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 17,
+   "sstock": 2,
+   "orderqty": 3,
+   "deliverytime": 8,
+   "abctype": "B",
+   "avgcost": 95.64,
+   "lastcost": 95.64,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-11",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1034,
+   "itemnum": "CON-3P-40A",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 18,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 8,
+   "abctype": "B",
+   "avgcost": 95.64,
+   "lastcost": 95.64,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-10-20T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-11",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1035,
+   "itemnum": "COUP-GRID-1060",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 13,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 12,
+   "abctype": "B",
+   "avgcost": 145.68,
+   "lastcost": 145.68,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-17T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-15",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1036,
+   "itemnum": "COUP-GRID-1060",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 10,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 12,
+   "abctype": "B",
+   "avgcost": 145.68,
+   "lastcost": 145.68,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-15",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1037,
+   "itemnum": "COUP-GRID-1060",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 15,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 12,
+   "abctype": "B",
+   "avgcost": 145.68,
+   "lastcost": 145.68,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-07T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-15",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 14
+    }
+   ]
+  },
+  {
+   "inventoryid": 1038,
+   "itemnum": "FLT-AIR-220",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 13,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 38.65,
+   "lastcost": 38.65,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-09",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1039,
+   "itemnum": "FLT-AIR-220",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 16,
+   "sstock": 2,
+   "orderqty": 2,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 38.65,
+   "lastcost": 38.65,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-10-26T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-09",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1040,
+   "itemnum": "FLT-HYD-10M",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 12,
+   "sstock": 1,
+   "orderqty": 6,
+   "deliverytime": 10,
+   "abctype": "B",
+   "avgcost": 62.0,
+   "lastcost": 62.0,
+   "vendor": "Parker Hannifin",
+   "lastissuedate": "2026-11-10T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-04",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 12
+    }
+   ]
+  },
+  {
+   "inventoryid": 1041,
+   "itemnum": "FLT-HYD-10M",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 8,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 10,
+   "abctype": "B",
+   "avgcost": 62.0,
+   "lastcost": 62.0,
+   "vendor": "Parker Hannifin",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-04",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1042,
+   "itemnum": "FLT-OIL-LF",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 16,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 18.13,
+   "lastcost": 18.13,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-15",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1043,
+   "itemnum": "FLT-OIL-LF",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 17,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 18.13,
+   "lastcost": 18.13,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-14T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-15",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1044,
+   "itemnum": "FLT-OIL-LF",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 19,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 18.13,
+   "lastcost": 18.13,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-24T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-15",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1045,
+   "itemnum": "FUS-30A",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 12,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 11.84,
+   "lastcost": 11.84,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-10-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-08",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 9
+    }
+   ]
+  },
+  {
+   "inventoryid": 1046,
+   "itemnum": "FUS-30A",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 16,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 11.84,
+   "lastcost": 11.84,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-12T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-08",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1047,
+   "itemnum": "FUS-30A",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 13,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 11.84,
+   "lastcost": 11.84,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-21T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-08",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 10
+    }
+   ]
+  },
+  {
+   "inventoryid": 1048,
+   "itemnum": "GSK-OR-KIT",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 12,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 6,
+   "abctype": "C",
+   "avgcost": 44.74,
+   "lastcost": 44.74,
+   "vendor": "Parker Hannifin",
+   "lastissuedate": "2026-10-03T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-33",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 10
+    }
+   ]
+  },
+  {
+   "inventoryid": 1049,
+   "itemnum": "GSK-OR-KIT",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 12,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 6,
+   "abctype": "C",
+   "avgcost": 44.74,
+   "lastcost": 44.74,
+   "vendor": "Parker Hannifin",
+   "lastissuedate": "2026-11-26T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-33",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1050,
+   "itemnum": "GSK-OR-KIT",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 11,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 6,
+   "abctype": "C",
+   "avgcost": 44.74,
+   "lastcost": 44.74,
+   "vendor": "Parker Hannifin",
+   "lastissuedate": "2026-11-15T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-33",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 10
+    }
+   ]
+  },
+  {
+   "inventoryid": 1051,
+   "itemnum": "GSK-RF-300",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 11,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 3.02,
+   "lastcost": 3.02,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-12T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-19",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1052,
+   "itemnum": "GSK-RF-300",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 16,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 3.02,
+   "lastcost": 3.02,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-18T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-19",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 9
+    }
+   ]
+  },
+  {
+   "inventoryid": 1053,
+   "itemnum": "GSK-RF-300",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 17,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 5,
+   "abctype": "C",
+   "avgcost": 3.02,
+   "lastcost": 3.02,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-10-04T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-19",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1054,
+   "itemnum": "GSK-SPW-150",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 20,
+   "maxlevel": 100,
+   "sstock": 10,
+   "orderqty": 40,
+   "deliverytime": 7,
+   "abctype": "C",
+   "avgcost": 8.5,
+   "lastcost": 8.5,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-40",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 60
+    }
+   ]
+  },
+  {
+   "inventoryid": 1055,
+   "itemnum": "GSK-SPW-150",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 20,
+   "maxlevel": 80,
+   "sstock": 10,
+   "orderqty": 40,
+   "deliverytime": 7,
+   "abctype": "C",
+   "avgcost": 8.5,
+   "lastcost": 8.5,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-24T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-40",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1056,
+   "itemnum": "IMP-PMP-3X2",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 11,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 35,
+   "abctype": "B",
+   "avgcost": 780.03,
+   "lastcost": 780.03,
+   "vendor": "Xylem Goulds",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-27",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1057,
+   "itemnum": "IMP-PMP-3X2",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 0,
+   "maxlevel": 4,
+   "sstock": 0,
+   "orderqty": 1,
+   "deliverytime": 35,
+   "abctype": "B",
+   "avgcost": 780.03,
+   "lastcost": 780.03,
+   "vendor": "Xylem Goulds",
+   "lastissuedate": "2025-03-02T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-27",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 4
+    }
+   ]
+  },
+  {
+   "inventoryid": 1058,
+   "itemnum": "IMP-PMP-3X2",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 12,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 35,
+   "abctype": "B",
+   "avgcost": 780.03,
+   "lastcost": 780.03,
+   "vendor": "Xylem Goulds",
+   "lastissuedate": "2026-11-02T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-27",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1059,
+   "itemnum": "IMP-PMP-4X3",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 3,
+   "sstock": 1,
+   "orderqty": 1,
+   "deliverytime": 42,
+   "abctype": "B",
+   "avgcost": 1850.0,
+   "lastcost": 1850.0,
+   "vendor": "Xylem Goulds",
+   "lastissuedate": "2026-02-19T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-29",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1060,
+   "itemnum": "IMP-PMP-4X3",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 0,
+   "maxlevel": 6,
+   "sstock": 0,
+   "orderqty": 1,
+   "deliverytime": 42,
+   "abctype": "B",
+   "avgcost": 1850.0,
+   "lastcost": 1850.0,
+   "vendor": "Xylem Goulds",
+   "lastissuedate": "2024-10-13T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-29",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1061,
+   "itemnum": "MTR-10HP-1800",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 15,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 21,
+   "abctype": "B",
+   "avgcost": 954.49,
+   "lastcost": 954.49,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-24",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 5
+    }
+   ]
+  },
+  {
+   "inventoryid": 1062,
+   "itemnum": "MTR-10HP-1800",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 21,
+   "abctype": "B",
+   "avgcost": 954.49,
+   "lastcost": 954.49,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-24",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1063,
+   "itemnum": "MTR-10HP-1800",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 11,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 21,
+   "abctype": "B",
+   "avgcost": 954.49,
+   "lastcost": 954.49,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-10-14T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-24",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1064,
+   "itemnum": "MTR-1HP-1800",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 15,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 14,
+   "abctype": "C",
+   "avgcost": 172.68,
+   "lastcost": 172.68,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-09-03T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-16",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1065,
+   "itemnum": "MTR-5HP-1800",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 20,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 21,
+   "abctype": "B",
+   "avgcost": 619.07,
+   "lastcost": 619.07,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-09T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 15
+    }
+   ]
+  },
+  {
+   "inventoryid": 1066,
+   "itemnum": "MTR-5HP-1800",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 19,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 21,
+   "abctype": "B",
+   "avgcost": 619.07,
+   "lastcost": 619.07,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-12T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 9
+    }
+   ]
+  },
+  {
+   "inventoryid": 1067,
+   "itemnum": "MTR-5HP-1800",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 10,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 21,
+   "abctype": "B",
+   "avgcost": 619.07,
+   "lastcost": 619.07,
+   "vendor": "Motion Industries",
+   "lastissuedate": "2026-11-18T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1068,
+   "itemnum": "PLC-1756-IB16",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 4,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 21,
+   "abctype": "A",
+   "avgcost": 890.0,
+   "lastcost": 890.0,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-09-27T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-07",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 1
+    }
+   ]
+  },
+  {
+   "inventoryid": 1069,
+   "itemnum": "PLC-1756-IB16",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 3,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 21,
+   "abctype": "A",
+   "avgcost": 890.0,
+   "lastcost": 890.0,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-06-10T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-07",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1070,
+   "itemnum": "PLC-1756-OB16",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 11,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 21,
+   "abctype": "A",
+   "avgcost": 773.64,
+   "lastcost": 773.64,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-11-16T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-13",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 4
+    }
+   ]
+  },
+  {
+   "inventoryid": 1071,
+   "itemnum": "PLC-1756-OB16",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 11,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 21,
+   "abctype": "A",
+   "avgcost": 773.64,
+   "lastcost": 773.64,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-11-18T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-13",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1072,
+   "itemnum": "PLC-1756-OB16",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 11,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 21,
+   "abctype": "A",
+   "avgcost": 773.64,
+   "lastcost": 773.64,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-11-06T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-13",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 5
+    }
+   ]
+  },
+  {
+   "inventoryid": 1073,
+   "itemnum": "PLC-1769-IQ16",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 13,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 281.4,
+   "lastcost": 281.4,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-11-20T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-26",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1074,
+   "itemnum": "PLC-1769-IQ16",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 14,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 281.4,
+   "lastcost": 281.4,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-09-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-26",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1075,
+   "itemnum": "PLC-1769-IQ16",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 11,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 281.4,
+   "lastcost": 281.4,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-10-23T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-26",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1076,
+   "itemnum": "PLC-AI-8",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 0,
+   "maxlevel": 5,
+   "sstock": 0,
+   "orderqty": 1,
+   "deliverytime": 30,
+   "abctype": "C",
+   "avgcost": 410.0,
+   "lastcost": 410.0,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2024-09-03T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-28",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 5
+    }
+   ]
+  },
+  {
+   "inventoryid": 1077,
+   "itemnum": "PLC-PS-24",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 17,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 10,
+   "abctype": "B",
+   "avgcost": 202.71,
+   "lastcost": 202.71,
+   "vendor": "Digi-Key",
+   "lastissuedate": "2026-11-02T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-19",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 9
+    }
+   ]
+  },
+  {
+   "inventoryid": 1078,
+   "itemnum": "PLC-PS-24",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 17,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 10,
+   "abctype": "B",
+   "avgcost": 202.71,
+   "lastcost": 202.71,
+   "vendor": "Digi-Key",
+   "lastissuedate": "2026-11-19T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-19",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1079,
+   "itemnum": "SEAL-3300",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 10,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 28,
+   "abctype": "A",
+   "avgcost": 640.0,
+   "lastcost": 640.0,
+   "vendor": "John Crane Direct",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-17",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 9
+    }
+   ]
+  },
+  {
+   "inventoryid": 1080,
+   "itemnum": "SEAL-3300",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 28,
+   "abctype": "A",
+   "avgcost": 640.0,
+   "lastcost": 640.0,
+   "vendor": "John Crane Direct",
+   "lastissuedate": "2026-11-18T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-17",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1081,
+   "itemnum": "SEAL-3300",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 4,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 28,
+   "abctype": "A",
+   "avgcost": 640.0,
+   "lastcost": 640.0,
+   "vendor": "John Crane Direct",
+   "lastissuedate": "2026-11-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-17",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 1
+    }
+   ]
+  },
+  {
+   "inventoryid": 1082,
+   "itemnum": "SEAL-3310",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 13,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 28,
+   "abctype": "A",
+   "avgcost": 717.33,
+   "lastcost": 717.33,
+   "vendor": "John Crane Direct",
+   "lastissuedate": "2026-11-21T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-18",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1083,
+   "itemnum": "SEAL-3310",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 18,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 28,
+   "abctype": "A",
+   "avgcost": 717.33,
+   "lastcost": 717.33,
+   "vendor": "John Crane Direct",
+   "lastissuedate": "2026-11-02T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-18",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 5
+    }
+   ]
+  },
+  {
+   "inventoryid": 1084,
+   "itemnum": "SEAL-3310",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 13,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 28,
+   "abctype": "A",
+   "avgcost": 717.33,
+   "lastcost": 717.33,
+   "vendor": "John Crane Direct",
+   "lastissuedate": "2026-11-06T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-18",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 4
+    }
+   ]
+  },
+  {
+   "inventoryid": 1085,
+   "itemnum": "SEAL-OIL-35",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 13,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 4.01,
+   "lastcost": 4.01,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-10-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-36",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 13
+    }
+   ]
+  },
+  {
+   "inventoryid": 1086,
+   "itemnum": "SEAL-OIL-35",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 18,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 4.01,
+   "lastcost": 4.01,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-11-24T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-36",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 13
+    }
+   ]
+  },
+  {
+   "inventoryid": 1087,
+   "itemnum": "SEAL-OIL-35",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 14,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 4,
+   "abctype": "C",
+   "avgcost": 4.01,
+   "lastcost": 4.01,
+   "vendor": "Fastenal",
+   "lastissuedate": "2026-10-08T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-36",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 10
+    }
+   ]
+  },
+  {
+   "inventoryid": 1088,
+   "itemnum": "SNS-PROX-M18",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 15,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 7,
+   "abctype": "C",
+   "avgcost": 40.44,
+   "lastcost": 40.44,
+   "vendor": "Digi-Key",
+   "lastissuedate": "2026-11-09T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-06",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 13
+    }
+   ]
+  },
+  {
+   "inventoryid": 1089,
+   "itemnum": "SNS-PROX-M18",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 14,
+   "sstock": 2,
+   "orderqty": 2,
+   "deliverytime": 7,
+   "abctype": "C",
+   "avgcost": 40.44,
+   "lastcost": 40.44,
+   "vendor": "Digi-Key",
+   "lastissuedate": "2026-11-24T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-06",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1090,
+   "itemnum": "SNS-PROX-M18",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 20,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 7,
+   "abctype": "C",
+   "avgcost": 40.44,
+   "lastcost": 40.44,
+   "vendor": "Digi-Key",
+   "lastissuedate": "2026-10-16T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-06",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1091,
+   "itemnum": "VFD-ACS580-15",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 6,
+   "sstock": 1,
+   "orderqty": 1,
+   "deliverytime": 35,
+   "abctype": "B",
+   "avgcost": 2400.0,
+   "lastcost": 2400.0,
+   "vendor": "ABB Drives",
+   "lastissuedate": "2026-07-13T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-29",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1092,
+   "itemnum": "VFD-ACS580-15",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 4,
+   "sstock": 1,
+   "orderqty": 1,
+   "deliverytime": 35,
+   "abctype": "B",
+   "avgcost": 2400.0,
+   "lastcost": 2400.0,
+   "vendor": "ABB Drives",
+   "lastissuedate": "2026-10-05T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-29",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  },
+  {
+   "inventoryid": 1093,
+   "itemnum": "VFD-ACS580-5",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 16,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 30,
+   "abctype": "B",
+   "avgcost": 942.89,
+   "lastcost": 942.89,
+   "vendor": "ABB Drives",
+   "lastissuedate": "2026-11-17T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1094,
+   "itemnum": "VFD-ACS580-5",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 4,
+   "maxlevel": 13,
+   "sstock": 2,
+   "orderqty": 4,
+   "deliverytime": 30,
+   "abctype": "B",
+   "avgcost": 942.89,
+   "lastcost": 942.89,
+   "vendor": "ABB Drives",
+   "lastissuedate": "2026-11-12T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 11
+    }
+   ]
+  },
+  {
+   "inventoryid": 1095,
+   "itemnum": "VFD-ACS580-5",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 17,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 30,
+   "abctype": "B",
+   "avgcost": 942.89,
+   "lastcost": 942.89,
+   "vendor": "ABB Drives",
+   "lastissuedate": "2026-11-20T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-20",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1096,
+   "itemnum": "VFD-PF525-10",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 13,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 30,
+   "abctype": "B",
+   "avgcost": 1163.33,
+   "lastcost": 1163.33,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-11-17T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-38",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1097,
+   "itemnum": "VFD-PF525-10",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 10,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 30,
+   "abctype": "B",
+   "avgcost": 1163.33,
+   "lastcost": 1163.33,
+   "vendor": "Rockwell Distributor",
+   "lastissuedate": "2026-10-11T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-38",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 6
+    }
+   ]
+  },
+  {
+   "inventoryid": 1098,
+   "itemnum": "VLV-BALL-2",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 2,
+   "maxlevel": 8,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 12,
+   "abctype": "B",
+   "avgcost": 148.0,
+   "lastcost": 148.0,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-10-22T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-32",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 5
+    }
+   ]
+  },
+  {
+   "inventoryid": 1099,
+   "itemnum": "VLV-BALL-2",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 1,
+   "maxlevel": 4,
+   "sstock": 1,
+   "orderqty": 2,
+   "deliverytime": 12,
+   "abctype": "B",
+   "avgcost": 148.0,
+   "lastcost": 148.0,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-06-24T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-32",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1100,
+   "itemnum": "VLV-CHK-2",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 6,
+   "maxlevel": 18,
+   "sstock": 3,
+   "orderqty": 6,
+   "deliverytime": 10,
+   "abctype": "C",
+   "avgcost": 99.97,
+   "lastcost": 99.97,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-06T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-03",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1101,
+   "itemnum": "VLV-CHK-2",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 15,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 10,
+   "abctype": "C",
+   "avgcost": 99.97,
+   "lastcost": 99.97,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-14T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-03",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 12
+    }
+   ]
+  },
+  {
+   "inventoryid": 1102,
+   "itemnum": "VLV-GATE-3",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 0,
+   "maxlevel": 3,
+   "sstock": 0,
+   "orderqty": 6,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 374.85,
+   "lastcost": 374.85,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2025-01-01T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-39",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 3
+    }
+   ]
+  },
+  {
+   "inventoryid": 1103,
+   "itemnum": "VLV-GATE-3",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 11,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 14,
+   "abctype": "B",
+   "avgcost": 374.85,
+   "lastcost": 374.85,
+   "vendor": "Applied Industrial",
+   "lastissuedate": "2026-11-17T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-39",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 8
+    }
+   ]
+  },
+  {
+   "inventoryid": 1104,
+   "itemnum": "VLV-SOL-24",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "CENTRAL",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 3,
+   "maxlevel": 14,
+   "sstock": 1,
+   "orderqty": 3,
+   "deliverytime": 9,
+   "abctype": "B",
+   "avgcost": 123.77,
+   "lastcost": 123.77,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-10-11T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "C-39",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 12
+    }
+   ]
+  },
+  {
+   "inventoryid": 1105,
+   "itemnum": "VLV-SOL-24",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "location": "NASH-MAIN",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 15,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 9,
+   "abctype": "B",
+   "avgcost": 123.77,
+   "lastcost": 123.77,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-02T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "N-39",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 7
+    }
+   ]
+  },
+  {
+   "inventoryid": 1106,
+   "itemnum": "VLV-SOL-24",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "location": "SATELLITE",
+   "status": "ACTIVE",
+   "issueunit": "EA",
+   "minlevel": 5,
+   "maxlevel": 14,
+   "sstock": 2,
+   "orderqty": 5,
+   "deliverytime": 9,
+   "abctype": "B",
+   "avgcost": 123.77,
+   "lastcost": 123.77,
+   "vendor": "Grainger",
+   "lastissuedate": "2026-11-06T10:00:00+00:00",
+   "invbalances": [
+    {
+     "binnum": "S-39",
+     "lotnum": "",
+     "conditioncode": "NEW",
+     "curbal": 0
+    }
+   ]
+  }
+ ],
+ "locations": [
+  {
+   "location": "CENTRAL",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "type": "STOREROOM",
+   "status": "OPERATING",
+   "description": "CENTRAL storeroom, BEDFORD"
+  },
+  {
+   "location": "NASH-MAIN",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "type": "STOREROOM",
+   "status": "OPERATING",
+   "description": "NASH-MAIN storeroom, NASHUA"
+  },
+  {
+   "location": "SATELLITE",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "type": "STOREROOM",
+   "status": "OPERATING",
+   "description": "SATELLITE storeroom, BEDFORD"
+  }
+ ],
+ "workorders": [
+  {
+   "wonum": "WO-10231",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "D-110 Resin Dryer blower motor, drive-end bearing running hot, replace bearing",
+   "status": "APPR",
+   "wopriority": 1,
+   "assetnum": "D-110",
+   "worktype": "CM",
+   "targcompdate": "2026-12-05T17:00:00+00:00",
+   "schedstart": "2026-12-05T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BRG-6205",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 4,
+     "requiredate": "2026-12-05T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10198",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CV-14 Bagging Conveyor gearmotor quarterly PM, replace bearing",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "CV-14",
+   "worktype": "CM",
+   "targcompdate": "2026-12-11T17:00:00+00:00",
+   "schedstart": "2026-12-11T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BRG-6205",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 2,
+     "requiredate": "2026-12-11T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20418",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "P-207A mechanical seal leak, replace seal, planned outage Thu",
+   "status": "APPR",
+   "wopriority": 1,
+   "assetnum": "P-207A",
+   "worktype": "CM",
+   "targcompdate": "2026-12-04T17:00:00+00:00",
+   "schedstart": "2026-12-04T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "SEAL-3300",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 2,
+     "requiredate": "2026-12-04T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10240",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "P-118 Resin Transfer Pump scheduled seal change",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "P-118",
+   "worktype": "CM",
+   "targcompdate": "2026-12-14T17:00:00+00:00",
+   "schedstart": "2026-12-14T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "SEAL-3300",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-14T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10305",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CV-14 Bagging Conveyor drive belt change",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "CV-14",
+   "worktype": "CM",
+   "targcompdate": "2026-12-08T17:00:00+00:00",
+   "schedstart": "2026-12-08T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BLT-B68",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 4,
+     "requiredate": "2026-12-08T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10306",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CV-15 Drum Filling Conveyor drive belt change",
+   "status": "APPR",
+   "wopriority": 3,
+   "assetnum": "CV-15",
+   "worktype": "CM",
+   "targcompdate": "2026-12-13T17:00:00+00:00",
+   "schedstart": "2026-12-13T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BLT-B68",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 3,
+     "requiredate": "2026-12-13T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10377",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "P-121 Solvent Recovery Pump rebuild, replace impeller",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "P-121",
+   "worktype": "CM",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "IMP-PMP-4X3",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-07T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20455",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "R-3 Reactor Control PLC Rack, replace failed digital input card, loop check after",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "R-3",
+   "worktype": "CM",
+   "targcompdate": "2026-12-12T17:00:00+00:00",
+   "schedstart": "2026-12-12T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "PLC-1756-IB16",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 3,
+     "requiredate": "2026-12-12T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10412",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CT-4 Cooling Tower Fan Drives, install VFDs before turnaround",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "CT-4",
+   "worktype": "CM",
+   "targcompdate": "2026-12-06T17:00:00+00:00",
+   "schedstart": "2026-12-06T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "VFD-ACS580-15",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 3,
+     "requiredate": "2026-12-06T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10450",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "HPU-9 Press Hydraulic Power Unit, return filter change",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "HPU-9",
+   "worktype": "CM",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "FLT-HYD-10M",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 2,
+     "requiredate": "2026-12-07T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20500",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "P-207A Reactor Feed Pump PM-219: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "P-207A",
+   "worktype": "CM",
+   "targcompdate": "2026-12-30T17:00:00+00:00",
+   "schedstart": "2026-12-30T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "VFD-PF525-10",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2026-12-30T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10501",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "HPU-9 Press Hydraulic Power Unit PM-415: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 3,
+   "assetnum": "HPU-9",
+   "worktype": "CM",
+   "targcompdate": "2026-12-31T17:00:00+00:00",
+   "schedstart": "2026-12-31T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BRG-6305",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-31T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20502",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "F-22 Thermal Oxidizer Fan PM-650: scheduled inspection and wear-part change",
+   "status": "WSCH",
+   "wopriority": 2,
+   "assetnum": "F-22",
+   "worktype": "CM",
+   "targcompdate": "2026-12-27T17:00:00+00:00",
+   "schedstart": "2026-12-27T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BLT-A42",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2026-12-27T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20503",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "F-22 Thermal Oxidizer Fan PM-633: scheduled inspection and wear-part change",
+   "status": "INPRG",
+   "wopriority": 2,
+   "assetnum": "F-22",
+   "worktype": "CM",
+   "targcompdate": "2027-01-05T17:00:00+00:00",
+   "schedstart": "2027-01-05T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "PLC-1756-OB16",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 2,
+     "requiredate": "2027-01-05T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10504",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "AG-12 Kettle Agitator Gearbox PM-596: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "AG-12",
+   "worktype": "CM",
+   "targcompdate": "2027-01-02T17:00:00+00:00",
+   "schedstart": "2027-01-02T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "SEAL-OIL-35",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2027-01-02T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10505",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "P-121 Solvent Recovery Pump PM-452: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "P-121",
+   "worktype": "CM",
+   "targcompdate": "2026-12-10T17:00:00+00:00",
+   "schedstart": "2026-12-10T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "PLC-1769-IQ16",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 2,
+     "requiredate": "2026-12-10T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20506",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "F-22 Thermal Oxidizer Fan PM-711: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "F-22",
+   "worktype": "CM",
+   "targcompdate": "2026-12-21T17:00:00+00:00",
+   "schedstart": "2026-12-21T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BRG-6305",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 2,
+     "requiredate": "2026-12-21T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20507",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "R-3 Reactor Control PLC Rack PM-162: scheduled inspection and wear-part change",
+   "status": "INPRG",
+   "wopriority": 2,
+   "assetnum": "R-3",
+   "worktype": "CM",
+   "targcompdate": "2026-12-31T17:00:00+00:00",
+   "schedstart": "2026-12-31T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "MTR-5HP-1800",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2026-12-31T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10508",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CT-4 Cooling Tower Fan Drives PM-232: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 3,
+   "assetnum": "CT-4",
+   "worktype": "CM",
+   "targcompdate": "2026-12-28T17:00:00+00:00",
+   "schedstart": "2026-12-28T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "VLV-SOL-24",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 2,
+     "requiredate": "2026-12-28T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20509",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "R-3 Reactor Control PLC Rack PM-622: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 3,
+   "assetnum": "R-3",
+   "worktype": "CM",
+   "targcompdate": "2027-01-04T17:00:00+00:00",
+   "schedstart": "2027-01-04T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "SEAL-OIL-35",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2027-01-04T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10510",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "HPU-9 Press Hydraulic Power Unit PM-607: scheduled inspection and wear-part change",
+   "status": "INPRG",
+   "wopriority": 2,
+   "assetnum": "HPU-9",
+   "worktype": "CM",
+   "targcompdate": "2027-01-05T17:00:00+00:00",
+   "schedstart": "2027-01-05T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "VFD-ACS580-5",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 2,
+     "requiredate": "2027-01-05T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10511",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CV-15 Drum Filling Conveyor PM-716: scheduled inspection and wear-part change",
+   "status": "WSCH",
+   "wopriority": 3,
+   "assetnum": "CV-15",
+   "worktype": "CM",
+   "targcompdate": "2026-12-23T17:00:00+00:00",
+   "schedstart": "2026-12-23T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "PLC-PS-24",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 2,
+     "requiredate": "2026-12-23T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20512",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "R-3 Reactor Control PLC Rack PM-869: scheduled inspection and wear-part change",
+   "status": "APPR",
+   "wopriority": 3,
+   "assetnum": "R-3",
+   "worktype": "CM",
+   "targcompdate": "2026-12-19T17:00:00+00:00",
+   "schedstart": "2026-12-19T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "FLT-OIL-LF",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2026-12-19T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10513",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "D-110 Resin Dryer PM-908: scheduled inspection and wear-part change",
+   "status": "INPRG",
+   "wopriority": 3,
+   "assetnum": "D-110",
+   "worktype": "CM",
+   "targcompdate": "2027-01-02T17:00:00+00:00",
+   "schedstart": "2027-01-02T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "SEAL-OIL-35",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 2,
+     "requiredate": "2027-01-02T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20431",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "P-310 Adhesive Metering Pump, replace worn 6206 bearings",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "P-310",
+   "worktype": "CM",
+   "targcompdate": "2026-12-08T17:00:00+00:00",
+   "schedstart": "2026-12-08T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BRG-6206",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 2,
+     "requiredate": "2026-12-08T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10468",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "K-301 Instrument Air Compressor, replace fan motor, trips on high temperature",
+   "status": "APPR",
+   "wopriority": 1,
+   "assetnum": "K-301",
+   "worktype": "CM",
+   "targcompdate": "2026-12-05T17:00:00+00:00",
+   "schedstart": "2026-12-05T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "MTR-5HP-1800",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-05T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20470",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "R-3 Reactor Control PLC Rack, add spare output card for batch sequencer",
+   "status": "APPR",
+   "wopriority": 1,
+   "assetnum": "R-3",
+   "worktype": "CM",
+   "targcompdate": "2026-12-06T17:00:00+00:00",
+   "schedstart": "2026-12-06T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "PLC-1756-OB16",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2026-12-06T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10473",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "AG-12 Kettle Agitator Gearbox, change seal and oil",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "AG-12",
+   "worktype": "CM",
+   "targcompdate": "2026-12-09T17:00:00+00:00",
+   "schedstart": "2026-12-09T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "SEAL-3310",
+     "location": "CENTRAL",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-09T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10479",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "D-110 Resin Dryer, replace motor on discharge screw",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "D-110",
+   "worktype": "CM",
+   "targcompdate": "2026-12-10T17:00:00+00:00",
+   "schedstart": "2026-12-10T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "MTR-10HP-1800",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-10T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10484",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CV-15 Drum Filling Conveyor, replace sync drive belt",
+   "status": "APPR",
+   "wopriority": 3,
+   "assetnum": "CV-15",
+   "worktype": "CM",
+   "targcompdate": "2026-12-11T17:00:00+00:00",
+   "schedstart": "2026-12-11T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BLT-SYNC-8M",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-11T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20488",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "F-22 Thermal Oxidizer Fan, change 3-pole contactor on starter",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "F-22",
+   "worktype": "CM",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "CON-3P-40A",
+     "location": "NASH-MAIN",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2026-12-07T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-10496",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "description": "CV-14 Bagging Conveyor, replace zero-speed proximity sensor",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "CV-14",
+   "worktype": "CM",
+   "targcompdate": "2026-12-08T17:00:00+00:00",
+   "schedstart": "2026-12-08T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "VLV-SOL-24",
+     "location": "SATELLITE",
+     "siteid": "BEDFORD",
+     "itemqty": 1,
+     "requiredate": "2026-12-08T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  },
+  {
+   "wonum": "WO-20499",
+   "siteid": "NASHUA",
+   "orgid": "EAGLENA",
+   "description": "F-22 Thermal Oxidizer Fan, replace bearing set",
+   "status": "APPR",
+   "wopriority": 2,
+   "assetnum": "F-22",
+   "worktype": "CM",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
+   "wpmaterial": [
+    {
+     "itemnum": "BRG-22210",
+     "location": "CENTRAL",
+     "siteid": "NASHUA",
+     "itemqty": 1,
+     "requiredate": "2026-12-07T17:00:00+00:00",
+     "directreq": false,
+     "linetype": "ITEM"
+    }
+   ]
+  }
+ ],
+ "invuse": [
+  {
+   "invuseid": 1107,
+   "invusenum": "TR-9001",
+   "siteid": "BEDFORD",
+   "orgid": "EAGLENA",
+   "usetype": "TRANSFER",
+   "status": "SHIPPED",
+   "description": "Shipped transfer (seed)",
+   "fromstoreloc": "CENTRAL",
+   "statusdate": "2026-12-03T02:34:16+00:00",
+   "changeby": "SEED",
+   "invuseline": [
+    {
+     "invuselinenum": 1,
+     "itemnum": "FLT-HYD-10M",
+     "quantity": 6,
+     "fromstoreloc": "CENTRAL",
+     "tostoreloc": "SATELLITE",
+     "tositeid": "BEDFORD",
+     "linetype": "ITEM"
+    }
+   ]
+  }
+ ],
+ "counter": 1107
+}

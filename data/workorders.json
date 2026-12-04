@@ -1,0 +1,596 @@
+[
+ {
+  "wonum": "WO-10231",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "D-110 Resin Dryer blower motor, drive-end bearing running hot, replace bearing",
+  "priority": 1,
+  "asset": "D-110",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-05",
+  "materials": [
+   {
+    "itemnum": "BRG-6205",
+    "storeroom": "SATELLITE",
+    "qty": 4,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10198",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "CV-14 Bagging Conveyor gearmotor quarterly PM, replace bearing",
+  "priority": 2,
+  "asset": "CV-14",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-11",
+  "materials": [
+   {
+    "itemnum": "BRG-6205",
+    "storeroom": "CENTRAL",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20418",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "P-207A mechanical seal leak, replace seal, planned outage Thu",
+  "priority": 1,
+  "asset": "P-207A",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-04",
+  "materials": [
+   {
+    "itemnum": "SEAL-3300",
+    "storeroom": "NASH-MAIN",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10240",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "P-118 Resin Transfer Pump scheduled seal change",
+  "priority": 2,
+  "asset": "P-118",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-14",
+  "materials": [
+   {
+    "itemnum": "SEAL-3300",
+    "storeroom": "CENTRAL",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10305",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "CV-14 Bagging Conveyor drive belt change",
+  "priority": 2,
+  "asset": "CV-14",
+  "crew": "Rotating Equipment",
+  "due_date": "2026-12-08",
+  "materials": [
+   {
+    "itemnum": "BLT-B68",
+    "storeroom": "SATELLITE",
+    "qty": 4,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10306",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "CV-15 Drum Filling Conveyor drive belt change",
+  "priority": 3,
+  "asset": "CV-15",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-13",
+  "materials": [
+   {
+    "itemnum": "BLT-B68",
+    "storeroom": "SATELLITE",
+    "qty": 3,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10377",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "P-121 Solvent Recovery Pump rebuild, replace impeller",
+  "priority": 2,
+  "asset": "P-121",
+  "crew": "Rotating Equipment",
+  "due_date": "2026-12-07",
+  "materials": [
+   {
+    "itemnum": "IMP-PMP-4X3",
+    "storeroom": "CENTRAL",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20455",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "R-3 Reactor Control PLC Rack, replace failed digital input card, loop check after",
+  "priority": 2,
+  "asset": "R-3",
+  "crew": "Outage Crew",
+  "due_date": "2026-12-12",
+  "materials": [
+   {
+    "itemnum": "PLC-1756-IB16",
+    "storeroom": "NASH-MAIN",
+    "qty": 3,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10412",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "CT-4 Cooling Tower Fan Drives, install VFDs before turnaround",
+  "priority": 2,
+  "asset": "CT-4",
+  "crew": "Mechanical Crew A",
+  "due_date": "2026-12-06",
+  "materials": [
+   {
+    "itemnum": "VFD-ACS580-15",
+    "storeroom": "SATELLITE",
+    "qty": 3,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10450",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "HPU-9 Press Hydraulic Power Unit, return filter change",
+  "priority": 2,
+  "asset": "HPU-9",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-07",
+  "materials": [
+   {
+    "itemnum": "FLT-HYD-10M",
+    "storeroom": "SATELLITE",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20500",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "P-207A Reactor Feed Pump PM-219: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "P-207A",
+  "crew": "Outage Crew",
+  "due_date": "2026-12-30",
+  "materials": [
+   {
+    "itemnum": "VFD-PF525-10",
+    "storeroom": "NASH-MAIN",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10501",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "HPU-9 Press Hydraulic Power Unit PM-415: scheduled inspection and wear-part change",
+  "priority": 3,
+  "asset": "HPU-9",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-31",
+  "materials": [
+   {
+    "itemnum": "BRG-6305",
+    "storeroom": "CENTRAL",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20502",
+  "site": "NASHUA",
+  "status": "WSCH",
+  "description": "F-22 Thermal Oxidizer Fan PM-650: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "F-22",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-27",
+  "materials": [
+   {
+    "itemnum": "BLT-A42",
+    "storeroom": "NASH-MAIN",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20503",
+  "site": "NASHUA",
+  "status": "INPRG",
+  "description": "F-22 Thermal Oxidizer Fan PM-633: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "F-22",
+  "crew": "Outage Crew",
+  "due_date": "2027-01-05",
+  "materials": [
+   {
+    "itemnum": "PLC-1756-OB16",
+    "storeroom": "NASH-MAIN",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10504",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "AG-12 Kettle Agitator Gearbox PM-596: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "AG-12",
+  "crew": "E&I Crew",
+  "due_date": "2027-01-02",
+  "materials": [
+   {
+    "itemnum": "SEAL-OIL-35",
+    "storeroom": "CENTRAL",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10505",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "P-121 Solvent Recovery Pump PM-452: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "P-121",
+  "crew": "Mechanical Crew A",
+  "due_date": "2026-12-10",
+  "materials": [
+   {
+    "itemnum": "PLC-1769-IQ16",
+    "storeroom": "CENTRAL",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20506",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "F-22 Thermal Oxidizer Fan PM-711: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "F-22",
+  "crew": "Outage Crew",
+  "due_date": "2026-12-21",
+  "materials": [
+   {
+    "itemnum": "BRG-6305",
+    "storeroom": "NASH-MAIN",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20507",
+  "site": "NASHUA",
+  "status": "INPRG",
+  "description": "R-3 Reactor Control PLC Rack PM-162: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "R-3",
+  "crew": "Mechanical Crew B",
+  "due_date": "2026-12-31",
+  "materials": [
+   {
+    "itemnum": "MTR-5HP-1800",
+    "storeroom": "NASH-MAIN",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10508",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "CT-4 Cooling Tower Fan Drives PM-232: scheduled inspection and wear-part change",
+  "priority": 3,
+  "asset": "CT-4",
+  "crew": "Mechanical Crew A",
+  "due_date": "2026-12-28",
+  "materials": [
+   {
+    "itemnum": "VLV-SOL-24",
+    "storeroom": "CENTRAL",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20509",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "R-3 Reactor Control PLC Rack PM-622: scheduled inspection and wear-part change",
+  "priority": 3,
+  "asset": "R-3",
+  "crew": "Outage Crew",
+  "due_date": "2027-01-04",
+  "materials": [
+   {
+    "itemnum": "SEAL-OIL-35",
+    "storeroom": "NASH-MAIN",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10510",
+  "site": "BEDFORD",
+  "status": "INPRG",
+  "description": "HPU-9 Press Hydraulic Power Unit PM-607: scheduled inspection and wear-part change",
+  "priority": 2,
+  "asset": "HPU-9",
+  "crew": "E&I Crew",
+  "due_date": "2027-01-05",
+  "materials": [
+   {
+    "itemnum": "VFD-ACS580-5",
+    "storeroom": "CENTRAL",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10511",
+  "site": "BEDFORD",
+  "status": "WSCH",
+  "description": "CV-15 Drum Filling Conveyor PM-716: scheduled inspection and wear-part change",
+  "priority": 3,
+  "asset": "CV-15",
+  "crew": "Mechanical Crew A",
+  "due_date": "2026-12-23",
+  "materials": [
+   {
+    "itemnum": "PLC-PS-24",
+    "storeroom": "CENTRAL",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20512",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "R-3 Reactor Control PLC Rack PM-869: scheduled inspection and wear-part change",
+  "priority": 3,
+  "asset": "R-3",
+  "crew": "Outage Crew",
+  "due_date": "2026-12-19",
+  "materials": [
+   {
+    "itemnum": "FLT-OIL-LF",
+    "storeroom": "NASH-MAIN",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10513",
+  "site": "BEDFORD",
+  "status": "INPRG",
+  "description": "D-110 Resin Dryer PM-908: scheduled inspection and wear-part change",
+  "priority": 3,
+  "asset": "D-110",
+  "crew": "E&I Crew",
+  "due_date": "2027-01-02",
+  "materials": [
+   {
+    "itemnum": "SEAL-OIL-35",
+    "storeroom": "CENTRAL",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20431",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "P-310 Adhesive Metering Pump, replace worn 6206 bearings",
+  "priority": 2,
+  "asset": "P-310",
+  "crew": "Outage Crew",
+  "due_date": "2026-12-08",
+  "materials": [
+   {
+    "itemnum": "BRG-6206",
+    "storeroom": "NASH-MAIN",
+    "qty": 2,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10468",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "K-301 Instrument Air Compressor, replace fan motor, trips on high temperature",
+  "priority": 1,
+  "asset": "K-301",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-05",
+  "materials": [
+   {
+    "itemnum": "MTR-5HP-1800",
+    "storeroom": "SATELLITE",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20470",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "R-3 Reactor Control PLC Rack, add spare output card for batch sequencer",
+  "priority": 1,
+  "asset": "R-3",
+  "crew": "Outage Crew",
+  "due_date": "2026-12-06",
+  "materials": [
+   {
+    "itemnum": "PLC-1756-OB16",
+    "storeroom": "NASH-MAIN",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10473",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "AG-12 Kettle Agitator Gearbox, change seal and oil",
+  "priority": 2,
+  "asset": "AG-12",
+  "crew": "Rotating Equipment",
+  "due_date": "2026-12-09",
+  "materials": [
+   {
+    "itemnum": "SEAL-3310",
+    "storeroom": "CENTRAL",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10479",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "D-110 Resin Dryer, replace motor on discharge screw",
+  "priority": 2,
+  "asset": "D-110",
+  "crew": "Rotating Equipment",
+  "due_date": "2026-12-10",
+  "materials": [
+   {
+    "itemnum": "MTR-10HP-1800",
+    "storeroom": "SATELLITE",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10484",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "CV-15 Drum Filling Conveyor, replace sync drive belt",
+  "priority": 3,
+  "asset": "CV-15",
+  "crew": "Mechanical Crew A",
+  "due_date": "2026-12-11",
+  "materials": [
+   {
+    "itemnum": "BLT-SYNC-8M",
+    "storeroom": "SATELLITE",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20488",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "F-22 Thermal Oxidizer Fan, change 3-pole contactor on starter",
+  "priority": 2,
+  "asset": "F-22",
+  "crew": "Outage Crew",
+  "due_date": "2026-12-07",
+  "materials": [
+   {
+    "itemnum": "CON-3P-40A",
+    "storeroom": "NASH-MAIN",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-10496",
+  "site": "BEDFORD",
+  "status": "APPR",
+  "description": "CV-14 Bagging Conveyor, replace zero-speed proximity sensor",
+  "priority": 2,
+  "asset": "CV-14",
+  "crew": "Mechanical Crew A",
+  "due_date": "2026-12-08",
+  "materials": [
+   {
+    "itemnum": "VLV-SOL-24",
+    "storeroom": "SATELLITE",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ },
+ {
+  "wonum": "WO-20499",
+  "site": "NASHUA",
+  "status": "APPR",
+  "description": "F-22 Thermal Oxidizer Fan, replace bearing set",
+  "priority": 2,
+  "asset": "F-22",
+  "crew": "E&I Crew",
+  "due_date": "2026-12-07",
+  "materials": [
+   {
+    "itemnum": "BRG-22210",
+    "storeroom": "CENTRAL",
+    "qty": 1,
+    "directreq": false
+   }
+  ]
+ }
+]

@@ -1,0 +1,40 @@
+meta {
+  name: 04 SOAP-RFC BAPI_TRANSACTION_COMMIT
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{sapBase}}/sap/bc/soap/rfc?sap-client={{sapClient}}
+  body: xml
+  auth: basic
+}
+
+params:query {
+  sap-client: {{sapClient}}
+}
+
+headers {
+  Content-Type: text/xml; charset=utf-8
+  SOAPAction: ""
+}
+
+auth:basic {
+  username: {{sapUser}}
+  password: {{sapPassword}}
+}
+
+body:xml {
+  <?xml version="1.0" encoding="utf-8"?>
+  <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+      <urn:BAPI_TRANSACTION_COMMIT xmlns:urn="urn:sap-com:document:sap:rfc:functions">
+        <WAIT>X</WAIT>
+      </urn:BAPI_TRANSACTION_COMMIT>
+    </soapenv:Body>
+  </soapenv:Envelope>
+}
+
+docs {
+  Shown for the stateless-endpoint lesson: as a separate HTTP call this commits nothing on a real S/4, because each /sap/bc/soap/rfc request is its own session. Start the mock with --isolated-sessions to reproduce that.
+}

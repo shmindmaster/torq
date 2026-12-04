@@ -1,0 +1,61 @@
+meta {
+  name: 02 OData POST A_MaterialDocumentHeader (311)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{sapBase}}/sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV/A_MaterialDocumentHeader?sap-client={{sapClient}}
+  body: json
+  auth: basic
+}
+
+params:query {
+  sap-client: {{sapClient}}
+}
+
+headers {
+  X-CSRF-Token: {{csrfToken}}
+  Cookie: {{sapCookie}}
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:basic {
+  username: {{sapUser}}
+  password: {{sapPassword}}
+}
+
+body:json {
+  {
+    "GoodsMovementCode": "04",
+    "PostingDate": "{{postingDate}}T00:00:00",
+    "DocumentDate": "{{postingDate}}T00:00:00",
+    "ReferenceDocument": "BRUNO311ODATA",
+    "MaterialDocumentHeaderText": "Bruno 311 via OData",
+    "to_MaterialDocumentItem": {
+      "results": [
+        {
+          "Material": "BRG-6205",
+          "Plant": "1710",
+          "StorageLocation": "171A",
+          "GoodsMovementType": "311",
+          "QuantityInEntryUnit": "1",
+          "EntryUnit": "EA",
+          "IssuingOrReceivingStorageLoc": "171B"
+        }
+      ]
+    }
+  }
+}
+
+tests {
+  test("material document created", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().d.MaterialDocument).to.be.a("string");
+  });
+}
+
+docs {
+  Deep insert of a header with one item: GoodsMovementCode 04 (transfer), GoodsMovementType 311 from 171A to 171B. ReferenceDocument is the agent's correlation key (XBLNR). Run 01 first; a 403 'CSRF token validation failed' means the token or cookie is missing.
+}

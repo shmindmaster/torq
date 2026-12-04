@@ -1,0 +1,43 @@
+<h2>Workflow Builder</h2>
+<p class="lead">How the agent works, as data. Each workflow is a graph of typed nodes in <code>config/workflows/*.json</code>: trigger, detect, policy gate, human approval, system actions, reconcile, compensation and draft-only notifications.
+Edit the JSON or the node inspector, watch it validate, then <b>Simulate</b> it against the current proposals or <b>Replay</b> the stored ones under an edited policy or workflow. Both are read-only: nothing is posted to SAP or Maximo and nothing is sent. Deterministic rules decide; no model is involved.</p>
+<div class="card wf-top">
+  <select id="wfselect" aria-label="Workflow"></select>
+  <span id="wfstate"></span>
+  <span class="sp"></span>
+  <button class="btn" id="reset" type="button">Revert edits</button>
+  <button class="btn go" id="save" type="button">Save workflow</button>
+</div>
+<div class="wf-grid">
+  <div class="card">
+    <div class="row" style="margin-bottom:6px"><b id="wfname" style="font-size:15px"></b><span class="sp"></span><span class="small muted" id="wfapplies"></span></div>
+    <p class="small muted" id="wfdesc" style="margin:0 0 8px"></p>
+    <div class="legend" id="legend"></div>
+    <div id="graphwrap"><svg id="graph" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workflow graph"></svg></div>
+  </div>
+  <div class="card insp" id="inspector"><h3>Node inspector</h3><div class="muted small">Select a node in the graph.</div></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+  <div class="card">
+    <h3>Workflow JSON</h3>
+    <textarea id="editor" spellcheck="false" aria-label="Workflow JSON"></textarea>
+    <ul class="issues" id="issues"></ul>
+  </div>
+  <div class="card">
+    <h3>Simulate and replay</h3>
+    <div class="ctl">
+      <label>Proposals from<select id="src"><option value="store">Stored proposals</option><option value="live">Live scan (read-only)</option></select></label>
+      <label>Simulate<select id="scope"><option value="workflow">This workflow only</option><option value="library">All workflows (routed)</option></select></label>
+      <label>Approvals<select id="appr"><option value="approve">Assume approved</option><option value="reject">Assume rejected</option><option value="recorded">Follow recorded decisions</option></select></label>
+      <label>Inject failure at<select id="failat"><option value="">Nothing fails</option></select></label>
+      <label>Approval threshold ($)<input id="p_thr" type="number" min="0" step="100" placeholder="policy"></label>
+      <label>Auto-approve max ($)<input id="p_auto" type="number" min="0" step="50" placeholder="policy"></label>
+      <label>E&amp;O idle months<input id="p_eo" type="number" min="0" step="1" placeholder="policy"></label>
+      <label>Merge confidence min<input id="p_merge" type="number" min="0" max="1" step="0.05" placeholder="policy"></label>
+    </div>
+    <div class="row"><button class="btn go" id="simulate" type="button">Simulate</button><button class="btn go" id="replay" type="button">Replay under these edits</button></div>
+    <p class="ro" style="margin:8px 0 0">Simulate walks every matching proposal through the draft. Replay compares the saved workflows and current policy with the draft and the policy fields above; blank fields keep the current policy.</p>
+    <div id="runmsg" class="small" style="margin-top:8px"></div>
+  </div>
+</div>
+<div class="card" id="results" style="margin-top:14px"><h3>Results</h3><div class="muted small">Run Simulate or Replay.</div></div>

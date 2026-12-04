@@ -1,0 +1,55 @@
+meta {
+  name: 06 Maximo POST mxapiinvuse (TRANSFER)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{maximoBase}}/maximo/api/os/mxapiinvuse?lean=1
+  body: json
+  auth: none
+}
+
+params:query {
+  lean: 1
+}
+
+headers {
+  apikey: {{maximoApikey}}
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "description": "STO-AGENT BRUNO-TEST",
+    "siteid": "BEDFORD",
+    "usetype": "TRANSFER",
+    "fromstoreloc": "CENTRAL",
+    "invuseline": [
+      {
+        "itemnum": "BRG-6205",
+        "quantity": 1,
+        "fromstoreloc": "CENTRAL",
+        "tostoreloc": "SATELLITE",
+        "tositeid": "BEDFORD"
+      }
+    ]
+  }
+}
+
+script:post-response {
+  const b = res.getBody() || {};
+  bru.setVar("invuseid", b.invuseid);
+}
+
+tests {
+  test("INVUSE created", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 201]);
+    expect(res.getBody().invusenum).to.be.a("string");
+  });
+}
+
+docs {
+  Inventory usage record of type TRANSFER from CENTRAL to SATELLITE (site BEDFORD). The description carries the agent key, which is how the agent finds an existing INVUSE before creating a second one.
+}

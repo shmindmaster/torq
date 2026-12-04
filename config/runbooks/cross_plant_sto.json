@@ -1,0 +1,120 @@
+{
+  "id": "cross_plant_sto",
+  "title": "Cross-plant stock transport order (two-step)",
+  "applies_to": {
+    "type": "transfer",
+    "scope": "cross_plant"
+  },
+  "preconditions": [
+    "Proposal approved by a human (criticality A and anything over the value threshold always need one)",
+    "SAP stock at the supplying plant covers the quantity",
+    "Maximo available balance covers the quantity",
+    "Both plants extended for the material in SAP"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "system": "AGENT",
+      "title": "Pre-check live balances",
+      "call": "Re-read Maximo inventory (mxapiinventory) and SAP unrestricted stock",
+      "codes": [
+        "PRECHECK"
+      ]
+    },
+    {
+      "n": 2,
+      "system": "SAP",
+      "title": "Create the stock transport order (PO type UB)",
+      "call": "BAPI_PO_CREATE1 + commit (Z_ST wrapper on real SAP)",
+      "codes": [
+        "SAP_PO_CREATE",
+        "SAP_PO_TESTRUN",
+        "SAP_PLAN"
+      ],
+      "reversal": "set deletion indicator"
+    },
+    {
+      "n": 3,
+      "system": "SAP",
+      "title": "Create the outbound delivery",
+      "call": "BAPI_OUTB_DELIVERY_CREATE_STO",
+      "codes": [
+        "SAP_DELIVERY"
+      ],
+      "reversal": "left open, note in audit"
+    },
+    {
+      "n": 4,
+      "system": "SAP",
+      "title": "Post goods issue 641",
+      "call": "WS_DELIVERY_UPDATE_2; stock goes in transit",
+      "codes": [
+        "SAP_GI_641",
+        "SAP_647"
+      ],
+      "reversal": "642"
+    },
+    {
+      "n": 5,
+      "system": "SAP",
+      "title": "Post goods receipt 101",
+      "call": "BAPI_GOODSMVT_CREATE GM_CODE 01 against the STO",
+      "codes": [
+        "SAP_GR_101"
+      ],
+      "reversal": "102"
+    },
+    {
+      "n": 6,
+      "system": "MAXIMO",
+      "title": "Cross-site INVUSE TRANSFER, complete",
+      "call": "POST mxapiinvuse then COMPLETE",
+      "codes": [
+        "MX_INVUSE_CREATE",
+        "MX_INVUSE_COMPLETE",
+        "MX_PLAN",
+        "MX_REUSE"
+      ],
+      "reversal": "cancel INVUSE"
+    },
+    {
+      "n": 7,
+      "system": "AGENT",
+      "title": "Reconcile both systems",
+      "call": "Re-read balances in SAP and Maximo and compare with the plan",
+      "codes": [
+        "RECONCILE"
+      ]
+    }
+  ],
+  "reversal": [
+    {
+      "title": "Reverse the goods receipt with 102",
+      "codes": [
+        "SAP_REVERSE_101"
+      ]
+    },
+    {
+      "title": "Reverse the goods issue with 642",
+      "codes": [
+        "SAP_REVERSE_641",
+        "SAP_REVERSE_647"
+      ]
+    },
+    {
+      "title": "Delete the STO / leave the delivery open and flag it",
+      "codes": [
+        "SAP_PO_DELETE",
+        "SAP_DELIVERY_NOTE"
+      ]
+    },
+    {
+      "title": "Cancel the INVUSE",
+      "codes": [
+        "MX_INVUSE_CANCEL",
+        "MX_REVERSE_TRANSFER"
+      ]
+    }
+  ],
+  "approval_rule": "Human approval for criticality A, for value above the approval threshold, and by default for every cross-plant move."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "intra_plant_311",
+  "title": "Intra-plant transfer (311)",
+  "applies_to": {
+    "type": "transfer",
+    "scope": "intra_plant"
+  },
+  "preconditions": [
+    "Proposal approved by a human (or policy for criticality C up to the auto-approve value)",
+    "SAP stock at the source storage location covers the quantity",
+    "Maximo available balance (current minus reserved) covers the quantity",
+    "Idempotency key not used before"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "system": "AGENT",
+      "title": "Pre-check live balances",
+      "call": "Re-read Maximo inventory (mxapiinventory) and SAP unrestricted stock",
+      "codes": [
+        "PRECHECK"
+      ]
+    },
+    {
+      "n": 2,
+      "system": "SAP",
+      "title": "Post 311 storage-location transfer",
+      "call": "OData A_MaterialDocumentHeader GoodsMovementCode 04 / BAPI_GOODSMVT_CREATE MOVE_TYPE 311",
+      "codes": [
+        "SAP_311*"
+      ],
+      "reversal": "312"
+    },
+    {
+      "n": 3,
+      "system": "MAXIMO",
+      "title": "Create and complete the INVUSE TRANSFER",
+      "call": "POST mxapiinvuse (ENTERED) then status COMPLETE",
+      "codes": [
+        "MX_INVUSE_CREATE",
+        "MX_INVUSE_COMPLETE",
+        "MX_PLAN",
+        "MX_REUSE"
+      ],
+      "reversal": "reverse transfer"
+    },
+    {
+      "n": 4,
+      "system": "AGENT",
+      "title": "Reconcile both systems",
+      "call": "Re-read balances in SAP and Maximo and compare with the plan",
+      "codes": [
+        "RECONCILE"
+      ]
+    }
+  ],
+  "reversal": [
+    {
+      "title": "Reverse 311 with 312 (cancel material document)",
+      "codes": [
+        "SAP_REVERSE_311"
+      ]
+    },
+    {
+      "title": "Cancel the INVUSE / reverse the Maximo transfer",
+      "codes": [
+        "MX_INVUSE_CANCEL",
+        "MX_REVERSE_TRANSFER"
+      ]
+    }
+  ],
+  "approval_rule": "Human approval unless policy auto-approve rules are all met: criticality C, value within the auto-approve limit, intra-plant."
+}

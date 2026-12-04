@@ -1,0 +1,229 @@
+{
+  "id": "buy_not_move_requisition",
+  "name": "Buy, only when the network has nothing to move",
+  "description": "A shortage with no surplus above any other storeroom's reorder point becomes a purchase requisition in SAP, the procurement system of record. A purchase commits money, so the buyer approves it.",
+  "version": 1,
+  "priority": 100,
+  "applies_to": {
+    "types": [
+      "requisition"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "trg_scan",
+      "type": "trigger",
+      "label": "Scheduled scan",
+      "kind": "scan_schedule",
+      "schedule": "daily 05:30, Maximo balances + reservations + SAP stock"
+    },
+    {
+      "id": "trg_work_order",
+      "type": "trigger",
+      "label": "Work order created",
+      "kind": "work_order_created",
+      "event": "Maximo WORKORDER approved, reserves a part"
+    },
+    {
+      "id": "trg_manual",
+      "type": "trigger",
+      "label": "Manual scan",
+      "kind": "manual"
+    },
+    {
+      "id": "det_shortage",
+      "type": "detect",
+      "label": "Shortage net of reservations",
+      "rule": "shortage_net_of_reservations"
+    },
+    {
+      "id": "gate_no_surplus",
+      "type": "gate",
+      "label": "No surplus anywhere in the network",
+      "kind": "flag",
+      "flag": "NO_SURPLUS_IN_NETWORK"
+    },
+    {
+      "id": "gate_requisition",
+      "type": "gate",
+      "label": "Purchase needs no approval by policy",
+      "kind": "requisition_policy"
+    },
+    {
+      "id": "gate_value",
+      "type": "gate",
+      "label": "Value within approval threshold",
+      "kind": "value_threshold"
+    },
+    {
+      "id": "gate_critical",
+      "type": "gate",
+      "label": "Criticality not always-approve",
+      "kind": "criticality"
+    },
+    {
+      "id": "gate_auto",
+      "type": "gate",
+      "label": "Auto-approve rule met",
+      "kind": "auto_approve"
+    },
+    {
+      "id": "approve_buyer",
+      "type": "approval",
+      "label": "Buyer approves purchase",
+      "role": "buyer",
+      "sla_hours": 24
+    },
+    {
+      "id": "notify_rejected",
+      "type": "notify",
+      "label": "Draft: decision declined",
+      "mode": "draft",
+      "to_role": "maintenance_planner",
+      "template": "approval_rejected",
+      "status": "planned"
+    },
+    {
+      "id": "act_pr",
+      "type": "action",
+      "label": "SAP purchase requisition",
+      "action": "sap_pr"
+    },
+    {
+      "id": "recon",
+      "type": "reconcile",
+      "label": "Requisition number returned",
+      "systems": [
+        "SAP"
+      ],
+      "tolerance": 0
+    },
+    {
+      "id": "comp_pr",
+      "type": "compensation",
+      "label": "Delete the requisition item (manual)",
+      "compensates": "act_pr",
+      "mode": "manual"
+    },
+    {
+      "id": "notify_raised",
+      "type": "notify",
+      "label": "Draft: requisition raised",
+      "mode": "draft",
+      "to_role": "buyer",
+      "template": "requisition_raised",
+      "status": "planned"
+    },
+    {
+      "id": "notify_failed",
+      "type": "notify",
+      "label": "Draft: execution failed",
+      "mode": "draft",
+      "to_role": "maintenance_manager",
+      "template": "execution_failed",
+      "status": "planned"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trg_scan",
+      "to": "det_shortage",
+      "condition": "always"
+    },
+    {
+      "from": "trg_work_order",
+      "to": "det_shortage",
+      "condition": "always"
+    },
+    {
+      "from": "trg_manual",
+      "to": "det_shortage",
+      "condition": "always"
+    },
+    {
+      "from": "det_shortage",
+      "to": "gate_no_surplus",
+      "condition": "match"
+    },
+    {
+      "from": "gate_no_surplus",
+      "to": "gate_requisition",
+      "condition": "pass"
+    },
+    {
+      "from": "gate_requisition",
+      "to": "gate_value",
+      "condition": "pass"
+    },
+    {
+      "from": "gate_requisition",
+      "to": "approve_buyer",
+      "condition": "fail"
+    },
+    {
+      "from": "gate_value",
+      "to": "gate_critical",
+      "condition": "pass"
+    },
+    {
+      "from": "gate_value",
+      "to": "approve_buyer",
+      "condition": "fail"
+    },
+    {
+      "from": "gate_critical",
+      "to": "gate_auto",
+      "condition": "pass"
+    },
+    {
+      "from": "gate_critical",
+      "to": "approve_buyer",
+      "condition": "fail"
+    },
+    {
+      "from": "gate_auto",
+      "to": "act_pr",
+      "condition": "pass"
+    },
+    {
+      "from": "gate_auto",
+      "to": "approve_buyer",
+      "condition": "fail"
+    },
+    {
+      "from": "approve_buyer",
+      "to": "act_pr",
+      "condition": "approved"
+    },
+    {
+      "from": "approve_buyer",
+      "to": "notify_rejected",
+      "condition": "rejected"
+    },
+    {
+      "from": "act_pr",
+      "to": "recon",
+      "condition": "success"
+    },
+    {
+      "from": "act_pr",
+      "to": "comp_pr",
+      "condition": "failure"
+    },
+    {
+      "from": "recon",
+      "to": "notify_raised",
+      "condition": "match"
+    },
+    {
+      "from": "recon",
+      "to": "comp_pr",
+      "condition": "mismatch"
+    },
+    {
+      "from": "comp_pr",
+      "to": "notify_failed",
+      "condition": "always"
+    }
+  ]
+}

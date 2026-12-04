@@ -1,0 +1,627 @@
+{
+ "as_of": "2026-12-02",
+ "scope": "44-SKU critical-spares slice of Ostrander Specialty Chemicals, Inc. (plant 1710 Pasadena Works, plant 1720 Geismar Works)",
+ "carrying_cost_rate": 0.25,
+ "inventory": {
+  "total_value_usd": 163009.21,
+  "sku_count": 44,
+  "stocked_positions": 106
+ },
+ "scene1_master_data": {
+  "duplicate_groups": 1,
+  "duplicate_items": 2,
+  "records_cleansed_to_noun_modifier": 44,
+  "discontinued_with_successor": 2,
+  "inventory_freed_usd": 498.0,
+  "detail": [
+   {
+    "items": [
+     "BRG-6310",
+     "BRG-6310-SKF"
+    ],
+    "storeroom": "CENTRAL",
+    "combined_stock": 24,
+    "merged_max": 12,
+    "excess_units": 12,
+    "value_usd": 498.0
+   }
+  ]
+ },
+ "scene2_move_dont_buy": {
+  "short_positions": 23,
+  "solved_by_transfer": 17,
+  "need_purchase": 5,
+  "covered_by_in_transit": 1,
+  "purchase_avoided_usd": 21185.06,
+  "transfers": [
+   {
+    "item": "BLT-B68",
+    "storeroom": "SATELLITE",
+    "available": 1,
+    "safety_stock": 2,
+    "units": 3,
+    "criticality": "B",
+    "wonum": "WO-10305",
+    "asset": "CV-14",
+    "due_in_days": 6,
+    "supplier_lead_days": 4,
+    "action": "move",
+    "purchase_avoided_usd": 66.0,
+    "lead_days_avoided": 3,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL",
+     "NASH-MAIN"
+    ]
+   },
+   {
+    "item": "BLT-SYNC-8M",
+    "storeroom": "SATELLITE",
+    "available": -1,
+    "safety_stock": 2,
+    "units": 5,
+    "criticality": "B",
+    "wonum": "WO-10484",
+    "asset": "CV-15",
+    "due_in_days": 9,
+    "supplier_lead_days": 7,
+    "action": "move",
+    "purchase_avoided_usd": 369.2,
+    "lead_days_avoided": 6,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL",
+     "NASH-MAIN"
+    ]
+   },
+   {
+    "item": "BRG-22210",
+    "storeroom": "CENTRAL",
+    "available": -1,
+    "safety_stock": 1,
+    "units": 2,
+    "criticality": "B",
+    "wonum": "WO-20499",
+    "asset": "F-22",
+    "due_in_days": 5,
+    "supplier_lead_days": 14,
+    "action": "move",
+    "purchase_avoided_usd": 180.52,
+    "lead_days_avoided": 13,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "NASH-MAIN",
+     "SATELLITE"
+    ]
+   },
+   {
+    "item": "BRG-6204",
+    "storeroom": "SATELLITE",
+    "available": 0,
+    "safety_stock": 2,
+    "units": 3,
+    "criticality": "B",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 5,
+    "action": "move",
+    "purchase_avoided_usd": 34.02,
+    "lead_days_avoided": 4,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL",
+     "NASH-MAIN"
+    ]
+   },
+   {
+    "item": "BRG-6205",
+    "storeroom": "SATELLITE",
+    "available": -3,
+    "safety_stock": 2,
+    "units": 7,
+    "criticality": "B",
+    "wonum": "WO-10231",
+    "asset": "D-110",
+    "due_in_days": 3,
+    "supplier_lead_days": 5,
+    "action": "move",
+    "purchase_avoided_usd": 99.4,
+    "lead_days_avoided": 4,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "CENTRAL",
+     "NASH-MAIN"
+    ]
+   },
+   {
+    "item": "BRG-6206",
+    "storeroom": "SATELLITE",
+    "available": 0,
+    "safety_stock": 2,
+    "units": 5,
+    "criticality": "B",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 5,
+    "action": "move",
+    "purchase_avoided_usd": 79.65,
+    "lead_days_avoided": 4,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL",
+     "NASH-MAIN"
+    ]
+   },
+   {
+    "item": "BRG-6310",
+    "storeroom": "SATELLITE",
+    "available": 0,
+    "safety_stock": 1,
+    "units": 2,
+    "criticality": "B",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 6,
+    "action": "move",
+    "purchase_avoided_usd": 76.0,
+    "lead_days_avoided": 5,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL"
+    ]
+   },
+   {
+    "item": "CON-3P-40A",
+    "storeroom": "NASH-MAIN",
+    "available": -1,
+    "safety_stock": 2,
+    "units": 4,
+    "criticality": "B",
+    "wonum": "WO-20488",
+    "asset": "F-22",
+    "due_in_days": 5,
+    "supplier_lead_days": 8,
+    "action": "move",
+    "purchase_avoided_usd": 382.56,
+    "lead_days_avoided": 7,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "CENTRAL",
+     "SATELLITE"
+    ]
+   },
+   {
+    "item": "COUP-GRID-1060",
+    "storeroom": "NASH-MAIN",
+    "available": 0,
+    "safety_stock": 2,
+    "units": 3,
+    "criticality": "B",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 12,
+    "action": "move",
+    "purchase_avoided_usd": 437.04,
+    "lead_days_avoided": 11,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL",
+     "SATELLITE"
+    ]
+   },
+   {
+    "item": "FLT-AIR-220",
+    "storeroom": "SATELLITE",
+    "available": 0,
+    "safety_stock": 2,
+    "units": 3,
+    "criticality": "C",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 5,
+    "action": "move",
+    "purchase_avoided_usd": 115.95,
+    "lead_days_avoided": 4,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL"
+    ]
+   },
+   {
+    "item": "GSK-SPW-150",
+    "storeroom": "SATELLITE",
+    "available": 3,
+    "safety_stock": 10,
+    "units": 17,
+    "criticality": "C",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 7,
+    "action": "move",
+    "purchase_avoided_usd": 144.5,
+    "lead_days_avoided": 6,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL"
+    ]
+   },
+   {
+    "item": "IMP-PMP-4X3",
+    "storeroom": "CENTRAL",
+    "available": -1,
+    "safety_stock": 1,
+    "units": 2,
+    "criticality": "B",
+    "wonum": "WO-10377",
+    "asset": "P-121",
+    "due_in_days": 5,
+    "supplier_lead_days": 42,
+    "action": "move",
+    "purchase_avoided_usd": 3700.0,
+    "lead_days_avoided": 41,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "NASH-MAIN"
+    ]
+   },
+   {
+    "item": "MTR-5HP-1800",
+    "storeroom": "SATELLITE",
+    "available": -1,
+    "safety_stock": 2,
+    "units": 4,
+    "criticality": "B",
+    "wonum": "WO-10468",
+    "asset": "K-301",
+    "due_in_days": 3,
+    "supplier_lead_days": 21,
+    "action": "move",
+    "purchase_avoided_usd": 2476.28,
+    "lead_days_avoided": 20,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "CENTRAL",
+     "NASH-MAIN"
+    ]
+   },
+   {
+    "item": "SEAL-3300",
+    "storeroom": "NASH-MAIN",
+    "available": -2,
+    "safety_stock": 1,
+    "units": 4,
+    "criticality": "A",
+    "wonum": "WO-20418",
+    "asset": "P-207A",
+    "due_in_days": 2,
+    "supplier_lead_days": 28,
+    "action": "move",
+    "purchase_avoided_usd": 2560.0,
+    "lead_days_avoided": 27,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "CENTRAL"
+    ]
+   },
+   {
+    "item": "SNS-PROX-M18",
+    "storeroom": "NASH-MAIN",
+    "available": 0,
+    "safety_stock": 2,
+    "units": 3,
+    "criticality": "C",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 7,
+    "action": "move",
+    "purchase_avoided_usd": 121.32,
+    "lead_days_avoided": 6,
+    "supplier_misses_due_date": false,
+    "donors": [
+     "CENTRAL",
+     "SATELLITE"
+    ]
+   },
+   {
+    "item": "VFD-ACS580-15",
+    "storeroom": "SATELLITE",
+    "available": -3,
+    "safety_stock": 1,
+    "units": 4,
+    "criticality": "B",
+    "wonum": "WO-10412",
+    "asset": "CT-4",
+    "due_in_days": 4,
+    "supplier_lead_days": 35,
+    "action": "move",
+    "purchase_avoided_usd": 9600.0,
+    "lead_days_avoided": 34,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "CENTRAL"
+    ]
+   },
+   {
+    "item": "VLV-SOL-24",
+    "storeroom": "SATELLITE",
+    "available": -1,
+    "safety_stock": 2,
+    "units": 6,
+    "criticality": "B",
+    "wonum": "WO-10496",
+    "asset": "CV-14",
+    "due_in_days": 6,
+    "supplier_lead_days": 9,
+    "action": "move",
+    "purchase_avoided_usd": 742.62,
+    "lead_days_avoided": 8,
+    "supplier_misses_due_date": true,
+    "donors": [
+     "CENTRAL",
+     "NASH-MAIN"
+    ]
+   }
+  ],
+  "purchases": [
+   {
+    "item": "MTR-10HP-1800",
+    "storeroom": "NASH-MAIN",
+    "available": 0,
+    "safety_stock": 1,
+    "units": 2,
+    "criticality": "B",
+    "wonum": null,
+    "asset": null,
+    "due_in_days": null,
+    "supplier_lead_days": 21,
+    "action": "buy",
+    "po_value_usd": 1908.98,
+    "reason": "no surplus at any plant"
+   },
+   {
+    "item": "MTR-10HP-1800",
+    "storeroom": "SATELLITE",
+    "available": -1,
+    "safety_stock": 1,
+    "units": 3,
+    "criticality": "B",
+    "wonum": "WO-10479",
+    "asset": "D-110",
+    "due_in_days": 8,
+    "supplier_lead_days": 21,
+    "action": "buy",
+    "po_value_usd": 2863.47,
+    "reason": "no surplus at any plant"
+   },
+   {
+    "item": "PLC-1756-IB16",
+    "storeroom": "NASH-MAIN",
+    "available": -3,
+    "safety_stock": 1,
+    "units": 4,
+    "criticality": "A",
+    "wonum": "WO-20455",
+    "asset": "R-3",
+    "due_in_days": 10,
+    "supplier_lead_days": 21,
+    "action": "buy",
+    "po_value_usd": 3560.0,
+    "reason": "no surplus at any plant"
+   },
+   {
+    "item": "PLC-1756-OB16",
+    "storeroom": "NASH-MAIN",
+    "available": -3,
+    "safety_stock": 2,
+    "units": 8,
+    "criticality": "A",
+    "wonum": "WO-20503",
+    "asset": "F-22",
+    "due_in_days": 34,
+    "supplier_lead_days": 21,
+    "action": "buy",
+    "po_value_usd": 6189.12,
+    "reason": "no surplus at any plant"
+   },
+   {
+    "item": "SEAL-3310",
+    "storeroom": "CENTRAL",
+    "available": -1,
+    "safety_stock": 3,
+    "units": 7,
+    "criticality": "A",
+    "wonum": "WO-10473",
+    "asset": "AG-12",
+    "due_in_days": 7,
+    "supplier_lead_days": 28,
+    "action": "buy",
+    "po_value_usd": 5021.31,
+    "reason": "no surplus at any plant"
+   }
+  ]
+ },
+ "scene3_eo": {
+  "positions": 3,
+  "value_usd": 13420.78,
+  "annual_carrying_cost_usd": 3355.2,
+  "detail": [
+   {
+    "item": "BRG-22210",
+    "storeroom": "NASH-MAIN",
+    "units": 3,
+    "months_idle": 25,
+    "value_usd": 270.78,
+    "annual_carrying_cost_usd": 67.7,
+    "lifecycle": "ACTIVE"
+   },
+   {
+    "item": "IMP-PMP-4X3",
+    "storeroom": "NASH-MAIN",
+    "units": 6,
+    "months_idle": 26,
+    "value_usd": 11100.0,
+    "annual_carrying_cost_usd": 2775.0,
+    "lifecycle": "ACTIVE"
+   },
+   {
+    "item": "PLC-AI-8",
+    "storeroom": "NASH-MAIN",
+    "units": 5,
+    "months_idle": 27,
+    "value_usd": 2050.0,
+    "annual_carrying_cost_usd": 512.5,
+    "lifecycle": "DISCONTINUED"
+   }
+  ]
+ },
+ "scene4_critical_approval": {
+  "positions": 10,
+  "detail": [
+   {
+    "item": "PLC-1756-IB16",
+    "storeroom": "CENTRAL",
+    "available": 1,
+    "reorder_point": 1,
+    "asset": "Batch reactor control rack R-3",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "PLC-1756-IB16",
+    "storeroom": "NASH-MAIN",
+    "available": -3,
+    "reorder_point": 1,
+    "asset": "Batch reactor control rack R-3",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "PLC-1756-OB16",
+    "storeroom": "CENTRAL",
+    "available": 4,
+    "reorder_point": 4,
+    "asset": "Batch reactor control rack R-3",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "PLC-1756-OB16",
+    "storeroom": "NASH-MAIN",
+    "available": -3,
+    "reorder_point": 5,
+    "asset": "Batch reactor control rack R-3",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "PLC-1756-OB16",
+    "storeroom": "SATELLITE",
+    "available": 5,
+    "reorder_point": 5,
+    "asset": "Batch reactor control rack R-3",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "SEAL-3300",
+    "storeroom": "NASH-MAIN",
+    "available": -2,
+    "reorder_point": 2,
+    "asset": "Reactor feed pump P-207A",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "SEAL-3300",
+    "storeroom": "SATELLITE",
+    "available": 1,
+    "reorder_point": 1,
+    "asset": "Reactor feed pump P-207A",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "SEAL-3310",
+    "storeroom": "CENTRAL",
+    "available": -1,
+    "reorder_point": 6,
+    "asset": "Resin transfer pump P-118",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "SEAL-3310",
+    "storeroom": "NASH-MAIN",
+    "available": 5,
+    "reorder_point": 5,
+    "asset": "Resin transfer pump P-118",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   },
+   {
+    "item": "SEAL-3310",
+    "storeroom": "SATELLITE",
+    "available": 4,
+    "reorder_point": 4,
+    "asset": "Resin transfer pump P-118",
+    "asset_criticality": "critical",
+    "approval": "mandatory (criticality A)"
+   }
+  ]
+ },
+ "site_projection": {
+  "label": "projection from industry benchmarks",
+  "inputs": {
+   "material_numbers": 18000,
+   "stores_inventory_usd": 9000000,
+   "positions": 43364,
+   "benchmarks": {
+    "duplicate_rate": 0.12,
+    "obsolete_rate": 0.08,
+    "carrying_cost": 0.25,
+    "inventory_reduction": 0.2
+   }
+  },
+  "duplicates": {
+   "material_numbers": 2160,
+   "formula": "18,000 x 12% duplicate rate (slice measured: 2 of 44 = 5%)"
+  },
+  "obsolete_stock_usd": {
+   "value": 720000,
+   "formula": "$9,000,000 x 8% obsolete rate (slice measured E&O share: 8.2%)"
+  },
+  "obsolete_carrying_cost_usd_per_year": {
+   "value": 180000,
+   "formula": "$9,000,000 x 8% x 25% carrying cost"
+  },
+  "inventory_reduction_usd": {
+   "value": 1800000,
+   "formula": "$9,000,000 x ~20% average inventory reduction (duplicates, obsolescence, excess; components overlap, not additive)"
+  },
+  "carrying_cost_saved_usd_per_year": {
+   "value": 450000,
+   "formula": "$1,800,000 x 25% carrying cost"
+  },
+  "purchases_avoided_by_moving_usd": {
+   "value": 1169661,
+   "formula": "$9,000,000 x slice measured move-instead-of-buy rate 13.0% ($21,185 / $163,009)"
+  },
+  "short_positions": {
+   "value": 9409,
+   "formula": "43364 positions x slice measured 21.7% short (23 of 106)"
+  }
+ },
+ "headline": {
+  "stockout_positions_resolved_by_transfer": 17,
+  "capital_freed_or_avoided_usd": 21683.06,
+  "eo_value_usd": 13420.78,
+  "duplicates_found": 1
+ }
+}

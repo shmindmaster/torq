@@ -1,0 +1,51 @@
+{
+  "id": "drift_reconcile",
+  "title": "Drift reconcile (561 / 562)",
+  "applies_to": {
+    "type": "reconciliation_drift"
+  },
+  "preconditions": [
+    "Maximo and SAP quantities of one record differ and still differ by the planned gap",
+    "Proposal approved by the plant controller (inventory adjustment changes stock value)",
+    "Maximo is the count of record"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "system": "AGENT",
+      "title": "Pre-check live balances",
+      "call": "Re-read Maximo inventory (mxapiinventory) and SAP unrestricted stock",
+      "codes": [
+        "PRECHECK"
+      ]
+    },
+    {
+      "n": 2,
+      "system": "SAP",
+      "title": "Post the adjustment",
+      "call": "BAPI_GOODSMVT_CREATE GM_CODE 05 movement 561 (add) or 562 (remove)",
+      "codes": [
+        "SAP_56[12]*"
+      ],
+      "reversal": "562 / 561"
+    },
+    {
+      "n": 3,
+      "system": "AGENT",
+      "title": "Reconcile both systems",
+      "call": "Re-read balances in SAP and Maximo and compare with the plan",
+      "codes": [
+        "RECONCILE"
+      ]
+    }
+  ],
+  "reversal": [
+    {
+      "title": "Reverse the adjustment",
+      "codes": [
+        "SAP_REVERSE_56[12]"
+      ]
+    }
+  ],
+  "approval_rule": "Always human approval: the plant controller."
+}

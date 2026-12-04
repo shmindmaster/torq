@@ -1,0 +1,32 @@
+{
+  "_note": "Master-data reference for harmonization (R1.1, R1.3). Manufacturer aliases, known suffix families and the cross-manufacturer interchange table come from the customer's catalogs and approved cross-references, never from a model. Edit this file, not code. The rows below are illustrative catalog data for the synthetic lab.",
+  "legal_suffixes": ["INC", "LTD", "LLC", "CORP", "CO", "GMBH", "AG", "SA", "PLC", "LP", "COMPANY", "CORPORATION", "LIMITED"],
+  "manufacturers": {
+    "SKF": ["SKF", "SKF USA", "S.K.F.", "SKF GROUP", "SKF BEARING", "SKF AB"],
+    "FAG": ["FAG", "FAG BEARINGS", "SCHAEFFLER FAG", "SCHAEFFLER GROUP FAG"],
+    "NSK": ["NSK", "NSK LTD", "NSK AMERICAS", "NSK CORPORATION"],
+    "JOHN CRANE": ["JOHN CRANE", "JOHN CRANE INC", "JOHN CRANE GROUP", "J.CRANE"],
+    "ALLEN-BRADLEY": ["ALLEN-BRADLEY", "ALLEN BRADLEY", "ROCKWELL AUTOMATION", "ROCKWELL"],
+    "GATES": ["GATES", "GATES CORPORATION", "GATES INDUSTRIAL"],
+    "PARKER": ["PARKER", "PARKER HANNIFIN", "PARKER-HANNIFIN"],
+    "ABB": ["ABB", "ABB INC", "ABB LTD"],
+    "SIEMENS": ["SIEMENS", "SIEMENS AG", "SIEMENS INDUSTRY"]
+  },
+  "suffix_families": {
+    "SKF": [["2RS1", "2RSH", "2RS"]],
+    "FAG": [["2RSR", "2RS"]],
+    "NSK": [["DDU", "DD"]]
+  },
+  "equivalents": [
+    {"id": "6204-2RS", "source": "bearing catalog cross-reference (sealed deep groove, 20x47x14)",
+     "parts": [{"manufacturer": "SKF", "mpn": "6204-2RSH"}, {"manufacturer": "SKF", "mpn": "6204-2RS1"}, {"manufacturer": "FAG", "mpn": "6204-2RSR"}, {"manufacturer": "NSK", "mpn": "6204DDU"}]},
+    {"id": "6205-2RS", "source": "bearing catalog cross-reference (sealed deep groove, 25x52x15)",
+     "parts": [{"manufacturer": "SKF", "mpn": "6205-2RSH"}, {"manufacturer": "SKF", "mpn": "6205-2RS1"}, {"manufacturer": "FAG", "mpn": "6205-2RSR"}, {"manufacturer": "NSK", "mpn": "6205DDU"}]},
+    {"id": "6206-2RS", "source": "bearing catalog cross-reference (sealed deep groove, 30x62x16)",
+     "parts": [{"manufacturer": "SKF", "mpn": "6206-2RSH"}, {"manufacturer": "SKF", "mpn": "6206-2RS1"}, {"manufacturer": "FAG", "mpn": "6206-2RSR"}, {"manufacturer": "NSK", "mpn": "6206DDU"}]},
+    {"id": "6305-2RS", "source": "bearing catalog cross-reference (sealed deep groove, 25x62x17)",
+     "parts": [{"manufacturer": "SKF", "mpn": "6305-2RSH"}, {"manufacturer": "SKF", "mpn": "6305-2RS1"}, {"manufacturer": "FAG", "mpn": "6305-2RSR"}, {"manufacturer": "NSK", "mpn": "6305DDU"}]},
+    {"id": "6310-2RS", "source": "bearing catalog cross-reference (sealed deep groove, 50x110x27)",
+     "parts": [{"manufacturer": "SKF", "mpn": "6310-2RS1"}, {"manufacturer": "FAG", "mpn": "6310-2RSR"}, {"manufacturer": "NSK", "mpn": "6310DDU"}]}
+  ]
+}

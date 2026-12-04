@@ -1,0 +1,67 @@
+meta {
+  name: 03 SOAP-RFC BAPI_GOODSMVT_CREATE (311)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{sapBase}}/sap/bc/soap/rfc?sap-client={{sapClient}}
+  body: xml
+  auth: basic
+}
+
+params:query {
+  sap-client: {{sapClient}}
+}
+
+headers {
+  Content-Type: text/xml; charset=utf-8
+  SOAPAction: ""
+}
+
+auth:basic {
+  username: {{sapUser}}
+  password: {{sapPassword}}
+}
+
+body:xml {
+  <?xml version="1.0" encoding="utf-8"?>
+  <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+      <urn:BAPI_GOODSMVT_CREATE xmlns:urn="urn:sap-com:document:sap:rfc:functions">
+        <GOODSMVT_HEADER>
+          <PSTNG_DATE>{{postingDate}}</PSTNG_DATE>
+          <DOC_DATE>{{postingDate}}</DOC_DATE>
+          <REF_DOC_NO>BRUNO311SOAP</REF_DOC_NO>
+          <HEADER_TXT>Bruno 311 via SOAP-RFC</HEADER_TXT>
+        </GOODSMVT_HEADER>
+        <GOODSMVT_CODE>
+          <GM_CODE>04</GM_CODE>
+        </GOODSMVT_CODE>
+        <GOODSMVT_ITEM>
+          <item>
+            <MATERIAL>BRG-6205</MATERIAL>
+            <PLANT>1710</PLANT>
+            <STGE_LOC>171A</STGE_LOC>
+            <MOVE_TYPE>311</MOVE_TYPE>
+            <ENTRY_QNT>1</ENTRY_QNT>
+            <ENTRY_UOM>EA</ENTRY_UOM>
+            <MOVE_STLOC>171B</MOVE_STLOC>
+          </item>
+        </GOODSMVT_ITEM>
+        <RETURN/>
+      </urn:BAPI_GOODSMVT_CREATE>
+    </soapenv:Body>
+  </soapenv:Envelope>
+}
+
+tests {
+  test("RETURN has no E/A row", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(String(res.getBody())).to.not.match(/<TYPE>[EA]<\/TYPE>/);
+  });
+}
+
+docs {
+  Structures: GOODSMVT_HEADER = BAPI2017_GM_HEAD_01, GOODSMVT_CODE = BAPI2017_GM_CODE, GOODSMVT_ITEM = BAPI2017_GM_ITEM_CREATE, RETURN = BAPIRET2. HTTP 200 is not success: check RETURN for TYPE E or A. On a real S/4 /sap/bc/soap/rfc is stateless, so the posting needs BAPI_TRANSACTION_COMMIT in the same request; the lab's Z_ST_GOODSMVT wrapper does that. The mock commits staged work unless it is started with --isolated-sessions.
+}

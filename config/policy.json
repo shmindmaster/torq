@@ -1,0 +1,23 @@
+{
+  "_note": "Governance and detection thresholds. Everything the agent decides about approval comes from this file.",
+  "approval_value_threshold": 5000,
+  "always_approve_criticality": ["A"],
+  "auto_approve": {
+    "enabled": true,
+    "criticality": ["C"],
+    "max_value": 500,
+    "types": ["transfer"],
+    "scopes": ["intra_plant"]
+  },
+  "requisition_requires_approval": true,
+  "eo_idle_months": 18,
+  "reconcile_tolerance": 0,
+  "sto_mode": "two_step",
+  "requisition_system": "SAP",
+  "transfer_days": {"intra_plant": 0, "cross_plant": 1},
+  "transfer_cost": {"intra_plant": 15, "cross_plant": 120},
+  "active_wo_statuses": ["APPR", "WMATL", "WSCH", "INPRG"],
+  "risk_weights": {"A": 3, "B": 2, "C": 1},
+  "risk_levels": {"high": 10, "medium": 4},
+  "harmonize": {"merge_min": 0.9, "block_min": 0.75, "warn_text_min": 0.5}
+}

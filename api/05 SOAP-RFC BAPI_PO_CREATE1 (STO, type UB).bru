@@ -1,0 +1,104 @@
+meta {
+  name: 05 SOAP-RFC BAPI_PO_CREATE1 (STO, type UB)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{sapBase}}/sap/bc/soap/rfc?sap-client={{sapClient}}
+  body: xml
+  auth: basic
+}
+
+params:query {
+  sap-client: {{sapClient}}
+}
+
+headers {
+  Content-Type: text/xml; charset=utf-8
+  SOAPAction: ""
+}
+
+auth:basic {
+  username: {{sapUser}}
+  password: {{sapPassword}}
+}
+
+body:xml {
+  <?xml version="1.0" encoding="utf-8"?>
+  <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Body>
+      <urn:BAPI_PO_CREATE1 xmlns:urn="urn:sap-com:document:sap:rfc:functions">
+        <POHEADER>
+          <COMP_CODE>1710</COMP_CODE>
+          <DOC_TYPE>UB</DOC_TYPE>
+          <PURCH_ORG>1710</PURCH_ORG>
+          <PUR_GROUP>001</PUR_GROUP>
+          <SUPPL_PLNT>1710</SUPPL_PLNT>
+          <REF_1>BRUNO-STO</REF_1>
+        </POHEADER>
+        <POHEADERX>
+          <COMP_CODE>X</COMP_CODE>
+          <DOC_TYPE>X</DOC_TYPE>
+          <PURCH_ORG>X</PURCH_ORG>
+          <PUR_GROUP>X</PUR_GROUP>
+          <SUPPL_PLNT>X</SUPPL_PLNT>
+          <REF_1>X</REF_1>
+        </POHEADERX>
+        <POITEM>
+          <item>
+            <PO_ITEM>00010</PO_ITEM>
+            <MATERIAL>SEAL-3300</MATERIAL>
+            <PLANT>1720</PLANT>
+            <STGE_LOC>172A</STGE_LOC>
+            <QUANTITY>1</QUANTITY>
+            <SUPPL_PLNT>1710</SUPPL_PLNT>
+            <ISSUE_STLOC>171A</ISSUE_STLOC>
+          </item>
+        </POITEM>
+        <POITEMX>
+          <item>
+            <PO_ITEM>00010</PO_ITEM>
+            <PO_ITEMX>X</PO_ITEMX>
+            <MATERIAL>X</MATERIAL>
+            <PLANT>X</PLANT>
+            <STGE_LOC>X</STGE_LOC>
+            <QUANTITY>X</QUANTITY>
+            <SUPPL_PLNT>X</SUPPL_PLNT>
+            <ISSUE_STLOC>X</ISSUE_STLOC>
+          </item>
+        </POITEMX>
+        <POSCHEDULE>
+          <item>
+            <PO_ITEM>00010</PO_ITEM>
+            <SCHED_LINE>0001</SCHED_LINE>
+            <DELIVERY_DATE>{{postingDate}}</DELIVERY_DATE>
+            <QUANTITY>1</QUANTITY>
+          </item>
+        </POSCHEDULE>
+        <POSCHEDULEX>
+          <item>
+            <PO_ITEM>00010</PO_ITEM>
+            <SCHED_LINE>0001</SCHED_LINE>
+            <PO_ITEMX>X</PO_ITEMX>
+            <SCHED_LINEX>X</SCHED_LINEX>
+            <DELIVERY_DATE>X</DELIVERY_DATE>
+            <QUANTITY>X</QUANTITY>
+          </item>
+        </POSCHEDULEX>
+        <RETURN/>
+      </urn:BAPI_PO_CREATE1>
+    </soapenv:Body>
+  </soapenv:Envelope>
+}
+
+tests {
+  test("STO number returned", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(String(res.getBody())).to.match(/<EXPPURCHASEORDER>\d+<\/EXPPURCHASEORDER>/);
+  });
+}
+
+docs {
+  Stock transport order: DOC_TYPE UB, SUPPL_PLNT 1710 supplies plant 1720 / sloc 172A. Structures: POHEADER = BAPIMEPOHEADER, POITEM = BAPIMEPOITEM, POSCHEDULE = BAPIMEPOSCHEDULE; each *X structure carries the change flags. REF_1 (IHREZ) holds the correlation reference. EXPPURCHASEORDER in the reply is the STO number.
+}

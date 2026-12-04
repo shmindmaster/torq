@@ -1,0 +1,73 @@
+{
+  "id": "drift_block",
+  "name": "Drift block: never move stock the two systems disagree about",
+  "description": "When Maximo and SAP disagree about a record beyond the reconcile tolerance, the agent proposes no movement for it and posts nothing. It drafts a block notice and a recount request. This workflow has no write node, and the validator keeps it that way for any node it would add without an approval or gate.",
+  "version": 1,
+  "priority": 100,
+  "applies_to": {
+    "types": [
+      "reconciliation_drift"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "trg_scan",
+      "type": "trigger",
+      "label": "Scheduled scan",
+      "kind": "scan_schedule",
+      "schedule": "daily 05:30, Maximo balances + reservations + SAP stock"
+    },
+    {
+      "id": "trg_manual",
+      "type": "trigger",
+      "label": "Manual scan",
+      "kind": "manual"
+    },
+    {
+      "id": "det_drift",
+      "type": "detect",
+      "label": "Maximo and SAP disagree",
+      "rule": "drift"
+    },
+    {
+      "id": "notify_block",
+      "type": "notify",
+      "label": "Draft: movements blocked",
+      "mode": "draft",
+      "to_role": "plant_controller",
+      "template": "drift_blocked",
+      "status": "planned"
+    },
+    {
+      "id": "notify_recount",
+      "type": "notify",
+      "label": "Draft: recount the bin",
+      "mode": "draft",
+      "to_role": "storeroom_lead",
+      "template": "recount_request",
+      "status": "planned"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trg_scan",
+      "to": "det_drift",
+      "condition": "always"
+    },
+    {
+      "from": "trg_manual",
+      "to": "det_drift",
+      "condition": "always"
+    },
+    {
+      "from": "det_drift",
+      "to": "notify_block",
+      "condition": "match"
+    },
+    {
+      "from": "notify_block",
+      "to": "notify_recount",
+      "condition": "always"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "merge_309",
+  "title": "Master-data merge (309)",
+  "applies_to": {
+    "type": "duplicate_item"
+  },
+  "preconditions": [
+    "Cluster confirmed by manufacturer part number, interchange table or both (attribute-only matches are review candidates, never merged)",
+    "Proposal approved by the master data steward",
+    "Duplicate balances in SAP and Maximo equal the planned quantities",
+    "Survivor and duplicates exist in every affected storeroom"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "system": "AGENT",
+      "title": "Pre-check live balances",
+      "call": "Re-read Maximo inventory (mxapiinventory) and SAP unrestricted stock",
+      "codes": [
+        "PRECHECK"
+      ]
+    },
+    {
+      "n": 2,
+      "system": "SAP",
+      "title": "Post 309 per plant and storage location",
+      "call": "OData A_MaterialDocumentHeader GoodsMovementCode 04 + IssgOrRcvgMaterial / BAPI_GOODSMVT_CREATE MOVE_MAT",
+      "codes": [
+        "SAP_309*"
+      ],
+      "reversal": "310"
+    },
+    {
+      "n": 3,
+      "system": "MAXIMO",
+      "title": "Move the balances to the survivor",
+      "call": "POST mxapiinventory/<id>?action=wsmethod:adjustCurrentBalance",
+      "codes": [
+        "MX_ADJUST",
+        "MX_MERGE_PLAN"
+      ],
+      "reversal": "adjust back"
+    },
+    {
+      "n": 4,
+      "system": "MAXIMO",
+      "title": "Set the duplicates to PENDOBS",
+      "call": "PATCH mxapiitem/<itemnum> status PENDOBS",
+      "codes": [
+        "MX_ITEM_PENDOBS"
+      ],
+      "reversal": "back to ACTIVE"
+    },
+    {
+      "n": 5,
+      "system": "AGENT",
+      "title": "Reconcile both systems",
+      "call": "Re-read balances in SAP and Maximo and compare with the plan",
+      "codes": [
+        "RECONCILE"
+      ]
+    }
+  ],
+  "reversal": [
+    {
+      "title": "Set the items back to ACTIVE",
+      "codes": [
+        "MX_ITEM_ACTIVE"
+      ]
+    },
+    {
+      "title": "Adjust the Maximo balances back",
+      "codes": [
+        "MX_ADJUST_BACK"
+      ]
+    },
+    {
+      "title": "Reverse the 309 documents with 310",
+      "codes": [
+        "SAP_REVERSE_309"
+      ]
+    }
+  ],
+  "approval_rule": "Human approval is always required (data steward)."
+}

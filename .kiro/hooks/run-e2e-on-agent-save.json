@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run end-to-end tests on agent save",
+      "description": "When a Python file under agent/ is saved, run the offline end-to-end suite (it starts its own mocks on free ports).",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)agent/.*\\.py$",
+      "action": { "type": "command", "command": "python3 -I tests/test_e2e.py" },
+      "timeout": 180
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_note": "Alert rules for the Analyze section. Edit here or on the Alerts page. Rules only read the proposal store and the audit log; a fired rule records an event and drafts a notification to the role below. Nothing is ever sent.",
+  "sla_hours": {"A": 4, "B": 24, "C": 72},
+  "rules": [
+    {"id": "critical_unapproved", "name": "Critical A shortage unapproved > 24h", "type": "unapproved_age", "enabled": true, "severity": "high",
+     "notify_role": "maintenance_manager", "params": {"criticality": ["A"], "hours": 24}},
+    {"id": "sap_error_rate", "name": "SAP error rate > 5% in 1h", "type": "error_rate", "enabled": true, "severity": "high",
+     "notify_role": "plant_controller", "params": {"system": "SAP", "threshold_pct": 5, "window_minutes": 60, "min_calls": 5}},
+    {"id": "maximo_error_rate", "name": "Maximo error rate > 5% in 1h", "type": "error_rate", "enabled": true, "severity": "medium",
+     "notify_role": "maintenance_planner", "params": {"system": "MAXIMO", "threshold_pct": 5, "window_minutes": 60, "min_calls": 5}},
+    {"id": "drift_critical", "name": "Drift detected on a critical item", "type": "drift", "enabled": true, "severity": "critical",
+     "notify_role": "storeroom_lead", "params": {"criticality": ["A"]}},
+    {"id": "compensation_fired", "name": "Compensation fired", "type": "compensation", "enabled": true, "severity": "high",
+     "notify_role": "plant_controller", "params": {"criticality": []}}
+  ]
+}

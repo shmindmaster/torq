@@ -1,0 +1,52 @@
+{
+  "id": "requisition",
+  "title": "Purchase requisition",
+  "applies_to": {
+    "type": "requisition"
+  },
+  "preconditions": [
+    "No stock anywhere in the network can cover the need before the due date",
+    "Proposal approved by the buyer (a purchase commits money)",
+    "Supplier lead time recorded"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "system": "AGENT",
+      "title": "Pre-check live balances",
+      "call": "Re-read Maximo inventory (mxapiinventory) and SAP unrestricted stock",
+      "codes": [
+        "PRECHECK"
+      ]
+    },
+    {
+      "n": 2,
+      "system": "SAP",
+      "title": "Create the purchase requisition",
+      "call": "BAPI_REQUISITION_CREATE / BAPI_PR_CREATE (TESTRUN first in real mode)",
+      "codes": [
+        "SAP_PR_CREATE",
+        "SAP_PR_PLAN"
+      ],
+      "reversal": "none: delete the requisition in ME52N"
+    },
+    {
+      "n": 3,
+      "system": "AGENT",
+      "title": "Reconcile",
+      "call": "Confirm the requisition exists in SAP",
+      "codes": [
+        "RECONCILE"
+      ]
+    }
+  ],
+  "reversal": [
+    {
+      "title": "Requisitions are reversed by the buyer in ME52N (no automatic undo)",
+      "codes": [
+        "SAP_PR_DELETE"
+      ]
+    }
+  ],
+  "approval_rule": "Always human approval: a purchase commits money."
+}

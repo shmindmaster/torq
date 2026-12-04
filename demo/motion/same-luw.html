@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="explainer-id" content="same-luw">
+<meta name="explainer-duration" content="22">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same-LUW wrappers</title>
+<style>
+
+@font-face{font-family:"Geist";src:url("fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Geist Mono";src:url("fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:block}
+:root{
+  /* web/app/globals.css, light theme, verbatim */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.488 0.243 264.376);
+  --primary-foreground: oklch(0.97 0.014 254.604);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.705 0.015 286.067);
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --radius: 0.45rem;
+  --sidebar: oklch(0.985 0 0);
+  /* status and system tones as used by web/components/shared (sky, indigo, emerald, amber) */
+  --sap: oklch(0.443 0.11 240.79);
+  --sap-bg: oklch(0.685 0.169 237.323 / 0.11);
+  --sap-bd: oklch(0.685 0.169 237.323 / 0.38);
+  --mx: oklch(0.457 0.24 277.023);
+  --mx-bg: oklch(0.585 0.233 277.117 / 0.10);
+  --mx-bd: oklch(0.585 0.233 277.117 / 0.25);
+  --ok: oklch(0.508 0.118 165.612);
+  --ok-bg: oklch(0.696 0.17 162.48 / 0.12);
+  --ok-bd: oklch(0.696 0.17 162.48 / 0.4);
+  --warn: oklch(0.555 0.163 48.4);
+  --warn-bg: oklch(0.769 0.188 70.08 / 0.14);
+  --warn-bd: oklch(0.769 0.188 70.08 / 0.5);
+  --bad-bg: oklch(0.577 0.245 27.325 / 0.055);
+  --bad-bd: oklch(0.577 0.245 27.325 / 0.4);
+  --ink: oklch(0.21 0.006 285.885);
+  --ink-2: oklch(0.274 0.006 286.033);
+  --ink-muted: oklch(0.705 0.015 286.067);
+  --r1: calc(var(--radius) * 0.8);
+  --r2: calc(var(--radius) * 1.4);
+  --r3: calc(var(--radius) * 1.8);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.05), 0 18px 40px -18px oklch(0.21 0.02 270 / 0.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--sidebar);color:var(--foreground);overflow:hidden}
+body{font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-size:28px;line-height:1.3;font-feature-settings:"tnum" 1,"ss01" 0;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0;background-image:radial-gradient(circle,oklch(0.86 0.01 286 / .9) 1.5px,transparent 1.6px);background-size:48px 48px;background-position:calc(var(--t,0) * -6px) calc(var(--t,0) * -3px);opacity:.55;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.glow{position:absolute;right:-240px;top:-300px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,oklch(0.623 0.214 259.815 / .13),transparent 62%)}
+.stage{position:absolute;inset:0;padding:60px 96px 56px;display:flex;flex-direction:column;gap:26px}
+html[data-layout="portrait"] .stage{padding:64px 64px 56px;gap:26px}
+.hdr{display:flex;align-items:center;gap:18px;height:46px;flex:none}
+.logo{width:42px;height:42px;border-radius:var(--r2);background:var(--primary);color:var(--primary-foreground);display:grid;place-items:center;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.brand{font-weight:650;font-size:26px;letter-spacing:-.01em}
+.brand span{color:var(--muted-foreground);font-weight:500}
+html[data-layout="portrait"] .brand span{display:none}
+.pill{white-space:nowrap}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px;border-radius:var(--r1);background:oklch(0.488 0.243 264.376 / .09);border:1.5px solid oklch(0.488 0.243 264.376 / .28);color:var(--primary);font-size:22px;font-weight:650;letter-spacing:.01em}
+.kicker{font-size:22px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
+.title{margin:0;font-size:68px;line-height:1.04;letter-spacing:-.035em;font-weight:650}
+html[data-layout="portrait"] .title{font-size:72px;line-height:1.05}
+.lead{font-size:32px;line-height:1.3;color:var(--muted-foreground);margin:0;font-weight:450}
+.label{font-size:22px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground)}
+.muted{color:var(--muted-foreground)}
+.mono,code{font-family:"Geist Mono",ui-monospace,Consolas,monospace;font-weight:600;letter-spacing:-.01em}
+.head{display:flex;flex-direction:column;gap:12px;flex:none}
+.main{flex:1;min-height:0;position:relative;display:grid;gap:28px}
+
+/* badges and chips */
+.sys{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:var(--r1);font-size:20px;font-weight:700;letter-spacing:.08em;border:1.5px solid;vertical-align:middle;white-space:nowrap}
+.sys.sap{background:var(--sap-bg);border-color:var(--sap-bd);color:var(--sap)}
+.sys.mx{background:var(--mx-bg);border-color:var(--mx-bd);color:var(--mx)}
+.sys.agent{background:var(--ink);border-color:var(--ink);color:var(--primary-foreground)}
+.chip{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:var(--r1);background:var(--secondary);border:1.5px solid var(--border);font-size:24px;font-weight:550;white-space:nowrap}
+.chip.mono{font-size:24px}
+.chip.blue{background:oklch(0.488 0.243 264.376 / .09);border-color:oklch(0.488 0.243 264.376 / .28);color:var(--primary)}
+.chip.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--destructive)}
+.chip.dark{background:var(--ink);border-color:var(--ink);color:var(--primary-foreground)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+
+/* cards. --a is the eased "active" amount, --d the eased "done" amount (set by the engine) */
+.card{background:var(--card);border:2px solid color-mix(in oklab,var(--border),var(--primary) calc(var(--a,0) * 100%));border-radius:var(--r2);box-shadow:var(--shadow),0 0 0 calc(var(--a,0) * 7px) oklch(0.488 0.243 264.376 / .12);padding:30px 34px;position:relative;min-width:0}
+.card.ink{background:var(--ink);border-color:var(--ink-2);color:var(--primary-foreground)}
+.card.ink .muted,.card.ink .label{color:var(--ink-muted)}
+.card.tone-ok{border-color:color-mix(in oklab,var(--border),oklch(0.696 0.17 162.48) calc(var(--a,0) * 100%))}
+.card.tone-warn{border-color:color-mix(in oklab,var(--border),oklch(0.769 0.188 70.08) calc(var(--a,0) * 100%));box-shadow:var(--shadow),0 0 0 calc(var(--a,0) * 7px) var(--warn-bg)}
+.card.bad{background:linear-gradient(0deg,var(--bad-bg),var(--bad-bg)),var(--card);border-color:var(--bad-bd)}
+.card.good{border-color:var(--ok-bd)}
+.card.dim{opacity:calc(1 - var(--d,0) * .0)}
+h2{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.025em;font-weight:650}
+h3{margin:0;font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.body{font-size:28px;line-height:1.32}
+.small{font-size:24px;line-height:1.32;color:var(--muted-foreground)}
+.num-xl{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:132px;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.num-l{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:64px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.docno{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:36px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.row2{display:flex;align-items:center;gap:14px}
+.rule{height:2px;background:var(--border);margin:18px 0}
+.card.ink .rule{background:var(--ink-2)}
+.dotb{width:14px;height:14px;border-radius:50%;background:var(--primary);flex:none}
+
+/* flow: a track that fills with --p (0..1) and a packet riding the front */
+.flow{position:relative;flex:none;background:var(--border);border-radius:99px;overflow:visible}
+.flow.h{height:8px;width:100%}
+.flow.v{width:8px;height:100%}
+.flow .fill{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--chart-1),var(--primary));transform-origin:0 0}
+.flow.h .fill{transform:scaleX(var(--p,0))}
+.flow.v .fill{transform:scaleY(var(--p,0));background:linear-gradient(180deg,var(--chart-1),var(--primary))}
+.flow .dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 7px oklch(0.488 0.243 264.376 / .18);transform:translate(-50%,-50%);opacity:calc(min(var(--p,0)*40,1) * min((1 - var(--p,0))*40,1))}
+.flow.h .dot{top:50%;left:calc(var(--p,0) * 100%)}
+.flow.v .dot{left:50%;top:calc(var(--p,0) * 100%)}
+.land-only{display:block}
+.port-only{display:none}
+html[data-layout="portrait"] .land-only{display:none}
+html[data-layout="portrait"] .port-only{display:block}
+.layer{position:absolute;inset:0}
+
+
+.l-main{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:30px}
+html[data-layout="portrait"] .l-main{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:20px;align-content:start}
+.col{display:flex;flex-direction:column;gap:14px;padding:30px 38px}
+.col h2{margin-top:2px;font-size:48px}
+.call{display:flex;align-items:center;gap:16px;padding:20px 26px;border-radius:var(--r2);background:var(--secondary);border:1.5px solid var(--border);font-family:"Geist Mono",monospace;font-weight:600;font-size:30px;letter-spacing:-.02em}
+.call .s{font-family:"Geist",sans-serif;font-size:22px;font-weight:650;letter-spacing:.08em;color:var(--muted-foreground);margin-left:auto;text-transform:uppercase}
+.sess{display:flex;align-items:center;gap:14px;color:var(--destructive);font-size:26px;font-weight:600;padding:8px 0}
+.sess::before,.sess::after{content:"";flex:1;border-top:2.5px dashed var(--bad-bd)}
+.res{margin-top:auto;padding:22px 28px;border-radius:var(--r2);font-size:34px;font-weight:600;line-height:1.3}
+.res.bad{background:var(--bad-bg);border:1.5px solid var(--bad-bd);color:var(--destructive)}
+.res.good{background:var(--ok-bg);border:1.5px solid var(--ok-bd);color:var(--ok)}
+.lu{border:2.5px solid var(--primary);border-radius:var(--r2);padding:14px;display:flex;flex-direction:column;gap:12px;background:oklch(0.488 0.243 264.376 / .04)}
+.lu .tag{font-size:22px;font-weight:700;letter-spacing:.1em;color:var(--primary);text-transform:uppercase;padding:2px 6px}
+.call.step{font-size:30px;padding:20px 26px}
+.wr{grid-column:1 / -1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 30px}
+.wr .chip{height:46px;font-family:"Geist Mono",monospace;font-weight:600;font-size:24px}
+html[data-layout="portrait"] .wr{grid-column:auto;padding:20px 26px;gap:12px}
+html[data-layout="portrait"] .col{padding:26px 30px;gap:14px}
+html[data-layout="portrait"] .col h2{font-size:42px}
+html[data-layout="portrait"] .call,html[data-layout="portrait"] .call.step{padding:16px 22px;font-size:28px}
+html[data-layout="portrait"] .res{padding:18px 24px;font-size:30px}
+html[data-layout="portrait"] .wr .chip{height:46px;font-size:22px}
+html[data-layout="portrait"] .lu{gap:10px;padding:12px}
+
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="glow"></div>
+<div class="stage">
+<div class="hdr">
+  <div class="logo">M</div>
+  <div class="brand">Torq <span>· Ostrander Specialty Chemicals</span></div>
+  <div class="sp"></div>
+  <span class="pill">Same-LUW wrappers</span>
+</div>
+
+<div class="head">
+  <div class="kicker" data-in="0.2" data-from="y" data-d="0.8">/sap/bc/soap/rfc is stateless</div>
+  <h1 class="title" data-in="0.5" data-from="y" data-d="0.8">A BAPI and its COMMIT share one call.</h1>
+</div>
+<div class="main l-main">
+  <article class="card col bad" data-in="1.4" data-from="x" data-d="1.0" data-on="1.6,9.6">
+    <div class="label">Two HTTP calls</div>
+    <h2>Nothing is saved</h2>
+    <div class="call" data-in="2.6" data-from="y" data-d="0.7">POST BAPI_PO_CREATE1<span class="s">Session A</span></div>
+    <div class="sess" data-in="4.0" data-from="y" data-d="0.6">no sap-contextid</div>
+    <div class="call" data-in="5.0" data-from="y" data-d="0.7">POST BAPI_TRANSACTION_COMMIT<span class="s">Session B</span></div>
+    <div class="res bad" data-in="7.0" data-from="y" data-d="0.8">EKKO has no row. The PO number was never committed.</div>
+  </article>
+  <article class="card col good" data-in="9.2" data-from="xr" data-d="1.0" data-on="9.6,22">
+    <div class="label">One SOAP call</div>
+    <h2>Z_ST_PO_CREATE</h2>
+    <div class="lu">
+      <div class="tag">One request · one LUW</div>
+      <div class="call step" data-in="10.6" data-from="y" data-d="0.7">1 · CALL BAPI_PO_CREATE1</div>
+      <div class="call step" data-in="12.4" data-from="y" data-d="0.7">2 · error or TESTRUN → ROLLBACK</div>
+      <div class="call step" data-in="14.2" data-from="y" data-d="0.7">3 · else COMMIT with WAIT = X</div>
+    </div>
+    <div class="res good" data-in="16.0" data-from="y" data-d="0.8">PO <code>4500002221</code> is in EKKO. <span class="sys sap">SAP</span></div>
+  </article>
+  <div class="card wr" data-in="17.2" data-from="up" data-d="0.9">
+    <span class="label">Function group ZST_LAB</span>
+    <span class="chip">Z_ST_GOODSMVT</span><span class="chip">Z_ST_GOODSMVT_CANCEL</span><span class="chip">Z_ST_PO_CREATE</span><span class="chip">Z_ST_DLV_STO</span><span class="chip">Z_ST_DLV_PGI</span><span class="chip">Z_ST_PR_CREATE</span>
+    <span class="chip warn">Goods issue stays local: note 2295840</span>
+  </div>
+</div>
+
+</div>
+<script>
+window.EXPLAINER = {duration: 22, id: 'same-luw'};
+
+
+(function () {
+  const D = window.EXPLAINER.duration;
+  const q = new URLSearchParams(location.search);
+  const seekRaw = q.get("t");
+  const seek = seekRaw === null || seekRaw === "" ? null : Number(seekRaw);
+  function applyLayout() {
+    const v = (q.get("v") || "").toLowerCase();
+    const portrait = v === "9x16" || v === "portrait" || (v !== "16x9" && v !== "landscape" && innerHeight > innerWidth);
+    document.documentElement.dataset.layout = portrait ? "portrait" : "landscape";
+  }
+  applyLayout();
+  const t0 = performance.now();
+  function clock(now) {
+    if (seek !== null && Number.isFinite(seek)) return Math.max(0, Math.min(D, seek));
+    const elapsed = (now - t0) / 1000;
+    if (q.get("loop") === "0") return Math.min(D, elapsed);
+    return elapsed % D;
+  }
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const outQuart = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 4);
+  const outExpo = (x) => { x = clamp(x, 0, 1); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+  const inOut = (x) => { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const reveals = Array.from(document.querySelectorAll("[data-in]"));
+  const actives = Array.from(document.querySelectorAll("[data-on]"));
+  const counts = Array.from(document.querySelectorAll("[data-count]"));
+  const flows = Array.from(document.querySelectorAll("[data-flow]"));
+  const fmt = {
+    int: (v) => String(Math.round(v)),
+    usd: (v) => "$" + Math.round(v).toLocaleString("en-US"),
+    neg: (v) => (Math.round(v) === 0 ? "0" : "−" + Math.round(v)),
+    pos: (v) => (Math.round(v) === 0 ? "0" : "+" + Math.round(v)),
+    usd2: (v) => "$" + v.toFixed(2),
+    pad: (v) => String(Math.round(v)).padStart(2, "0"),
+  };
+  function paint(t) {
+    document.documentElement.style.setProperty("--t", t.toFixed(3));
+    reveals.forEach(function (el) {
+      const a = +el.dataset.in;
+      const d = el.dataset.d === undefined ? 0.8 : +el.dataset.d;
+      const hasOut = el.dataset.out !== undefined;
+      const b = hasOut ? +el.dataset.out : Infinity;
+      const p = outQuart((t - a) / d);
+      const x = hasOut ? outQuart((t - b) / 0.5) : 0;
+      const o = p * (1 - x);
+      const k = 1 - p;
+      let tx = 0, ty = 0, s = 1, sx = 1;
+      const from = el.dataset.from || "y";
+      if (from === "y") ty = 34 * k - 14 * x;
+      else if (from === "up") ty = -30 * k;
+      else if (from === "x") tx = -64 * k;
+      else if (from === "xr") tx = 64 * k;
+      else if (from === "scale") s = 0.9 + 0.1 * p;
+      else if (from === "grow") sx = p;
+      el.style.opacity = o.toFixed(4);
+      el.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + (s * sx).toFixed(4) + "," + s.toFixed(4) + ")";
+      el.style.visibility = o < 0.004 ? "hidden" : "visible";
+    });
+    actives.forEach(function (el) {
+      const parts = el.dataset.on.split(",").map(Number);
+      const a = inOut((t - parts[0]) / 0.45) * (1 - inOut((t - parts[1]) / 0.45));
+      el.style.setProperty("--a", a.toFixed(4));
+      el.style.setProperty("--d", inOut((t - parts[1]) / 0.45).toFixed(4));
+    });
+    counts.forEach(function (el) {
+      const segs = el.dataset.count.split(";").map(function (s) { return s.split(",").map(Number); });
+      let v = segs[0][0];
+      segs.forEach(function (s) {
+        if (t >= s[2]) v = s[0] + (s[1] - s[0]) * outExpo((t - s[2]) / s[3]);
+      });
+      el.textContent = (fmt[el.dataset.fmt || "int"])(v);
+    });
+    flows.forEach(function (el) {
+      const parts = el.dataset.flow.split(",").map(Number);
+      el.style.setProperty("--p", inOut((t - parts[0]) / (parts[1] - parts[0])).toFixed(4));
+    });
+    document.documentElement.dataset.t = t.toFixed(3);
+    document.documentElement.dataset.ready = "1";
+  }
+  window.__seek = function (t) { paint(clamp(t, 0, D)); };
+  window.__duration = D;
+  window.__audit = function () {
+    const issues = [];
+    const W = innerWidth, H = innerHeight;
+    document.querySelectorAll("body *").forEach(function (el) {
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0) return;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      const label = (el.className && el.className.baseVal === undefined ? el.className : el.tagName) + "|" + (el.textContent || "").trim().slice(0, 28);
+      const out = function (n) { const q = n.getBoundingClientRect(); return q.right > W + 2 || q.bottom > H + 2 || q.left < -2 || q.top < -2; };
+      if (out(el) && !(el.parentElement && el.parentElement !== document.body && out(el.parentElement))) {
+        if (!el.closest(".glow,.bg")) issues.push("outside:" + label.replace(/\s+/g, " "));
+      }
+      if (el.scrollHeight > el.clientHeight + 2 && /hidden|auto|scroll/.test(cs.overflowY) && el.clientHeight > 0) issues.push("clip-y:" + label);
+      let own = "";
+      el.childNodes.forEach(function (n) { if (n.nodeType === 3) own += n.nodeValue; });
+      if (own.trim() && parseFloat(cs.fontSize) < 20) issues.push("small:" + cs.fontSize + ":" + own.trim().slice(0, 24));
+      if (own.trim() && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && cs.display !== "inline") issues.push("clip-x:" + label);
+    });
+    return issues;
+  };
+  addEventListener("resize", function () { applyLayout(); paint(clock(performance.now())); });
+  function frame(now) {
+    paint(clock(now));
+    if (seek === null) requestAnimationFrame(frame);
+  }
+  document.fonts.ready.then(function () { requestAnimationFrame(frame); });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="explainer-id" content="approval-policy">
+<meta name="explainer-duration" content="22">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval policy</title>
+<style>
+
+@font-face{font-family:"Geist";src:url("fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"Geist Mono";src:url("fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:block}
+:root{
+  /* web/app/globals.css, light theme, verbatim */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.488 0.243 264.376);
+  --primary-foreground: oklch(0.97 0.014 254.604);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.705 0.015 286.067);
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --radius: 0.45rem;
+  --sidebar: oklch(0.985 0 0);
+  /* status and system tones as used by web/components/shared (sky, indigo, emerald, amber) */
+  --sap: oklch(0.443 0.11 240.79);
+  --sap-bg: oklch(0.685 0.169 237.323 / 0.11);
+  --sap-bd: oklch(0.685 0.169 237.323 / 0.38);
+  --mx: oklch(0.457 0.24 277.023);
+  --mx-bg: oklch(0.585 0.233 277.117 / 0.10);
+  --mx-bd: oklch(0.585 0.233 277.117 / 0.25);
+  --ok: oklch(0.508 0.118 165.612);
+  --ok-bg: oklch(0.696 0.17 162.48 / 0.12);
+  --ok-bd: oklch(0.696 0.17 162.48 / 0.4);
+  --warn: oklch(0.555 0.163 48.4);
+  --warn-bg: oklch(0.769 0.188 70.08 / 0.14);
+  --warn-bd: oklch(0.769 0.188 70.08 / 0.5);
+  --bad-bg: oklch(0.577 0.245 27.325 / 0.055);
+  --bad-bd: oklch(0.577 0.245 27.325 / 0.4);
+  --ink: oklch(0.21 0.006 285.885);
+  --ink-2: oklch(0.274 0.006 286.033);
+  --ink-muted: oklch(0.705 0.015 286.067);
+  --r1: calc(var(--radius) * 0.8);
+  --r2: calc(var(--radius) * 1.4);
+  --r3: calc(var(--radius) * 1.8);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.05), 0 18px 40px -18px oklch(0.21 0.02 270 / 0.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--sidebar);color:var(--foreground);overflow:hidden}
+body{font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-size:28px;line-height:1.3;font-feature-settings:"tnum" 1,"ss01" 0;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:0;background-image:radial-gradient(circle,oklch(0.86 0.01 286 / .9) 1.5px,transparent 1.6px);background-size:48px 48px;background-position:calc(var(--t,0) * -6px) calc(var(--t,0) * -3px);opacity:.55;mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.glow{position:absolute;right:-240px;top:-300px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle,oklch(0.623 0.214 259.815 / .13),transparent 62%)}
+.stage{position:absolute;inset:0;padding:60px 96px 56px;display:flex;flex-direction:column;gap:26px}
+html[data-layout="portrait"] .stage{padding:64px 64px 56px;gap:26px}
+.hdr{display:flex;align-items:center;gap:18px;height:46px;flex:none}
+.logo{width:42px;height:42px;border-radius:var(--r2);background:var(--primary);color:var(--primary-foreground);display:grid;place-items:center;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.brand{font-weight:650;font-size:26px;letter-spacing:-.01em}
+.brand span{color:var(--muted-foreground);font-weight:500}
+html[data-layout="portrait"] .brand span{display:none}
+.pill{white-space:nowrap}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px;border-radius:var(--r1);background:oklch(0.488 0.243 264.376 / .09);border:1.5px solid oklch(0.488 0.243 264.376 / .28);color:var(--primary);font-size:22px;font-weight:650;letter-spacing:.01em}
+.kicker{font-size:22px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--primary)}
+.title{margin:0;font-size:68px;line-height:1.04;letter-spacing:-.035em;font-weight:650}
+html[data-layout="portrait"] .title{font-size:72px;line-height:1.05}
+.lead{font-size:32px;line-height:1.3;color:var(--muted-foreground);margin:0;font-weight:450}
+.label{font-size:22px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground)}
+.muted{color:var(--muted-foreground)}
+.mono,code{font-family:"Geist Mono",ui-monospace,Consolas,monospace;font-weight:600;letter-spacing:-.01em}
+.head{display:flex;flex-direction:column;gap:12px;flex:none}
+.main{flex:1;min-height:0;position:relative;display:grid;gap:28px}
+
+/* badges and chips */
+.sys{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:var(--r1);font-size:20px;font-weight:700;letter-spacing:.08em;border:1.5px solid;vertical-align:middle;white-space:nowrap}
+.sys.sap{background:var(--sap-bg);border-color:var(--sap-bd);color:var(--sap)}
+.sys.mx{background:var(--mx-bg);border-color:var(--mx-bd);color:var(--mx)}
+.sys.agent{background:var(--ink);border-color:var(--ink);color:var(--primary-foreground)}
+.chip{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:var(--r1);background:var(--secondary);border:1.5px solid var(--border);font-size:24px;font-weight:550;white-space:nowrap}
+.chip.mono{font-size:24px}
+.chip.blue{background:oklch(0.488 0.243 264.376 / .09);border-color:oklch(0.488 0.243 264.376 / .28);color:var(--primary)}
+.chip.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--destructive)}
+.chip.dark{background:var(--ink);border-color:var(--ink);color:var(--primary-foreground)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+
+/* cards. --a is the eased "active" amount, --d the eased "done" amount (set by the engine) */
+.card{background:var(--card);border:2px solid color-mix(in oklab,var(--border),var(--primary) calc(var(--a,0) * 100%));border-radius:var(--r2);box-shadow:var(--shadow),0 0 0 calc(var(--a,0) * 7px) oklch(0.488 0.243 264.376 / .12);padding:30px 34px;position:relative;min-width:0}
+.card.ink{background:var(--ink);border-color:var(--ink-2);color:var(--primary-foreground)}
+.card.ink .muted,.card.ink .label{color:var(--ink-muted)}
+.card.tone-ok{border-color:color-mix(in oklab,var(--border),oklch(0.696 0.17 162.48) calc(var(--a,0) * 100%))}
+.card.tone-warn{border-color:color-mix(in oklab,var(--border),oklch(0.769 0.188 70.08) calc(var(--a,0) * 100%));box-shadow:var(--shadow),0 0 0 calc(var(--a,0) * 7px) var(--warn-bg)}
+.card.bad{background:linear-gradient(0deg,var(--bad-bg),var(--bad-bg)),var(--card);border-color:var(--bad-bd)}
+.card.good{border-color:var(--ok-bd)}
+.card.dim{opacity:calc(1 - var(--d,0) * .0)}
+h2{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.025em;font-weight:650}
+h3{margin:0;font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.body{font-size:28px;line-height:1.32}
+.small{font-size:24px;line-height:1.32;color:var(--muted-foreground)}
+.num-xl{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:132px;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.num-l{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:64px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.docno{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;font-size:36px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.row2{display:flex;align-items:center;gap:14px}
+.rule{height:2px;background:var(--border);margin:18px 0}
+.card.ink .rule{background:var(--ink-2)}
+.dotb{width:14px;height:14px;border-radius:50%;background:var(--primary);flex:none}
+
+/* flow: a track that fills with --p (0..1) and a packet riding the front */
+.flow{position:relative;flex:none;background:var(--border);border-radius:99px;overflow:visible}
+.flow.h{height:8px;width:100%}
+.flow.v{width:8px;height:100%}
+.flow .fill{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--chart-1),var(--primary));transform-origin:0 0}
+.flow.h .fill{transform:scaleX(var(--p,0))}
+.flow.v .fill{transform:scaleY(var(--p,0));background:linear-gradient(180deg,var(--chart-1),var(--primary))}
+.flow .dot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 7px oklch(0.488 0.243 264.376 / .18);transform:translate(-50%,-50%);opacity:calc(min(var(--p,0)*40,1) * min((1 - var(--p,0))*40,1))}
+.flow.h .dot{top:50%;left:calc(var(--p,0) * 100%)}
+.flow.v .dot{left:50%;top:calc(var(--p,0) * 100%)}
+.land-only{display:block}
+.port-only{display:none}
+html[data-layout="portrait"] .land-only{display:none}
+html[data-layout="portrait"] .port-only{display:block}
+.layer{position:absolute;inset:0}
+
+
+.p-main{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr auto;gap:26px}
+html[data-layout="portrait"] .p-main{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;gap:18px;align-content:start}
+.rt{display:flex;flex-direction:column;gap:14px;padding:30px 32px}
+.rt .item{font-family:"Geist Mono",monospace;font-weight:600;font-size:40px;letter-spacing:-.03em}
+.iv{display:flex;flex-direction:column;gap:14px}
+.rt .val{display:flex;align-items:baseline;gap:14px}
+.rt .val .num-l{font-size:80px}
+.gauge{position:relative;height:18px;border-radius:99px;background:var(--secondary);border:1.5px solid var(--border);margin:10px 0 0}
+.gauge .gf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--primary);transform-origin:0 50%}
+.gauge .gm{position:absolute;top:-8px;bottom:-8px;width:4px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
+.gl{position:relative;height:30px;margin-top:16px;font-size:22px;color:var(--muted-foreground);font-weight:600}
+.gl span{position:absolute;top:0;white-space:nowrap}
+.gl .s0{left:0}.gl .sr{right:0}.gl .sm{transform:translateX(-50%)}
+.appr{margin-top:auto;display:flex;align-items:center;gap:18px;padding-top:18px;border-top:1.5px solid var(--border)}
+.appr .av{width:64px;height:64px;border-radius:var(--r2);background:var(--ink);color:var(--primary-foreground);display:grid;place-items:center;font-weight:650;font-size:26px;flex:none}
+.appr .av.auto{background:var(--ok);}
+.appr b{display:block;font-size:30px;font-weight:650;letter-spacing:-.02em}
+.appr span{font-size:24px;color:var(--muted-foreground)}
+.why{font-size:28px;line-height:1.3;color:var(--muted-foreground);margin:0}
+.others{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+html[data-layout="portrait"] .others{grid-column:auto;grid-template-columns:1fr}
+.oc{display:flex;align-items:center;gap:20px;padding:22px 30px}
+.oc .av{width:64px;height:64px;border-radius:var(--r2);background:var(--ink);color:var(--primary-foreground);display:grid;place-items:center;font-weight:650;font-size:26px;flex:none}
+.oc b{font-size:30px;font-weight:650;letter-spacing:-.02em}
+html[data-layout="portrait"] .rt{padding:22px 28px;gap:8px}
+html[data-layout="portrait"] .rt .item{font-size:34px}
+html[data-layout="portrait"] .iv{flex-direction:row;justify-content:space-between;align-items:center;gap:16px}
+html[data-layout="portrait"] .rt .val{flex-direction:column;align-items:flex-end;gap:2px}
+html[data-layout="portrait"] .rt .val .num-l{font-size:60px}
+html[data-layout="portrait"] .appr{padding-top:12px;gap:14px}
+html[data-layout="portrait"] .appr .av{width:56px;height:56px;font-size:24px}
+html[data-layout="portrait"] .others{grid-template-columns:1fr 1fr;gap:18px}
+html[data-layout="portrait"] .oc{padding:18px 20px;gap:14px;align-items:flex-start}
+html[data-layout="portrait"] .oc .av{width:52px;height:52px;font-size:22px}
+html[data-layout="portrait"] .oc b{font-size:28px}
+.oc .small{display:block}
+
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="glow"></div>
+<div class="stage">
+<div class="hdr">
+  <div class="logo">M</div>
+  <div class="brand">Torq <span>· Ostrander Specialty Chemicals</span></div>
+  <div class="sp"></div>
+  <span class="pill">Approval policy</span>
+</div>
+
+<div class="head">
+  <div class="kicker" data-in="0.2" data-from="y" data-d="0.8">config/policy.json · deterministic</div>
+  <h1 class="title" data-in="0.5" data-from="y" data-d="0.8">Value, criticality, and who may skip the inbox.</h1>
+</div>
+<div class="main p-main">
+  <article class="card rt" data-in="1.4" data-from="y" data-d="1.0" data-on="2.0,7.4">
+    <div class="row2"><span class="chip warn">Criticality A</span><span class="chip">Always-approve list</span></div>
+    <div class="iv"><div class="item">SEAL-3300</div><div class="val"><span class="num-l" data-count="0,2560,2.4,1.5" data-fmt="usd">$0</span><span class="small">4 × $640</span></div></div>
+    <div><div class="gauge"><div class="gf" style="width:25.6%" data-in="2.6" data-from="grow" data-d="1.4"></div><div class="gm" style="left:50%"></div></div><div class="gl"><span class="s0">$0</span><span class="sm" style="left:50%">$5,000 threshold</span><span class="sr">$10,000</span></div></div>
+    <p class="why">Under the value limit, but A is always approved by a person.</p>
+    <div class="appr"><div class="av">MB</div><div><b>Marcus Bell</b><span>Maintenance Manager · Pasadena Works</span></div></div>
+  </article>
+  <article class="card rt" data-in="2.4" data-from="y" data-d="1.0" data-on="7.4,13.0">
+    <div class="row2"><span class="chip">Criticality B</span><span class="chip bad">Over threshold</span></div>
+    <div class="iv"><div class="item">VFD-ACS580-15</div><div class="val"><span class="num-l" data-count="0,9600,7.8,1.5" data-fmt="usd">$0</span><span class="small">4 × $2,400</span></div></div>
+    <div><div class="gauge"><div class="gf" style="width:96%;background:var(--destructive)" data-in="8.0" data-from="grow" data-d="1.4"></div><div class="gm" style="left:50%"></div></div><div class="gl"><span class="s0">$0</span><span class="sm" style="left:50%">$5,000 threshold</span><span class="sr">$10,000</span></div></div>
+    <p class="why">$9,600 is above $5,000. Criticality is not the only gate.</p>
+    <div class="appr"><div class="av">MB</div><div><b>Marcus Bell</b><span>Maintenance Manager · over threshold</span></div></div>
+  </article>
+  <article class="card rt tone-ok" data-in="3.4" data-from="y" data-d="1.0" data-on="13.0,22">
+    <div class="row2"><span class="chip">Criticality C</span><span class="chip ok">Auto-approve</span></div>
+    <div class="iv"><div class="item">GSK-SPW-150</div><div class="val"><span class="num-l" data-count="0,144.5,13.4,1.5" data-fmt="usd2">$0.00</span><span class="small">$144.50 gasket move</span></div></div>
+    <div><div class="gauge"><div class="gf" style="width:28.9%;background:var(--ok)" data-in="13.6" data-from="grow" data-d="1.4"></div><div class="gm" style="left:99%"></div></div><div class="gl"><span class="s0">$0</span><span class="sr">$500 auto limit</span></div></div>
+    <p class="why">Criticality C, transfer, same plant, at or under $500. Still a dry run until someone executes.</p>
+    <div class="appr"><div class="av auto">P</div><div><b>Policy · auto</b><span>No inbox stop. Nothing posts in dry run.</span></div></div>
+  </article>
+  <div class="others">
+    <div class="card oc" data-in="16.4" data-from="up" data-d="0.9"><div class="av">TB</div><div><b>Tom Brennan</b><span class="small">Master data steward · approves the merge of duplicates</span></div></div>
+    <div class="card oc" data-in="17.6" data-from="up" data-d="0.9"><div class="av">KD</div><div><b>Kevin Doyle</b><span class="small">Buyer · approves the purchase requisition</span></div></div>
+  </div>
+</div>
+
+</div>
+<script>
+window.EXPLAINER = {duration: 22, id: 'approval-policy'};
+
+
+(function () {
+  const D = window.EXPLAINER.duration;
+  const q = new URLSearchParams(location.search);
+  const seekRaw = q.get("t");
+  const seek = seekRaw === null || seekRaw === "" ? null : Number(seekRaw);
+  function applyLayout() {
+    const v = (q.get("v") || "").toLowerCase();
+    const portrait = v === "9x16" || v === "portrait" || (v !== "16x9" && v !== "landscape" && innerHeight > innerWidth);
+    document.documentElement.dataset.layout = portrait ? "portrait" : "landscape";
+  }
+  applyLayout();
+  const t0 = performance.now();
+  function clock(now) {
+    if (seek !== null && Number.isFinite(seek)) return Math.max(0, Math.min(D, seek));
+    const elapsed = (now - t0) / 1000;
+    if (q.get("loop") === "0") return Math.min(D, elapsed);
+    return elapsed % D;
+  }
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const outQuart = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 4);
+  const outExpo = (x) => { x = clamp(x, 0, 1); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+  const inOut = (x) => { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const reveals = Array.from(document.querySelectorAll("[data-in]"));
+  const actives = Array.from(document.querySelectorAll("[data-on]"));
+  const counts = Array.from(document.querySelectorAll("[data-count]"));
+  const flows = Array.from(document.querySelectorAll("[data-flow]"));
+  const fmt = {
+    int: (v) => String(Math.round(v)),
+    usd: (v) => "$" + Math.round(v).toLocaleString("en-US"),
+    neg: (v) => (Math.round(v) === 0 ? "0" : "−" + Math.round(v)),
+    pos: (v) => (Math.round(v) === 0 ? "0" : "+" + Math.round(v)),
+    usd2: (v) => "$" + v.toFixed(2),
+    pad: (v) => String(Math.round(v)).padStart(2, "0"),
+  };
+  function paint(t) {
+    document.documentElement.style.setProperty("--t", t.toFixed(3));
+    reveals.forEach(function (el) {
+      const a = +el.dataset.in;
+      const d = el.dataset.d === undefined ? 0.8 : +el.dataset.d;
+      const hasOut = el.dataset.out !== undefined;
+      const b = hasOut ? +el.dataset.out : Infinity;
+      const p = outQuart((t - a) / d);
+      const x = hasOut ? outQuart((t - b) / 0.5) : 0;
+      const o = p * (1 - x);
+      const k = 1 - p;
+      let tx = 0, ty = 0, s = 1, sx = 1;
+      const from = el.dataset.from || "y";
+      if (from === "y") ty = 34 * k - 14 * x;
+      else if (from === "up") ty = -30 * k;
+      else if (from === "x") tx = -64 * k;
+      else if (from === "xr") tx = 64 * k;
+      else if (from === "scale") s = 0.9 + 0.1 * p;
+      else if (from === "grow") sx = p;
+      el.style.opacity = o.toFixed(4);
+      el.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + (s * sx).toFixed(4) + "," + s.toFixed(4) + ")";
+      el.style.visibility = o < 0.004 ? "hidden" : "visible";
+    });
+    actives.forEach(function (el) {
+      const parts = el.dataset.on.split(",").map(Number);
+      const a = inOut((t - parts[0]) / 0.45) * (1 - inOut((t - parts[1]) / 0.45));
+      el.style.setProperty("--a", a.toFixed(4));
+      el.style.setProperty("--d", inOut((t - parts[1]) / 0.45).toFixed(4));
+    });
+    counts.forEach(function (el) {
+      const segs = el.dataset.count.split(";").map(function (s) { return s.split(",").map(Number); });
+      let v = segs[0][0];
+      segs.forEach(function (s) {
+        if (t >= s[2]) v = s[0] + (s[1] - s[0]) * outExpo((t - s[2]) / s[3]);
+      });
+      el.textContent = (fmt[el.dataset.fmt || "int"])(v);
+    });
+    flows.forEach(function (el) {
+      const parts = el.dataset.flow.split(",").map(Number);
+      el.style.setProperty("--p", inOut((t - parts[0]) / (parts[1] - parts[0])).toFixed(4));
+    });
+    document.documentElement.dataset.t = t.toFixed(3);
+    document.documentElement.dataset.ready = "1";
+  }
+  window.__seek = function (t) { paint(clamp(t, 0, D)); };
+  window.__duration = D;
+  window.__audit = function () {
+    const issues = [];
+    const W = innerWidth, H = innerHeight;
+    document.querySelectorAll("body *").forEach(function (el) {
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0) return;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      const label = (el.className && el.className.baseVal === undefined ? el.className : el.tagName) + "|" + (el.textContent || "").trim().slice(0, 28);
+      const out = function (n) { const q = n.getBoundingClientRect(); return q.right > W + 2 || q.bottom > H + 2 || q.left < -2 || q.top < -2; };
+      if (out(el) && !(el.parentElement && el.parentElement !== document.body && out(el.parentElement))) {
+        if (!el.closest(".glow,.bg")) issues.push("outside:" + label.replace(/\s+/g, " "));
+      }
+      if (el.scrollHeight > el.clientHeight + 2 && /hidden|auto|scroll/.test(cs.overflowY) && el.clientHeight > 0) issues.push("clip-y:" + label);
+      let own = "";
+      el.childNodes.forEach(function (n) { if (n.nodeType === 3) own += n.nodeValue; });
+      if (own.trim() && parseFloat(cs.fontSize) < 20) issues.push("small:" + cs.fontSize + ":" + own.trim().slice(0, 24));
+      if (own.trim() && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && cs.display !== "inline") issues.push("clip-x:" + label);
+    });
+    return issues;
+  };
+  addEventListener("resize", function () { applyLayout(); paint(clock(performance.now())); });
+  function frame(now) {
+    paint(clock(now));
+    if (seek === null) requestAnimationFrame(frame);
+  }
+  document.fonts.ready.then(function () { requestAnimationFrame(frame); });
+})();
+
+</script>
+</body>
+</html>

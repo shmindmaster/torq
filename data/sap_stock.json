@@ -1,0 +1,744 @@
+[
+ {
+  "material": "BLT-A42",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 9,
+  "uom": "EA"
+ },
+ {
+  "material": "BLT-A42",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "BLT-B68",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 14,
+  "uom": "EA"
+ },
+ {
+  "material": "BLT-B68",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 5,
+  "uom": "EA"
+ },
+ {
+  "material": "BLT-B68",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "BLT-SYNC-8M",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 12,
+  "uom": "EA"
+ },
+ {
+  "material": "BLT-SYNC-8M",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "BLT-SYNC-8M",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-22210",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-22210",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-22210",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6204",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 12,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6204",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6204",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 18,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 1,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205-B",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 4,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205-FAG",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205-FAG",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 2,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205-GEN",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6205-NSK",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 2,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6206",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 13,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6206",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6206",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6305",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 10,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6305",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6310",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 10,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6310",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6310-SKF",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 14,
+  "uom": "EA"
+ },
+ {
+  "material": "BRG-6310-SKF",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "CON-3P-40A",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 14,
+  "uom": "EA"
+ },
+ {
+  "material": "CON-3P-40A",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "CON-3P-40A",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "COUP-GRID-1060",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "COUP-GRID-1060",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "COUP-GRID-1060",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 14,
+  "uom": "EA"
+ },
+ {
+  "material": "FLT-AIR-220",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "FLT-AIR-220",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "FLT-HYD-10M",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 12,
+  "uom": "EA"
+ },
+ {
+  "material": "FLT-HYD-10M",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "FLT-OIL-LF",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "FLT-OIL-LF",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "FLT-OIL-LF",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "FUS-30A",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 9,
+  "uom": "EA"
+ },
+ {
+  "material": "FUS-30A",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "FUS-30A",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 10,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-OR-KIT",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 10,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-OR-KIT",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-OR-KIT",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 10,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-RF-300",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-RF-300",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 9,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-RF-300",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-SPW-150",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 60,
+  "uom": "EA"
+ },
+ {
+  "material": "GSK-SPW-150",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "IMP-PMP-3X2",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "IMP-PMP-3X2",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 4,
+  "uom": "EA"
+ },
+ {
+  "material": "IMP-PMP-3X2",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "IMP-PMP-4X3",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "IMP-PMP-4X3",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "MTR-10HP-1800",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 5,
+  "uom": "EA"
+ },
+ {
+  "material": "MTR-10HP-1800",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "MTR-10HP-1800",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "MTR-1HP-1800",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "MTR-5HP-1800",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 15,
+  "uom": "EA"
+ },
+ {
+  "material": "MTR-5HP-1800",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 9,
+  "uom": "EA"
+ },
+ {
+  "material": "MTR-5HP-1800",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1756-IB16",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 1,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1756-IB16",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1756-OB16",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 4,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1756-OB16",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1756-OB16",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 5,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1769-IQ16",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1769-IQ16",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-1769-IQ16",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-AI-8",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 5,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-PS-24",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 9,
+  "uom": "EA"
+ },
+ {
+  "material": "PLC-PS-24",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-3300",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 9,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-3300",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-3300",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 1,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-3310",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-3310",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 5,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-3310",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 4,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-OIL-35",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 13,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-OIL-35",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 13,
+  "uom": "EA"
+ },
+ {
+  "material": "SEAL-OIL-35",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 10,
+  "uom": "EA"
+ },
+ {
+  "material": "SNS-PROX-M18",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 13,
+  "uom": "EA"
+ },
+ {
+  "material": "SNS-PROX-M18",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "SNS-PROX-M18",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "VFD-ACS580-15",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "VFD-ACS580-15",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ },
+ {
+  "material": "VFD-ACS580-5",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "VFD-ACS580-5",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 11,
+  "uom": "EA"
+ },
+ {
+  "material": "VFD-ACS580-5",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "VFD-PF525-10",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "VFD-PF525-10",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 6,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-BALL-2",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-BALL-2",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-CHK-2",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-CHK-2",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 12,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-GATE-3",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 3,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-GATE-3",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 8,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-SOL-24",
+  "plant": "1710",
+  "sloc": "171A",
+  "qty": 12,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-SOL-24",
+  "plant": "1720",
+  "sloc": "172A",
+  "qty": 7,
+  "uom": "EA"
+ },
+ {
+  "material": "VLV-SOL-24",
+  "plant": "1710",
+  "sloc": "171B",
+  "qty": 0,
+  "uom": "EA"
+ }
+]

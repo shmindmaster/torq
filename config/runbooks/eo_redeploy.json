@@ -1,0 +1,84 @@
+{
+  "id": "eo_redeploy",
+  "title": "Excess and obsolete redeploy",
+  "applies_to": {
+    "type": "transfer",
+    "flags": [
+      "EXCESS_OBSOLETE"
+    ]
+  },
+  "preconditions": [
+    "Stock idle beyond the E&O window (policy eo_idle_months) at the source",
+    "A real need exists at another storeroom (reservation or below safety stock)",
+    "No purchase is proposed for the same item",
+    "Source SAP and Maximo balances agree"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "system": "AGENT",
+      "title": "Pre-check live balances",
+      "call": "Re-read Maximo inventory (mxapiinventory) and SAP unrestricted stock",
+      "codes": [
+        "PRECHECK"
+      ]
+    },
+    {
+      "n": 2,
+      "system": "SAP",
+      "title": "Move the idle stock (STO, or 311 inside a plant)",
+      "call": "UB purchase order, delivery, 641, 101 (or 311 in one plant)",
+      "codes": [
+        "SAP_PO_CREATE",
+        "SAP_PO_TESTRUN",
+        "SAP_PLAN",
+        "SAP_DELIVERY",
+        "SAP_GI_641",
+        "SAP_GR_101",
+        "SAP_647",
+        "SAP_311*"
+      ],
+      "reversal": "102 / 642 / 312"
+    },
+    {
+      "n": 3,
+      "system": "MAXIMO",
+      "title": "INVUSE TRANSFER, complete",
+      "call": "POST mxapiinvuse then COMPLETE",
+      "codes": [
+        "MX_INVUSE_CREATE",
+        "MX_INVUSE_COMPLETE",
+        "MX_PLAN",
+        "MX_REUSE"
+      ],
+      "reversal": "cancel INVUSE"
+    },
+    {
+      "n": 4,
+      "system": "AGENT",
+      "title": "Reconcile both systems",
+      "call": "Re-read balances in SAP and Maximo and compare with the plan",
+      "codes": [
+        "RECONCILE"
+      ]
+    }
+  ],
+  "reversal": [
+    {
+      "title": "Reverse the SAP postings (102, 642, 312)",
+      "codes": [
+        "SAP_REVERSE_*",
+        "SAP_PO_DELETE",
+        "SAP_DELIVERY_NOTE"
+      ]
+    },
+    {
+      "title": "Cancel the INVUSE",
+      "codes": [
+        "MX_INVUSE_CANCEL",
+        "MX_REVERSE_TRANSFER"
+      ]
+    }
+  ],
+  "approval_rule": "Human approval by default; the value counts as working capital released once executed and reconciled."
+}

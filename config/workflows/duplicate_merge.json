@@ -1,0 +1,198 @@
+{
+  "id": "duplicate_merge",
+  "name": "Duplicate item merge (309 / Maximo)",
+  "description": "A confirmed duplicate cluster is merged onto its survivor: SAP 309 per plant and storage location, Maximo balances moved, duplicates set PENDOBS. Always human approval; any failure unwinds in reverse (310, restore balances, ACTIVE).",
+  "version": 1,
+  "priority": 100,
+  "applies_to": {
+    "types": [
+      "duplicate_item"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "trg_scan",
+      "type": "trigger",
+      "label": "Scheduled scan",
+      "kind": "scan_schedule",
+      "schedule": "daily 05:30, Maximo balances + reservations + SAP stock"
+    },
+    {
+      "id": "trg_manual",
+      "type": "trigger",
+      "label": "Manual scan",
+      "kind": "manual"
+    },
+    {
+      "id": "det_cluster",
+      "type": "detect",
+      "label": "Duplicate cluster at or above the merge threshold",
+      "rule": "duplicate_cluster"
+    },
+    {
+      "id": "approve_steward",
+      "type": "approval",
+      "label": "Data Steward approves the merge",
+      "role": "master_data_steward",
+      "sla_hours": 48
+    },
+    {
+      "id": "notify_rejected",
+      "type": "notify",
+      "label": "Draft: decision declined",
+      "mode": "draft",
+      "to_role": "maintenance_planner",
+      "template": "approval_rejected",
+      "status": "planned"
+    },
+    {
+      "id": "act_309",
+      "type": "action",
+      "label": "SAP 309 material-to-material",
+      "action": "sap_309"
+    },
+    {
+      "id": "act_adjust",
+      "type": "action",
+      "label": "Maximo balance adjustment",
+      "action": "maximo_adjust"
+    },
+    {
+      "id": "act_item",
+      "type": "action",
+      "label": "Maximo item status PENDOBS",
+      "action": "maximo_item_status"
+    },
+    {
+      "id": "recon",
+      "type": "reconcile",
+      "label": "Reconcile both systems",
+      "systems": [
+        "SAP",
+        "MAXIMO"
+      ],
+      "tolerance": 0
+    },
+    {
+      "id": "comp_item",
+      "type": "compensation",
+      "label": "Set the item back to ACTIVE",
+      "compensates": "act_item",
+      "mode": "automatic"
+    },
+    {
+      "id": "comp_adjust",
+      "type": "compensation",
+      "label": "Restore both balances",
+      "compensates": "act_adjust",
+      "mode": "automatic"
+    },
+    {
+      "id": "comp_309",
+      "type": "compensation",
+      "label": "SAP 310 reverses the 309",
+      "compensates": "act_309",
+      "mode": "automatic"
+    },
+    {
+      "id": "notify_done",
+      "type": "notify",
+      "label": "Draft: merge completed",
+      "mode": "draft",
+      "to_role": "master_data_steward",
+      "template": "merge_completed",
+      "status": "planned"
+    },
+    {
+      "id": "notify_failed",
+      "type": "notify",
+      "label": "Draft: merge failed and reversed",
+      "mode": "draft",
+      "to_role": "maintenance_manager",
+      "template": "execution_failed",
+      "status": "planned"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trg_scan",
+      "to": "det_cluster",
+      "condition": "always"
+    },
+    {
+      "from": "trg_manual",
+      "to": "det_cluster",
+      "condition": "always"
+    },
+    {
+      "from": "det_cluster",
+      "to": "approve_steward",
+      "condition": "match"
+    },
+    {
+      "from": "approve_steward",
+      "to": "act_309",
+      "condition": "approved"
+    },
+    {
+      "from": "approve_steward",
+      "to": "notify_rejected",
+      "condition": "rejected"
+    },
+    {
+      "from": "act_309",
+      "to": "act_adjust",
+      "condition": "success"
+    },
+    {
+      "from": "act_309",
+      "to": "comp_309",
+      "condition": "failure"
+    },
+    {
+      "from": "act_adjust",
+      "to": "act_item",
+      "condition": "success"
+    },
+    {
+      "from": "act_adjust",
+      "to": "comp_adjust",
+      "condition": "failure"
+    },
+    {
+      "from": "act_item",
+      "to": "recon",
+      "condition": "success"
+    },
+    {
+      "from": "act_item",
+      "to": "comp_item",
+      "condition": "failure"
+    },
+    {
+      "from": "recon",
+      "to": "notify_done",
+      "condition": "match"
+    },
+    {
+      "from": "recon",
+      "to": "comp_item",
+      "condition": "mismatch"
+    },
+    {
+      "from": "comp_item",
+      "to": "comp_adjust",
+      "condition": "always"
+    },
+    {
+      "from": "comp_adjust",
+      "to": "comp_309",
+      "condition": "always"
+    },
+    {
+      "from": "comp_309",
+      "to": "notify_failed",
+      "condition": "always"
+    }
+  ]
+}

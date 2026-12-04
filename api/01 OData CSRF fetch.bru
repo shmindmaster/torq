@@ -1,0 +1,44 @@
+meta {
+  name: 01 OData CSRF fetch (API_MATERIAL_DOCUMENT_SRV)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{sapBase}}/sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV/?sap-client={{sapClient}}
+  body: none
+  auth: basic
+}
+
+params:query {
+  sap-client: {{sapClient}}
+}
+
+headers {
+  X-CSRF-Token: Fetch
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{sapUser}}
+  password: {{sapPassword}}
+}
+
+script:post-response {
+  const tok = res.getHeader("x-csrf-token");
+  bru.setVar("csrfToken", tok);
+  const sc = res.getHeader("set-cookie");
+  const first = Array.isArray(sc) ? sc[0] : (sc || "");
+  bru.setVar("sapCookie", first.split(";")[0]);
+}
+
+tests {
+  test("token returned", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("x-csrf-token")).to.be.a("string");
+  });
+}
+
+docs {
+  Step 1 of the OData write: GET the service root with X-CSRF-Token: Fetch. The token and the session cookie are kept in runtime variables (never written to this file) and sent back on request 02.
+}

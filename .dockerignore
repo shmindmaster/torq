@@ -1,0 +1,7 @@
+.git
+web/node_modules
+web/.next
+runtime/*
+!runtime/.gitkeep
+**/__pycache__
+out

@@ -1,0 +1,39 @@
+meta {
+  name: 07 Maximo PATCH mxapiinvuse status (x-method-override)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{maximoBase}}/maximo/api/os/mxapiinvuse/{{invuseid}}?lean=1
+  body: json
+  auth: none
+}
+
+params:query {
+  lean: 1
+}
+
+headers {
+  apikey: {{maximoApikey}}
+  x-method-override: PATCH
+  patchtype: MERGE
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "status": "COMPLETE"
+  }
+}
+
+tests {
+  test("status changed", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 204]);
+  });
+}
+
+docs {
+  Maximo REST updates are a POST with x-method-override: PATCH and patchtype: MERGE (the form agent/clients.py sends). Run 06 first; it stores invuseid.
+}
