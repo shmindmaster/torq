@@ -21,7 +21,7 @@ Frankenstein
 
 - **Demo:** https://d2ht99iv8tt4vo.cloudfront.net (no login; mock SAP and mock Maximo; resets every 30 minutes)
 - **Repo:** https://github.com/shmindmaster/torq (public)
-- **Video:** SAROSH: public YouTube link, under 3 minutes
+- **Video:** https://www.youtube.com/watch?v=x_E-9n8haB8 (public, 2:30)
 
 ### Testing instructions for judges
 1. Open https://d2ht99iv8tt4vo.cloudfront.net. No login is needed.
@@ -125,3 +125,4 @@ Rules: footage of the Torq UI against the bundled mocks only. No SAP Fiori, SAP 
 | 2:05-2:25 | Audit and the run trace | Every call, every decision, masked. |
 | 2:25-2:50 | Kiro: `.kiro/` in the editor, the drift-view spec, the hook running tests, the new drift page | SAROSH: show your real Kiro session. |
 | 2:50-3:00 | End card (`demo/motion/end-card.html`) | Repo and demo URL. |
+
