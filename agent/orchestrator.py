@@ -172,6 +172,12 @@ class Orchestrator:
         """R3 Value record: executed and reconciled outcomes next to what was recommended."""
         return value.compute(list(self.store.load().values()))
 
+    def drift(self):
+        """Reconciliation drift view: SAP vs Maximo balances per material and storeroom. Read-only: one snapshot, no writes, no lock."""
+        from . import drift as drift_mod
+        snap = self.snapshot()
+        return drift_mod.build(snap, self.cfg, list(self.store.load().values()), self.audit.read(100000))
+
     def clusters(self):
         """Master Data view: live harmonization clusters, each linked to its merge proposal, plus the merges already executed."""
         snap = self.snapshot()

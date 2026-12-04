@@ -54,7 +54,7 @@ Spare parts sit in two systems that disagree. Maximo knows the work orders and r
 - Python 3.13, standard library plus `requests`, for the agent core, the approval console, and two mock servers that imitate SAP (OData v2 with CSRF, SOAP RFC BAPIs) and Maximo (REST object structures, `apikey`, `x-method-override`).
 - Six ABAP function modules for an optional real S/4HANA, because a BAPI and its COMMIT in two separate SOAP calls never commit.
 - Next.js 16, shadcn/ui and React Flow for the product UI, which renders only what the console API returns.
-- 947 offline tests, stdlib `unittest` (5 skipped by environment), including 26 end-to-end tests that start their own mocks.
+- 973 offline tests, stdlib `unittest` (5 skipped by environment), including 26 end-to-end tests that start their own mocks and 26 drift-view tests whose 8 correctness properties run 200 seeded cases each.
 - Hosted as one small AWS container behind CloudFront, with real execution off and a reset every 30 minutes.
 - Built in part with **Kiro** (Kiro Pro+ on the Builder ID). See "How we used Kiro" below.
 
@@ -65,7 +65,21 @@ SAROSH: replace this whole section with what you actually did in Kiro. You have 
 - **Spec-driven development** (`.kiro/specs/reconciliation-drift-view/`): SAROSH: you generated the design and tasks from the requirements in Kiro, then implemented the tasks with Kiro. Describe one decision Kiro's design made and one task you had to correct.
 - **Hooks** (`.kiro/hooks/run-e2e-on-agent-save.json`): SAROSH: did it run on save? Did it catch a regression? Paste one real example.
 - **What changed in how you work:** SAROSH: one or two honest sentences.
-- **Disclosure:** Torq was started on Dec 2, 2026, inside the submission period. Most of the code before the drift view was written with other AI coding assistants; `.kiro/specs/two-system-execution/` documents an existing feature after the fact. This entry replaces an earlier idea, Signal & Consent Lab (Skeleton Crew). SAROSH: confirm this wording, and list any other pre-existing code or work you incorporated.
+- **The table below is what each Kiro feature actually did for this project** (what last year's winners showed on screen):
+
+  | Kiro feature | Where it lives | What it did for Torq |
+  |---|---|---|
+  | Steering | `.kiro/steering/product.md, tech.md, structure.md` | Made every generated design obey the repo's real rules — stdlib plus `requests`, offline tests, mocks as default |
+  | Spec: requirements | `.kiro/specs/reconciliation-drift-view/requirements.md` | Turned two paragraphs of intent into testable EARS acceptance criteria |
+  | Spec: design | `.kiro/specs/reconciliation-drift-view/design.md` | Chose the read-only architecture (pure builder, one GET route, no new dependencies) and wrote 8 correctness properties |
+  | Spec: tasks | `.kiro/specs/reconciliation-drift-view/tasks.md` | Broke the feature into small ordered tasks ending in the two full test suites |
+  | Agent hooks | `.kiro/hooks/run-e2e-on-agent-save.json` | Ran the end-to-end suite on every save under `agent/`, so a regression could not hide until the end |
+  | Property-based testing | `tests/test_drift.py` (seeded `random`, stdlib `unittest`) | 8 properties x 200 generated cases per run swept the input space example tests cannot |
+  | Kiro CLI v3 (headless) | terminal, this repo | Generated the spec docs and implemented `tasks.md` unattended: builder, route, typed client, page, tests |
+
+- **Where Kiro struggled, and what we did about it:** the first design draft proposed the Hypothesis library, which the steering forbade; Kiro caught the conflict and rewrote the properties with seeded `random` instead. The first requirements draft also failed the spec-format check and was restructured before design generation. SAROSH: add one more real example from the session if one jumps out.
+- **Eligibility:** Torq started Dec 1-2, 2026 — inside the submission period (Oct 30 - Dec 4). The drift view is the feature built end to end in Kiro; everything before it is disclosed below.
+- **Disclosure:** Torq was started on Dec 1-2, 2026, inside the submission period. Most of the code before the drift view was written with other AI coding assistants; `.kiro/specs/two-system-execution/` documents an existing feature after the fact. This entry replaces an earlier idea, Signal & Consent Lab (Skeleton Crew), whose start was pre-window. SAROSH: confirm this wording, and list any other pre-existing code or work you incorporated.
 
 ## Challenges we ran into
 - Two systems with no shared transaction: a Maximo failure after an SAP posting must be undone in SAP, in the right order, and audited.
@@ -76,7 +90,7 @@ SAROSH: replace this whole section with what you actually did in Kiro. You have 
 ## Accomplishments that we're proud of
 - One code path for mocks and real systems; the only switch is environment variables.
 - Compensation you can watch: arm a demo fault on the mock Maximo, approve, and see the SAP leg reversed.
-- 947 tests that run offline in minutes.
+- 973 tests that run offline in minutes, including property-swept correctness for the drift view.
 
 ## What we learned
 SAROSH: your own words.

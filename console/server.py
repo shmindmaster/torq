@@ -9,6 +9,7 @@ Orchestrator the CLI uses, so the UI and the CLI cannot disagree.
   GET  /api/profile  (the fictional customer: plants, people by role, assets)
   GET  /api/value  (executed and reconciled outcomes vs recommended, four categories)
   GET  /api/harmonize  (clusters, evidence, stock, linked merge proposal)
+  GET  /api/drift  (SAP vs Maximo balances per material and storeroom, drift flags, linked evidence; read only)
   GET  /api/episodes  (episode picker: E1-E11 with their open proposals)
   POST /api/suite/run  /api/suite/precheck  (Batch Test on the mocks; dry-run-only pre-check for real mode)
   GET/POST /api/demo/fault  (mock Maximo only: arm one failure, labelled as a demo fault)
@@ -156,6 +157,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.jsend(200, o.value())
                 if u.path == "/api/harmonize":
                     return self.jsend(200, o.clusters())
+                if u.path == "/api/drift":
+                    return self.jsend(200, o.drift())
                 if u.path == "/api/connections":
                     return self.jsend(200, o.connections())
                 if u.path == "/api/policy":

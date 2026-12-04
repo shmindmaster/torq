@@ -106,6 +106,7 @@ export const NAV: NavGroup[] = [
       { title: "Proposals", href: "/proposals", icon: "inbox" },
       { title: "Live execution", href: "/live", icon: "activity" },
       { title: "Harmonize", href: "/harmonize", icon: "git-merge" },
+      { title: "Drift", href: "/drift", icon: "scale" },
       { title: "Value", href: "/value", icon: "trending-up" },
     ],
   },

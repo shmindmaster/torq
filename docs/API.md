@@ -97,6 +97,23 @@ Duplicate clusters with evidence, stock, survivor and linked merge proposal.
   "on_hand": 27, "value": 1085.5, "duplicate_value": 380.0, "retire": ["BRG-6310"], "review": []}], "merged": [], "summary": {"clusters": 2, "duplicate_items": 4, "duplicate_value": 541.0}}
 ```
 
+### GET /api/drift
+Read-only reconciliation drift view: one row per Maximo inventory record at a mapped storeroom, with the SAP quantity, the Maximo quantity (`curbal` plus `in_transit`) and `difference` (SAP minus Maximo, the `delta` of a `reconciliation_drift` proposal). A row is `drift` when `abs(difference)` is greater than `tolerance` (`reconcile_tolerance` in `config/policy.json`, read at request time); a row with no SAP stock row has `sap_qty` and `difference` null and is never flagged. Drift rows come first (largest absolute difference, then `itemnum`), then the rest by `itemnum`. `open_proposal` is the non-terminal `reconciliation_drift` proposal for that item and storeroom, or null. `evidence` lists the proposals touching the item at the storeroom and the linked audit entries (never `http` events, no request or response bodies), newest first, at most 20 (`EVIDENCE_LIMIT`); `omitted` counts the rest. If either system cannot be read the response is `{"error": "..."}` with an error status and no rows.
+```json
+{"as_of": "2026-12-02", "tolerance": 0,
+ "rows": [
+  {"itemnum": "VLV-BALL-2", "description": "...", "site": "ST1", "storeroom": "CENTRAL", "plant": "1710", "sloc": "171A",
+   "maximo": {"curbal": 5, "in_transit": 0, "total": 5}, "sap_qty": 3, "difference": -2, "drift": true,
+   "open_proposal": {"id": "P-1A2B3C4D", "status": "proposed"},
+   "evidence": {"proposals": [{"id": "P-1A2B3C4D", "type": "reconciliation_drift", "status": "proposed", "finished_at": null}],
+                "audit": [{"ts": "2026-12-02T09:00:00.000Z", "event": "proposal_created", "actor": "agent", "proposal": "P-1A2B3C4D", "run": "a1b2c3d4e5"}], "omitted": 0}},
+  {"itemnum": "BRG-6205", "storeroom": "CENTRAL", "maximo": {"curbal": 25, "in_transit": 0, "total": 25}, "sap_qty": 25, "difference": 0, "drift": false,
+   "open_proposal": null, "evidence": {"proposals": [], "audit": [], "omitted": 0}},
+  {"itemnum": "GSK-NEW-1", "storeroom": "SATELLITE", "maximo": {"curbal": 4, "in_transit": 0, "total": 4}, "sap_qty": null, "difference": null, "drift": false,
+   "open_proposal": null, "evidence": {"proposals": [], "audit": [], "omitted": 0}}],
+ "summary": {"compared": 3, "in_agreement": 1, "drift": 1, "sap_absent": 1}}
+```
+
 ### POST /api/materials/check
 Create gate. Body is a new material request, for example `{"description": "BEARING 25X52X15 2RS", "manufacturer": "", "mpn": ""}`.
 ```json

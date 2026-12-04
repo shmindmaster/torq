@@ -51,7 +51,7 @@ class TestApi(Lab):
         documented = set(re.findall(r"^### (GET|POST) (/\S+)", doc, re.M))
         for meth, path in [("GET", "/api/overview"), ("GET", "/api/proposals"), ("GET", "/api/proposals/{id}"), ("POST", "/api/proposals/{id}/approve"), ("POST", "/api/proposals/{id}/reject"),
                            ("POST", "/api/proposals/{id}/execute"), ("GET", "/api/proposals/{id}/trace"), ("GET", "/api/audit"), ("GET", "/api/connections"), ("GET", "/api/policy"),
-                           ("GET", "/api/kpis"), ("GET", "/api/profile"), ("GET", "/api/value"), ("GET", "/api/harmonize"), ("POST", "/api/materials/check"), ("POST", "/api/scan"),
+                           ("GET", "/api/kpis"), ("GET", "/api/profile"), ("GET", "/api/value"), ("GET", "/api/harmonize"), ("GET", "/api/drift"), ("POST", "/api/materials/check"), ("POST", "/api/scan"),
                            ("POST", "/api/reset"), ("GET", "/api/episodes"), ("POST", "/api/episodes/{id}/reset"), ("POST", "/api/suite/run"), ("POST", "/api/suite/precheck"),
                            ("GET", "/api/demo/fault"), ("POST", "/api/demo/fault"), ("POST", "/api/demo/week"), ("GET", "/api/runbooks"), ("GET", "/api/runbooks/{id}"),
                            ("GET", "/api/exceptions"), ("GET", "/api/guardrails"), ("POST", "/api/guardrails/preview"), ("POST", "/api/guardrails"),

@@ -1,6 +1,6 @@
 import {
   ActivityIcon, ArrowLeftRightIcon, BellIcon, BoxesIcon, ClipboardListIcon, FactoryIcon, GaugeIcon, GitMergeIcon,
-  InboxIcon, LayoutDashboardIcon, ListChecksIcon, PlugIcon, RocketIcon, ScrollTextIcon, SettingsIcon, ShieldCheckIcon,
+  InboxIcon, LayoutDashboardIcon, ListChecksIcon, PlugIcon, RocketIcon, ScaleIcon, ScrollTextIcon, SettingsIcon, ShieldCheckIcon,
   Table2Icon, TrendingUpIcon, WorkflowIcon, type LucideIcon,
 } from "lucide-react"
 
@@ -18,6 +18,7 @@ const MAP: Record<string, LucideIcon> = {
   "list-checks": ListChecksIcon,
   plug: PlugIcon,
   rocket: RocketIcon,
+  scale: ScaleIcon,
   "scroll-text": ScrollTextIcon,
   settings: SettingsIcon,
   "shield-check": ShieldCheckIcon,
