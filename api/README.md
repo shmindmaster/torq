@@ -1,6 +1,6 @@
 # Integration calls as a Bruno collection
 
-These seven requests are the calls the agent makes, written out so you can send them one at a time and read the replies. The collection targets the **loopback mocks only**. It holds no credentials. Never point it at a real SAP or Maximo system.
+These seven requests are the calls the agent makes, written out so you can send them one at a time and read the replies. The collection targets the **loopback stand-in servers only**. It holds no credentials. Never point it at a real SAP or Maximo system.
 
 | # | Request | Protocol | What it shows |
 |---|---|---|---|
@@ -14,7 +14,7 @@ These seven requests are the calls the agent makes, written out so you can send 
 
 ## Run it
 
-Start a **separate** pair of mocks. Use their own ports and a throwaway state folder, so the demo mocks (8701 Maximo, 8702 SAP) and their `state.json` files are never touched:
+Start a **separate** pair of stand-in servers. Use their own ports and a throwaway state folder, so the demo stand-ins (8701 Maximo, 8702 SAP) and their `state.json` files are never touched:
 
 ```powershell
 $tmp = New-Item -ItemType Directory -Force "$env:TEMP\lab-bruno"
@@ -29,17 +29,17 @@ Then set up Bruno:
 1. Open the `api` folder in Bruno as a collection.
 2. Select the `mock` environment.
 3. Fill in the two secret variables. Bruno keeps these on your machine, not in these files:
-   - `sapPassword`: any value. The SAP mock accepts any HTTP Basic password unless it was started with `--user` / `--password`.
+   - `sapPassword`: any value. The stand-in SAP server accepts any HTTP Basic password unless it was started with `--user` / `--password`.
    - `maximoApikey`: the value you passed to `--apikey`.
 4. Run the requests in order. 01 must run before 02, and 06 must run before 07.
 
-When you are done, stop the two mock processes and delete `$env:TEMP\lab-bruno`.
+When you are done, stop the two stand-in server processes and delete `$env:TEMP\lab-bruno`.
 
 ## What to look for
 
 - **HTTP 200 is not success for a BAPI.** Check the `RETURN` rows. TYPE `S`, `W` or `I` is fine. TYPE `E` or `A` means nothing was posted.
 - **`/sap/bc/soap/rfc` is stateless on a real S/4.** Each HTTP request is its own SAP session. A posting from 03 followed by a commit from 04 therefore commits nothing on a real system. The lab installs same-LUW wrappers (`Z_ST_*`, see `lab/abap`) that call the BAPI and `BAPI_TRANSACTION_COMMIT` inside one request.
-  - The mock commits staged work by default.
+  - The stand-in SAP server commits staged work by default.
   - Start it with `--isolated-sessions` to reproduce the real behaviour.
 - **Correlation:** the reference travels in three places, so a posting can be found in both systems:
   - `REF_DOC_NO` / `ReferenceDocument` (XBLNR) on the material document;

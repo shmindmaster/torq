@@ -1,6 +1,6 @@
 # Integration deep-dive
 
-One page per SAP and Maximo operation the agent actually calls. Samples use the fictional customer Ostrander Specialty Chemicals (Pasadena Works 1710, Geismar Works 1720) and the lab document numbers from the 2 Dec 2026 run. Credentials are masked. The mock path is `agent/clients.py`. The real SAP path is `agent/sap_real.py` through the wrappers in `abap/*.abap`, installed by `agent/sap_wrappers.py`. Bruno requests live in `api/*.bru`.
+One page per SAP and Maximo operation the agent actually calls. Samples use the example company Ostrander Specialty Chemicals (Pasadena Works 1710, Geismar Works 1720) and the lab document numbers from the 2 Dec 2026 run. Credentials are masked. The stand-in path is `agent/clients.py`. The real SAP path is `agent/sap_real.py` through the wrappers in `abap/*.abap`, installed by `agent/sap_wrappers.py`. Bruno requests live in `api/*.bru`.
 
 | Operation | Page |
 |---|---|
