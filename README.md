@@ -36,7 +36,7 @@ Requirements: Python 3.13+ (tested on 3.13) with `requests` (`pip install reques
 
 ```bash
 # Linux / macOS
-./run_lab.sh                 # resets the demo data, starts mock Maximo :8701, mock SAP :8702, console :8765
+./run_lab.sh                 # resets the starting data and starts the Maximo stand-in :8701 and the SAP stand-in :8702, console :8765
 # open http://127.0.0.1:8765/
 ./run_lab.sh --stop
 
@@ -84,8 +84,8 @@ flowchart LR
   WEB["web/ Next.js :3000"] -- "/api/* proxy" --> UI
   MCP["mcp_server/ (stdio)"] --> ORCH
   POL["config/policy.json<br/>mapping.json, runbooks/"] --> ORCH
-  CL -- "REST + apikey" --> MX["Maximo<br/>mock :8701 (default)"]
-  CL -- "OData + CSRF, SOAP RFC" --> SAP["SAP<br/>mock :8702 (default)"]
+  CL -- "REST + apikey" --> MX["Maximo<br/>stand-in :8701 (default)"]
+  CL -- "OData + CSRF, SOAP RFC" --> SAP["SAP<br/>stand-in :8702 (default)"]
 ```
 
 | Path | What |
@@ -118,7 +118,7 @@ flowchart LR
 ## Tests
 
 ```bash
-python3 -I tests/test_e2e.py                      # end-to-end: spins its own mocks on free ports
+python3 -I tests/test_e2e.py                      # end-to-end: spins its own stand-in servers on free ports
 python3 -I -m unittest discover -s tests -p "test_*.py"
 ```
 
