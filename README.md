@@ -8,9 +8,9 @@ systems, reconciles them, and writes every call to an audit log. If either side 
 
 Built for **Kiroween 2026, Frankenstein category**.
 
-- **Live demo:** https://d2ht99iv8tt4vo.cloudfront.net (mock SAP and mock Maximo, resets every 30 minutes, nothing real is reachable)
+- **Live demo:** https://d2ht99iv8tt4vo.cloudfront.net (stand-in SAP and Maximo services loaded with production-shaped data, resets every 30 minutes, no live system is reachable)
 - **License:** Apache-2.0 (see `LICENSE`)
-- **Runs offline:** two bundled mock servers imitate the SAP OData/SOAP-RFC and Maximo REST APIs. No accounts, keys or real systems are needed.
+- **Runs offline:** two bundled stand-in servers reproduce the SAP OData/SOAP-RFC and Maximo REST APIs, with production-shaped plants, parts and stock. No accounts, keys or client data are needed.
 
 ## The Frankenstein part
 
