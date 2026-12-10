@@ -10,7 +10,7 @@ Same URLs, field names and call sequence as the real services, so the agent's co
   SOAP RFC   /sap/bc/soap/rfc   BAPI_PO_CREATE1 (UB), BAPI_PO_GETDETAIL, BAPI_PO_CHANGE, BAPI_OUTB_DELIVERY_CREATE_STO,
              WS_DELIVERY_UPDATE_2 (post goods issue 641), WS_REVERSE_GOODS_ISSUE (642), BAPI_GOODSMVT_CREATE
              (04: 301/309/311/647, 01: 101, 05: 561), BAPI_GOODSMVT_CANCEL (102/312/...), BAPI_REQUISITION_CREATE,
-             Z_STO_CREATE_COMMIT (stand-in for the custom create+commit wrapper), BAPI_TRANSACTION_COMMIT/ROLLBACK.
+             Z_STO_CREATE_COMMIT (local version of the custom create+commit wrapper), BAPI_TRANSACTION_COMMIT/ROLLBACK.
 Only the mock was exercised for the delivery/PGI/cancel function modules: confirm their parameters in SE37 on the real system.
 Rules mirrored: no negative stock (M7/021), POITEMX "X" flags needed, STO needs a supplying plant, goods receipt must be
 reversed before the goods issue, uncommitted documents vanish on rollback (and with --isolated-sessions, when the HTTP request ends).

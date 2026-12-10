@@ -1,8 +1,8 @@
 # Hosted demo
 
-One container runs the console and both stand-in servers on loopback, and the Next.js product UI on port 3000.
+One container runs the console and both bundled servers on loopback, and the Next.js product UI on port 3000.
 
-- `TORQ_HOSTED_DEMO=1`: connection tests may only reach 127.0.0.1 (the stand-in servers) and saving the onboarding wizard is turned off.
+- `TORQ_HOSTED_DEMO=1`: connection tests may only reach 127.0.0.1 (the bundled servers) and saving the onboarding wizard is turned off.
 - No real-system variables are passed; the entrypoint unsets them. The console runs without `--allow-real-execute`.
 - The bundled example data is reset and rescanned every `RESET_MINUTES` (default 30). Anyone can also call `POST /api/reset`.
 
