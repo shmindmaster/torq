@@ -47,18 +47,19 @@ def now_iso():
 
 # ---------------------------------------------------------------- state
 class State:
-    def __init__(self, path, data_dir, reset=False):
+    def __init__(self, path, data_dir, reset=False, regenerate=True):
         self.path, self.data_dir, self.lock = path, data_dir, threading.RLock()
         self.failures = {}
         if reset or not os.path.exists(path):
-            self.reset()
+            self.reset(regenerate=regenerate)
         else:
             with open(path, encoding="utf-8") as f:
                 self.d = json.load(f)
 
-    def reset(self, episode=None):
+    def reset(self, episode=None, regenerate=True):
         with self.lock:
-            generate.write(self.data_dir, episode=episode)
+            if regenerate:
+                generate.write(self.data_dir, episode=episode)
             self.failures = {}
             self.d = self.build(self.data_dir)
             self.save()
@@ -493,11 +494,11 @@ class Handler(BaseHTTPRequestHandler):
         raise MxError(404, "BMXAA4195E", "BMXAA4195E - admin resource not found.")
 
 
-def make_server(port=8701, state_path=None, data_dir=None, apikey=None, host="127.0.0.1", reset=False, verbose=False):
+def make_server(port=8701, state_path=None, data_dir=None, apikey=None, host="127.0.0.1", reset=False, verbose=False, regenerate=True):
     state_path = state_path or os.path.join(HERE, "state.json")
     data_dir = data_dir or os.path.join(LAB, "data")
     srv = ThreadingHTTPServer((host, port), Handler)
-    srv.state = State(state_path, data_dir, reset=reset)
+    srv.state = State(state_path, data_dir, reset=reset, regenerate=regenerate)
     srv.apikey = apikey or os.environ.get("MAXIMO_APIKEY") or "lab-mock-apikey"
     srv.verbose = verbose
     srv.daemon_threads = True
@@ -509,12 +510,13 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8701)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--reset", action="store_true", help="regenerate data and discard state.json")
+    ap.add_argument("--keep-data", action="store_true", help="with --reset: rebuild state from the current data files without regenerating them (run_lab.py generates once for both servers)")
     ap.add_argument("--apikey")
     ap.add_argument("--state")
     ap.add_argument("--data-dir")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
-    s = make_server(a.port, a.state, a.data_dir, a.apikey, a.host, a.reset, a.verbose)
+    s = make_server(a.port, a.state, a.data_dir, a.apikey, a.host, a.reset, a.verbose, regenerate=not a.keep_data)
     print(f"mock Maximo on http://{a.host}:{a.port} (apikey header required)", flush=True)
     try:
         s.serve_forever()

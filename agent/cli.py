@@ -102,7 +102,7 @@ def main():
                 for s in r["steps"]:
                     if not s["ok"]:
                         print(f"     FAIL {s['name']}: expected {s['expected']} actual {s['actual']}")
-            print(f"{g['passed']} passed, {g['failed']} failed ({g['mode']})")
+            print(f"{g['passed']} passed, {g['failed']} failed ({'local' if g['mode'] == 'mock' else g['mode']})")
             if g["failed"]:
                 sys.exit(1)
         elif a.cmd == "demo-week":

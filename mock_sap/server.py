@@ -10,7 +10,7 @@ Same URLs, field names and call sequence as the real services, so the agent's co
   SOAP RFC   /sap/bc/soap/rfc   BAPI_PO_CREATE1 (UB), BAPI_PO_GETDETAIL, BAPI_PO_CHANGE, BAPI_OUTB_DELIVERY_CREATE_STO,
              WS_DELIVERY_UPDATE_2 (post goods issue 641), WS_REVERSE_GOODS_ISSUE (642), BAPI_GOODSMVT_CREATE
              (04: 301/309/311/647, 01: 101, 05: 561), BAPI_GOODSMVT_CANCEL (102/312/...), BAPI_REQUISITION_CREATE,
-             Z_STO_CREATE_COMMIT (stand-in for the custom create+commit wrapper), BAPI_TRANSACTION_COMMIT/ROLLBACK.
+             Z_STO_CREATE_COMMIT (local version of the custom create+commit wrapper), BAPI_TRANSACTION_COMMIT/ROLLBACK.
 Only the mock was exercised for the delivery/PGI/cancel function modules: confirm their parameters in SE37 on the real system.
 Rules mirrored: no negative stock (M7/021), POITEMX "X" flags needed, STO needs a supplying plant, goods receipt must be
 reversed before the goods issue, uncommitted documents vanish on rollback (and with --isolated-sessions, when the HTTP request ends).
@@ -56,19 +56,20 @@ def f(x):
 
 
 class State:
-    def __init__(self, path, data_dir, reset=False, bare=False):
+    def __init__(self, path, data_dir, reset=False, bare=False, regenerate=True):
         self.path, self.data_dir, self.bare = path, data_dir, bare
         self.lock = threading.RLock()
         self.failures, self.tokens, self.pending = {}, {}, []
         if reset or not os.path.exists(path):
-            self.reset()
+            self.reset(regenerate=regenerate)
         else:
             with open(path, encoding="utf-8") as fh:
                 self.d = json.load(fh)
 
-    def reset(self, episode=None):
+    def reset(self, episode=None, regenerate=True):
         with self.lock:
-            generate.write(self.data_dir, episode=episode)
+            if regenerate:
+                generate.write(self.data_dir, episode=episode)
             self.failures, self.pending = {}, []
             self.d = self.build()
             self.save()
@@ -729,9 +730,9 @@ class Handler(BaseHTTPRequestHandler):
                 f"<faultcode>SOAP-ENV:{code}</faultcode><faultstring>{esc(msg)}</faultstring></SOAP-ENV:Fault></SOAP-ENV:Body></SOAP-ENV:Envelope>").encode()
 
 
-def make_server(port=8702, state_path=None, data_dir=None, host="127.0.0.1", reset=False, bare=False, isolated=False, user=None, password=None, verbose=False):
+def make_server(port=8702, state_path=None, data_dir=None, host="127.0.0.1", reset=False, bare=False, isolated=False, user=None, password=None, verbose=False, regenerate=True):
     srv = ThreadingHTTPServer((host, port), Handler)
-    srv.state = State(state_path or os.path.join(HERE, "state.json"), data_dir or os.path.join(LAB, "data"), reset=reset, bare=bare)
+    srv.state = State(state_path or os.path.join(HERE, "state.json"), data_dir or os.path.join(LAB, "data"), reset=reset, bare=bare, regenerate=regenerate)
     srv.isolated, srv.user, srv.password, srv.verbose = isolated, user, password, verbose
     srv.daemon_threads = True
     return srv
@@ -743,6 +744,7 @@ if __name__ == "__main__":
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--reset", action="store_true")
     ap.add_argument("--bare", action="store_true", help="materials extended to the plants but zero stock (use with sap_loader seed)")
+    ap.add_argument("--keep-data", action="store_true", help="with --reset: rebuild state from the current data files without regenerating them (run_lab.py generates once for both servers)")
     ap.add_argument("--isolated-sessions", action="store_true", help="drop uncommitted work at the end of every HTTP request")
     ap.add_argument("--user")
     ap.add_argument("--password")
@@ -750,7 +752,7 @@ if __name__ == "__main__":
     ap.add_argument("--data-dir")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
-    s = make_server(a.port, a.state, a.data_dir, a.host, a.reset, a.bare, a.isolated_sessions, a.user, a.password, a.verbose)
+    s = make_server(a.port, a.state, a.data_dir, a.host, a.reset, a.bare, a.isolated_sessions, a.user, a.password, a.verbose, regenerate=not a.keep_data)
     print(f"mock SAP on http://{a.host}:{a.port} ({'bare' if a.bare else 'seeded'} stock, Basic auth required)", flush=True)
     try:
         s.serve_forever()

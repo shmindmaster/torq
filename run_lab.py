@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Cross-platform launcher for Torq (Linux, macOS, Windows). Same behaviour as run_lab.ps1.
 
-  python3 run_lab.py            reset the demo data, start mock Maximo (8701), mock SAP (8702) and the console (8765)
-  python3 run_lab.py --no-reset keep the current mock state
+  python3 run_lab.py            regenerate the bundled data, start local Maximo (8701), local SAP (8702) and the console (8765)
+  python3 run_lab.py --no-reset keep the current local state
   python3 run_lab.py --stop     stop the three processes started by this launcher
   python3 run_lab.py --foreground   run in the foreground (Ctrl+C stops everything); used by the container image
 
-Mocks are the only default. A real system is used only if you export SAP_BASE_URL / SAP_USER / SAP_PASSWORD (SAP_MODE=real) or
+The bundled local servers are the only default. A real system is used only if you export SAP_BASE_URL / SAP_USER / SAP_PASSWORD (SAP_MODE=real) or
 MAXIMO_BASE_URL / MAXIMO_APIKEY yourself, and the console still runs every execution as a dry run unless --allow-real-execute is given.
 """
 import argparse
@@ -62,8 +62,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stop", action="store_true")
     ap.add_argument("--no-reset", action="store_true")
-    ap.add_argument("--bare-sap", action="store_true", help="mock SAP with zero stock (then: python -I sap_loader.py seed --execute)")
-    ap.add_argument("--host", default="127.0.0.1", help="console bind address (mocks always stay on 127.0.0.1)")
+    ap.add_argument("--bare-sap", action="store_true", help="local SAP with zero stock (then: python -I sap_loader.py seed --execute)")
+    ap.add_argument("--host", default="127.0.0.1", help="console bind address (the local SAP and Maximo servers always stay on 127.0.0.1)")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--allow-real-execute", action="store_true", help="let the console post to a real system (default: dry run only)")
     ap.add_argument("--foreground", action="store_true")
@@ -78,7 +78,12 @@ def main():
                 os.remove(os.path.join(RUNTIME, f))
             except OSError:
                 pass
-    reset = [] if a.no_reset else ["--reset"]
+    # Generate the data files once, before either server starts. When both servers regenerated
+    # them on --reset at the same moment, one could read a file the other was still writing and
+    # exit with a JSONDecodeError (about 1 cold start in 10).
+    if not a.no_reset:
+        subprocess.run([sys.executable, "-I", os.path.join("data", "generate.py")], cwd=LAB, check=True, stdout=subprocess.DEVNULL)
+    reset = [] if a.no_reset else ["--reset", "--keep-data"]
     procs = {"mock_maximo": start("mock_maximo", [os.path.join("mock_maximo", "server.py"), "--port", "8701"] + reset, a.foreground)}
     sap = [os.path.join("mock_sap", "server.py"), "--port", "8702"] + reset
     if a.bare_sap:
@@ -93,8 +98,8 @@ def main():
     okc = wait(f"http://127.0.0.1:{a.port}/", "console")
     json.dump({k: p.pid for k, p in procs.items()}, open(PIDS, "w"))
     print()
-    print("mock Maximo : http://127.0.0.1:8701/_admin/health  " + ("up" if okm else "DOWN"))
-    print("mock SAP    : http://127.0.0.1:8702/_admin/health  " + ("up" if oks else "DOWN"))
+    print("local Maximo: http://127.0.0.1:8701/_admin/health  " + ("up" if okm else "DOWN"))
+    print("local SAP   : http://127.0.0.1:8702/_admin/health  " + ("up" if oks else "DOWN"))
     print(f"console     : http://127.0.0.1:{a.port}/  " + ("up" if okc else "DOWN"))
     print("CLI         : python3 -I agent/cli.py scan | review | auto      Stop: python3 run_lab.py --stop")
     if a.foreground:

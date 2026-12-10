@@ -11,6 +11,7 @@ import csv
 import datetime as dt
 import json
 import os
+import threading
 import random
 
 SEED = 20261202
@@ -444,23 +445,30 @@ def compute_kpis(today, items, balances, wos, in_transit):
     }
 
 
+def _replace(path, fill, **kw):
+    """Write to a temp file, then rename it over path, so a reader never sees a half-written file."""
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    with open(tmp, "w", encoding="utf-8", **kw) as f:
+        fill(f)
+    os.replace(tmp, path)
+
+
 def write(out_dir, today=None, episode=None):
     d = build(today, episode=episode)
     os.makedirs(out_dir, exist_ok=True)
     for name, rows in d.items():
-        with open(os.path.join(out_dir, f"{name}.json"), "w", encoding="utf-8") as f:
-            json.dump(rows, f, indent=1)
+        _replace(os.path.join(out_dir, f"{name}.json"), lambda f, rows=rows: json.dump(rows, f, indent=1))
         if isinstance(rows, list) and rows:
             if name == "workorders":
                 flat = [{**{k: v for k, v in w.items() if k != "materials"}, **m} for w in rows for m in w["materials"]]
             else:
                 flat = rows
-            with open(os.path.join(out_dir, f"{name}.csv"), "w", newline="", encoding="utf-8") as f:
+            def fill_csv(f, flat=flat):
                 wr = csv.DictWriter(f, fieldnames=list(flat[0].keys()))
                 wr.writeheader()
                 wr.writerows(flat)
-    with open(os.path.join(out_dir, "SCENARIO.md"), "w", encoding="utf-8") as f:
-        f.write(scenario_md(d["meta"]["as_of"], d["kpis"]))
+            _replace(os.path.join(out_dir, f"{name}.csv"), fill_csv, newline="")
+    _replace(os.path.join(out_dir, "SCENARIO.md"), lambda f: f.write(scenario_md(d["meta"]["as_of"], d["kpis"])))
     return d
 
 

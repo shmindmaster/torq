@@ -174,7 +174,7 @@ def run_episode(o, ep, http=None, mx_url=None, cfg=None, reset=True):
 def run_all(o, http=None, mx_url=None, cfg=None, ids=None):
     from . import episodes
     if o.cfg.mode("sap") != "mock" or o.cfg.mode("maximo") != "mock":
-        raise AgentError("The Batch Test really executes every episode: it only runs against the mock SAP and mock Maximo. Use the real-mode pre-check instead.")
+        raise AgentError("The Batch Test really executes every episode: it only runs against the local SAP and Maximo servers. Use the real-mode pre-check instead.")
     t0, rows = time.time(), []
     for ep in episodes.EPISODES:
         if ids and ep["id"] not in ids:
