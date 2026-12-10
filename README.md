@@ -1,16 +1,22 @@
 # Torq
 
-**If SAP accepts the write and Maximo rejects it, Torq unwinds the SAP write.** Every call goes to an audit log, and a named person approves before anything executes.
+**Keep SAP S/4HANA and IBM Maximo in step when an AI agent moves maintenance parts between them: a named person approves every change, and a write that fails in one system unwinds the other.**
 
-Torq is an approval-gated AI agent for MRO (maintenance, repair and operations) parts. It reads stock, reservations and work orders from Maximo and
-stock from SAP, finds imbalances, proposes a transfer, merge or purchase, waits for a named person to approve, then executes the change in **both**
-systems, reconciles them, and writes every call to an audit log. If either side fails half-way, it unwinds the other.
+SAP and Maximo keep different item numbers and stock records and share no transaction, so a transfer that lands in one and fails in the other leaves the two out of balance. Torq scans both, proposes a transfer, merge or purchase, waits for a named person to approve, executes in both systems, reconciles them and writes every call to an audit log.
 
-Built for **Kiroween 2026, Frankenstein category**.
+```bash
+./run_lab.sh    # starts the bundled SAP and Maximo services and the approval console at http://127.0.0.1:8765/
+```
 
-- **Live demo:** https://d2ht99iv8tt4vo.cloudfront.net (stand-in SAP and Maximo services loaded with production-shaped data, resets every 30 minutes, no live system is reachable)
-- **License:** Apache-2.0 (see `LICENSE`)
-- **Runs offline:** two bundled stand-in servers reproduce the SAP OData/SOAP-RFC and Maximo REST APIs, with production-shaped plants, parts and stock. No accounts, keys or client data are needed.
+Needs Python 3.13+ and `pip install requests`. No accounts, keys or client data are needed.
+
+The screenshot shows one executed transfer in the console: the SAP steps (stock transport order, delivery, goods issue 641, goods receipt 101), the Maximo steps, the reconcile, and the audit entries with who approved.
+
+![Torq console: one approved transfer with its SAP and Maximo steps, the reconcile and the audit entries](docs/assistant/trace-1920x1080.png)
+
+Next: [Quick start](#quick-start)
+
+Apache-2.0 (see `LICENSE`). Built for Kiroween 2026, Frankenstein category.
 
 ## The Frankenstein part
 
@@ -20,7 +26,7 @@ The body parts do not match, and that is the point:
 |---|---|---|
 | SAP S/4HANA | OData v2 with CSRF tokens, plus SOAP RFC calls to BAPIs (`BAPI_PO_CREATE1`, `BAPI_GOODSMVT_CREATE`, `WS_DELIVERY_UPDATE_2`) | Stateless SOAP means a BAPI and its COMMIT in two calls never commit, so Torq ships ABAP wrappers (`abap/`) that run each BAPI plus COMMIT in one LUW |
 | IBM Maximo | JSON REST object structures (`mxapiinventory`, `mxapiinvuse`), `apikey` header, `x-method-override: PATCH` | Different item numbers, different units of truth (balances, reservations, work orders), no shared transaction with SAP |
-| Python agent core | stdlib plus `requests` (`agent/`) | One code path for the stand-in services and real systems; the only switch is environment variables |
+| Python agent core | stdlib plus `requests` (`agent/`) | One code path for the bundled services and real systems; the only switch is environment variables |
 | Approval console | stdlib HTTP server with a JSON API (`console/`) | Every write is a dry run until a named person approves |
 | Product UI | Next.js 16 + shadcn/ui + React Flow (`web/`) | Proxies `/api/*` to the Python console and shows nothing it did not get from the API |
 | MCP server | Model Context Protocol over stdio (`mcp_server/`) | Lets any MCP client read proposals and request a scan; writes stay behind the approval gate |
@@ -28,15 +34,15 @@ The body parts do not match, and that is the point:
 
 One proposal flows through all of them: **scan** (Maximo + SAP) -> **detect** -> **propose** -> **govern** (`config/policy.json`) -> **human approve or
 reject with a reason** -> **execute** (SAP leg, then Maximo leg) -> **reconcile** -> **audit**. On a mismatch or a failed leg the executor compensates in
-reverse order (for example SAP 311 cancelled, STO receipt 102 and issue 642 reversed, the Maximo INVUSE cancelled).
+reverse order (such as SAP 311 cancelled, STO receipt 102 and issue 642 reversed, the Maximo INVUSE cancelled).
 
-## Quick start (stand-in SAP and Maximo only)
+## Quick start
 
-Requirements: Python 3.13+ (tested on 3.13) with `requests` (`pip install requests`). Node 24 only for the optional product UI.
+Requirements: Python 3.13+ (tested on 3.13) with `requests` (`pip install requests`), running against the two bundled SAP and Maximo services. Node 24 only for the optional product UI.
 
 ```bash
 # Linux / macOS
-./run_lab.sh                 # resets the starting data and starts the Maximo stand-in :8701 and the SAP stand-in :8702, console :8765
+./run_lab.sh                 # resets the starting data and starts the bundled Maximo :8701 and SAP :8702 services, console :8765
 # open http://127.0.0.1:8765/
 ./run_lab.sh --stop
 
@@ -52,14 +58,14 @@ npm ci
 npm run dev                  # http://localhost:3000, proxies /api/* to the console on :8765
 ```
 
-Try this in order in the product UI (about 5 minutes; the hosted demo is already scanned):
+Try this in order in the product UI (about 5 minutes):
 
-1. **Proposals:** press *Rescan*. Torq lists its proposals across two production-shaped example plants (Pasadena Works 1710, Geismar Works 1720).
+1. **Proposals:** press *Rescan*. Torq lists its proposals across two plants (Pasadena Works 1710, Geismar Works 1720).
 2. Open **SEAL-3300**: a critical seal is short at Geismar while Pasadena has surplus. It needs approval because the part is criticality A.
 3. **Approve** it, switch on *Execute right after approval* and switch off *Dry run*. **Live execution** shows the SAP stock transport order
    (PO type UB), outbound delivery, goods issue 641 and goods receipt 101, then the Maximo cross-site transfer, then the reconcile.
 4. **Audit:** every HTTP call, who approved, every step.
-5. **Compensation:** on **Live execution**, turn on *Failure injection* (DEMO FAULT, stand-in Maximo only), run another approved transfer, and watch
+5. **Compensation:** on **Live execution**, turn on *Failure injection* (bundled Maximo only), run another approved transfer, and watch
    Torq reverse the SAP leg.
 6. **Harmonize:** duplicate bearings (6205 family) are clustered with scored evidence and can be merged as SAP 309 plus Maximo balance adjustments.
 7. **Reset:** `POST /api/reset` (or restart the launcher) returns everything to the starting scenario.
@@ -67,6 +73,8 @@ Try this in order in the product UI (about 5 minutes; the hosted demo is already
 The classic console on http://127.0.0.1:8765/ has the same data without the Next.js app.
 
 CLI: `python3 -I agent/cli.py scan | review | auto | audit`. Batch test of all episodes: `python3 -I -m agent.cli suite`.
+
+If this saves you time, a star helps other developers find it.
 
 ## Architecture
 
@@ -84,8 +92,8 @@ flowchart LR
   WEB["web/ Next.js :3000"] -- "/api/* proxy" --> UI
   MCP["mcp_server/ (stdio)"] --> ORCH
   POL["config/policy.json<br/>mapping.json, runbooks/"] --> ORCH
-  CL -- "REST + apikey" --> MX["Maximo<br/>stand-in :8701 (default)"]
-  CL -- "OData + CSRF, SOAP RFC" --> SAP["SAP<br/>stand-in :8702 (default)"]
+  CL -- "REST + apikey" --> MX["Maximo<br/>bundled :8701 (default)"]
+  CL -- "OData + CSRF, SOAP RFC" --> SAP["SAP<br/>bundled :8702 (default)"]
 ```
 
 | Path | What |
@@ -93,51 +101,51 @@ flowchart LR
 | `agent/` | Orchestrator, analysis, harmonization, executor, guardrails, documents, assistant, personas, onboarding |
 | `console/` | Approval console and JSON API (`docs/API.md` lists every route) |
 | `web/` | Next.js product UI |
-| `*_sap/`, `*_maximo/` | Stand-in SAP and Maximo servers with realistic validation, CSRF, sessions and error codes |
+| `*_sap/`, `*_maximo/` | Bundled SAP and Maximo servers with realistic validation, CSRF, sessions and error codes |
 | `connectors/`, `mcp_server/` | Connector registry, notifications (drafted, never sent), MCP server |
 | `config/` | Mapping, policy, runbooks, workflows (edit these, not code) |
-| `data/` | Deterministic, production-shaped MRO data (`data/generate.py`, seed 20261202) for the example company Ostrander Specialty Chemicals, with no client data |
+| `data/` | Deterministic MRO data (`data/generate.py`, seed 20261202) for the company Ostrander Specialty Chemicals, with no client data |
 | `abap/` | Same-LUW RFC wrappers for a real S/4HANA (optional) |
 | `docs/` | API, integration call specs, process flows, episodes |
 | `tests/` | Unit and end-to-end tests (stdlib `unittest`) |
-| `deploy/` | Container image and the hosted-demo entrypoint |
+| `deploy/` | Container image and its entrypoint |
 | `.kiro/` | Kiro steering, specs and hooks |
 
 ## Safety
 
-- **The stand-in servers are the only default.** Real systems are used only when you export `SAP_BASE_URL`/`SAP_USER`/`SAP_PASSWORD` (`SAP_MODE=real`) or
+- **The bundled servers are the only default.** Real systems are used only when you export `SAP_BASE_URL`/`SAP_USER`/`SAP_PASSWORD` (`SAP_MODE=real`) or
   `MAXIMO_BASE_URL`/`MAXIMO_APIKEY`. There are no built-in real hosts or users. A non-loopback URL without credentials is refused.
 - **Dry run by default.** The console never writes to a real system unless started with `--allow-real-execute`, and even then only after a named approval.
 - **Policy gate:** value over $5,000 or criticality A needs a human; only small same-plant criticality-C transfers can auto-approve (`config/policy.json`).
 - **Idempotency:** one key per proposal and attempt, written into the SAP reference document and the Maximo INVUSE, so a retry never double-posts.
 - **Pre-check and reconcile:** live balances are re-read before any write and compared after; a mismatch triggers compensation.
 - **Network guard:** connection tests refuse metadata, link-local and private addresses (`agent/onboarding/netguard.py`). `TORQ_HOSTED_DEMO=1`
-  (used by the public demo) limits them to loopback and turns off saving the onboarding wizard.
+  (used by the container image) limits them to loopback and turns off saving the onboarding wizard.
 - **No secrets in code or logs:** credentials come from the environment only and are masked in every trace.
 
 ## Tests
 
 ```bash
-python3 -I tests/test_e2e.py                      # end-to-end: spins its own stand-in servers on free ports
+python3 -I tests/test_e2e.py                      # end-to-end: spins its own bundled servers on free ports
 python3 -I -m unittest discover -s tests -p "test_*.py"
 ```
 
-## Hosted demo
+## Container image
 
-`deploy/Dockerfile` builds one image with the console, both stand-in servers and the product UI. `deploy/entrypoint.sh` starts them with `TORQ_HOSTED_DEMO=1`,
-real execution off, and resets the bundled example data every 30 minutes. See `deploy/README.md`.
+`deploy/Dockerfile` builds one image with the console, both bundled servers and the product UI. `deploy/entrypoint.sh` starts them with real execution off
+and resets the bundled data every 30 minutes. See `deploy/README.md`.
 
 ## How Kiro was used
 
-Torq is Kiro-built where it counts. `.kiro/steering/` (product, tech, structure) keeps every generated design inside the repo's real rules: stdlib plus `requests`, offline stdlib-`unittest` tests, stand-in servers as the only default. The **reconciliation drift view** was specced and built entirely in Kiro CLI: requirements refined into acceptance criteria, `design.md` (read-only `GET /api/drift`, pure builder in `agent/drift.py`, one web page) and `tasks.md` generated by Kiro, then implemented task by task with the suites gating every change: 8 correctness properties x 200 seeded cases per run in `tests/test_drift.py`, plus 26 more drift tests, typecheck and lint clean. Kiro's own format check also caught and restructured both spec drafts. Full field-by-field write-up: `docs/devpost-submission.md`.
+Torq is Kiro-built where it counts. `.kiro/steering/` (product, tech, structure) keeps every generated design inside the repo's real rules: stdlib plus `requests`, offline stdlib-`unittest` tests, bundled servers as the only default. The **reconciliation drift view** was specced and built entirely in Kiro CLI: requirements refined into acceptance criteria, `design.md` (read-only `GET /api/drift`, pure builder in `agent/drift.py`, one web page) and `tasks.md` generated by Kiro, then implemented task by task with the suites gating every change: 8 correctness properties x 200 seeded cases per run in `tests/test_drift.py`, plus 26 more drift tests, typecheck and lint clean. Kiro's own format check also caught and restructured both spec drafts. Full field-by-field write-up: `docs/devpost-submission.md`.
 
 ## Optional: a real S/4HANA or Maximo
 
 The same code path talks to a real S/4HANA over SOAP RFC (`agent/sap_real.py`, with the ABAP wrappers in `abap/` installed by
 `agent/sap_wrappers.py`) and to a real Maximo over REST. You supply every URL and credential through environment variables; nothing is preset.
-The Maximo side has been verified against the stand-in Maximo service only. See `docs/SCENARIOS_LIVE.md` and `docs/integration/`.
+The Maximo side has been verified against the bundled Maximo service only. See `docs/SCENARIOS_LIVE.md` and `docs/integration/`.
 
 ## Credits and trademarks
 
 SAP, S/4HANA, IBM and Maximo are trademarks of their respective owners. Torq is not affiliated with or endorsed by SAP or IBM. All company names,
-people, plants and parts in the data are production-shaped examples that do not identify any client.
+people, plants and parts in the data do not identify any client.
