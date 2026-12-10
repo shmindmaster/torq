@@ -55,7 +55,10 @@ if ($Stop) { Write-Host 'Lab stopped (ports 8701, 8702, 8765 released).'; return
 if (-not $NoReset) {
     foreach ($f in 'proposals.json', 'ledger.jsonl', 'audit.jsonl') { Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Runtime $f) }
 }
-$reset = if ($NoReset) { @() } else { @('--reset') }
+# Generate the data files once, before either server starts, so the two servers never read a
+# file the other is still writing (same fix as run_lab.py).
+if (-not $NoReset) { & $Py -I (Join-Path $Lab 'data\generate.py') | Out-Null }
+$reset = if ($NoReset) { @() } else { @('--reset', '--keep-data') }
 
 if (-not $NoMockMaximo) { Start-Hidden 'mock_maximo' (@((Join-Path $Lab 'mock_maximo\server.py'), '--port', '8701') + $reset) }
 if (-not $NoMockSap) {
@@ -73,8 +76,8 @@ $okC = Wait-Url 'http://127.0.0.1:8765/' 'console'
 
 
 Write-Host ''
-Write-Host ('mock Maximo : http://127.0.0.1:8701/_admin/health   ' + $(if ($okM) { 'up' } else { 'DOWN' }))
-if ($NoMockSap) { Write-Host 'mock SAP    : not started (-NoMockSap)' } else { Write-Host ('mock SAP    : http://127.0.0.1:8702/_admin/health   ' + $(if ($okS) { 'up' } else { 'DOWN' })) }
+Write-Host ('local Maximo: http://127.0.0.1:8701/_admin/health   ' + $(if ($okM) { 'up' } else { 'DOWN' }))
+if ($NoMockSap) { Write-Host 'local SAP   : not started (-NoMockSap)' } else { Write-Host ('local SAP   : http://127.0.0.1:8702/_admin/health   ' + $(if ($okS) { 'up' } else { 'DOWN' })) }
 Write-Host ('console     : http://127.0.0.1:8765/  ' + $(if ($okC) { 'up' } else { 'DOWN' }))
 Write-Host ''
 Write-Host 'CLI  : python -I agent\cli.py scan | review | auto      Stop: run_lab.ps1 -Stop'

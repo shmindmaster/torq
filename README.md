@@ -1,22 +1,20 @@
 # Torq
 
-**Keep SAP S/4HANA and IBM Maximo in step when an AI agent moves maintenance parts between them: a named person approves every change, and a write that fails in one system unwinds the other.**
+**A work order needs two seals in two days. The storeroom it draws from has none; another plant has nine. Your planner finds out at the storeroom window, with a pump down.**
 
-SAP and Maximo keep different item numbers and stock records and share no transaction, so a transfer that lands in one and fails in the other leaves the two out of balance. Torq scans both, proposes a transfer, merge or purchase, waits for a named person to approve, executes in both systems, reconciles them and writes every call to an audit log.
+Torq reads SAP S/4HANA and IBM Maximo, proposes the transfer, merge or purchase that fixes the gap, and waits for a named person to approve it. Then it writes to SAP and Maximo, checks they match, and if one side fails it unwinds the other, so you never end up with stock that moved in one system and not the other.
 
 ```bash
-./run_lab.sh    # starts the bundled SAP and Maximo services and the approval console at http://127.0.0.1:8765/
+./run_lab.sh    # bundled SAP and Maximo services plus the approval console at http://127.0.0.1:8765/
 ```
 
 Needs Python 3.13+ and `pip install requests`. No accounts, keys or client data are needed.
 
-The screenshot shows one executed transfer in the console: the SAP steps (stock transport order, delivery, goods issue 641, goods receipt 101), the Maximo steps, the reconcile, and the audit entries with who approved.
-
 ![Torq console: one approved transfer with its SAP and Maximo steps, the reconcile and the audit entries](docs/assistant/trace-1920x1080.png)
 
-Next: [Quick start](#quick-start)
+The screenshot shows one executed transfer: the SAP steps (stock transport order, delivery, goods issue 641, goods receipt 101), the Maximo steps, the reconcile, and the audit entries with who approved.
 
-Apache-2.0 (see `LICENSE`). Built for Kiroween 2026, Frankenstein category.
+Next: [Quick start](#quick-start). If Torq saves you one storeroom surprise, a star helps other SAP and Maximo teams find it.
 
 ## The Frankenstein part
 
@@ -73,8 +71,6 @@ Try this in order in the product UI (about 5 minutes):
 The classic console on http://127.0.0.1:8765/ has the same data without the Next.js app.
 
 CLI: `python3 -I agent/cli.py scan | review | auto | audit`. Batch test of all episodes: `python3 -I -m agent.cli suite`.
-
-If this saves you time, a star helps other developers find it.
 
 ## Architecture
 
@@ -147,5 +143,21 @@ The Maximo side has been verified against the bundled Maximo service only. See `
 
 ## Credits and trademarks
 
+Built for Kiroween 2026, Frankenstein category. Apache-2.0 (see `LICENSE`).
+
+
 SAP, S/4HANA, IBM and Maximo are trademarks of their respective owners. Torq is not affiliated with or endorsed by SAP or IBM. All company names,
 people, plants and parts in the data do not identify any client.
+
+---
+
+**More tools for agents that act on real systems** (all Apache-2.0):
+[AgentHub](https://github.com/shmindmaster/agenthub) keeps your coding agents on one standard ·
+[faultplane](https://github.com/shmindmaster/faultplane) replays retries and timeouts in CI ·
+[Heatlot](https://github.com/shmindmaster/heatlot) checks supplier certs with cited verdicts ·
+[Torq](https://github.com/shmindmaster/torq) keeps SAP and Maximo in step with human approval ·
+[ask-before-write](https://github.com/shmindmaster/agenthub/tree/main/packages/security/ask-before-write) ·
+[approval-capsule](https://github.com/shmindmaster/agenthub/tree/main/packages/product/kits/execution-controls) ·
+[replyonce](https://github.com/shmindmaster/faultplane/tree/main/packages/replyonce) ·
+[subtext-scan](https://github.com/shmindmaster/faultplane/tree/main/packages/subtext-scan) ·
+[prompt-safeguards](https://github.com/shmindmaster/faultplane/tree/main/packages/safeguards)
