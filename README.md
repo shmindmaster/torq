@@ -1,6 +1,6 @@
 # Torq
 
-**One agent loop stitched across two systems that were never meant to talk: SAP S/4HANA and IBM Maximo.**
+**If SAP accepts the write and Maximo rejects it, Torq unwinds the SAP write.** Every call goes to an audit log, and a named person approves before anything executes.
 
 Torq is an approval-gated AI agent for MRO (maintenance, repair and operations) parts. It reads stock, reservations and work orders from Maximo and
 stock from SAP, finds imbalances, proposes a transfer, merge or purchase, waits for a named person to approve, then executes the change in **both**
