@@ -33,8 +33,8 @@ def load(name, rel):
     return mod
 
 
-MX = load("lab_mock_maximo_c", "mock_maximo/server.py")
-SAPM = load("lab_mock_sap_c", "mock_sap/server.py")
+MX = load("lab_maximo_connector_c", "maximo_connector/server.py")
+SAPM = load("lab_sap_connector_c", "sap_connector/server.py")
 
 
 class AdapterContract(unittest.TestCase):

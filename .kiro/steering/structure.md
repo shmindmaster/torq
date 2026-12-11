@@ -16,10 +16,10 @@ inclusion: always
 | `agent/assistant/`, `agent/personas/` | Operator assistant and per-role JSON workspaces |
 | `console/server.py` | JSON API and the classic console UI on :8765 |
 | `web/` | Next.js product UI (`web/app/(app)/<page>/page.tsx`, components in `web/components/<area>/`, API clients in `web/lib/api/`) |
-| `mock_sap/`, `mock_maximo/` | Mock systems; `--reset` regenerates their state from `data/` |
+| `sap_connector/`, `maximo_connector/` | Mock systems; `--reset` regenerates their state from `data/` |
 | `config/` | mapping, policy, material map, runbooks, workflows |
 | `data/` | Synthetic data and its generator (`data/generate.py`) |
-| `tests/` | `test_<area>.py`; shared fixtures in `tests/mock_lab.py` |
+| `tests/` | `test_<area>.py`; shared fixtures in `tests/connector_lab.py` |
 | `docs/` | `API.md`, `integration/` call specs, `SCENARIOS_LIVE.md` (episodes E1-E11) |
 
 New read-only views follow the pattern: a pure builder in `agent/<area>.py`, a GET route in `console/server.py` documented in `docs/API.md`,

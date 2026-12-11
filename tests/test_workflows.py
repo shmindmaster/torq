@@ -972,7 +972,7 @@ class ConsoleRouteTests(unittest.TestCase):
         import requests
         from agent.config import Config
         from agent.orchestrator import Orchestrator
-        cls.mx_mod, cls.sap_mod, cls.console_mod = _load("wf_mock_maximo", "mock_maximo/server.py"), _load("wf_mock_sap", "mock_sap/server.py"), _load("wf_console", "console/server.py")
+        cls.mx_mod, cls.sap_mod, cls.console_mod = _load("wf_maximo_connector", "maximo_connector/server.py"), _load("wf_sap_connector", "sap_connector/server.py"), _load("wf_console", "console/server.py")
         cls.tmp = tempfile.mkdtemp(prefix="lab_wf_")
         data, key = os.path.join(cls.tmp, "data"), "wf-test-apikey-3K9"
         cls.mx = cls.mx_mod.make_server(0, os.path.join(cls.tmp, "mx.json"), data, apikey=key, reset=True)

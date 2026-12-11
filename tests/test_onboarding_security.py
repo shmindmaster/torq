@@ -16,7 +16,7 @@ from unittest import mock
 
 TESTS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TESTS)
-from mock_lab import LAB, MockLab  # noqa: E402
+from connector_lab import LAB, ConnectorLab  # noqa: E402
 
 from agent.onboarding import connect, netguard, probe  # noqa: E402
 from agent.orchestrator import AgentError  # noqa: E402
@@ -72,7 +72,7 @@ class CredentialScopeTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.env = mock.patch.dict(os.environ, ENV)
         cls.env.start()
         cls.other = Listener()
@@ -175,7 +175,7 @@ class CredentialScopeTests(unittest.TestCase):
 class SaveKeepsCredentialsOutTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
 
     @classmethod
     def tearDownClass(cls):
@@ -269,7 +269,7 @@ class NetGuardTests(unittest.TestCase):
 class ConnectionTestsAreGuardedTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.env = mock.patch.dict(os.environ, ENV)
         cls.env.start()
 
@@ -345,7 +345,7 @@ class MalformedBodyTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.pid = next(p["id"] for p in cls.lab.scan() if p.get("actionable"))
 
     @classmethod
@@ -405,7 +405,7 @@ class UrlAndNumberHardeningTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.conn = {"sap": {"base_url": cls.lab.sap_url, "client": "100", "mode": "mock"}, "maximo": {"base_url": cls.lab.mx_url}}
 
     @classmethod
@@ -505,7 +505,7 @@ class PolicyConfirmationTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.conn = {"sap": {"base_url": cls.lab.sap_url, "client": "100", "mode": "mock"}, "maximo": {"base_url": cls.lab.mx_url}}
         cls.policy_path = os.path.join(cls.lab.config_dir, "policy.json")
 
@@ -553,7 +553,7 @@ class TestsUseTheirOwnConfigDirTests(unittest.TestCase):
     """MEDIUM 5: no test may write into the repository's config/ directory."""
 
     def test_the_lab_console_saves_into_the_lab_copy_by_default(self):
-        lab = MockLab().start()
+        lab = ConnectorLab().start()
         try:
             self.assertEqual(lab.console.config_dir, lab.config_dir)
             self.assertNotEqual(os.path.abspath(lab.config_dir), os.path.join(LAB, "config"))

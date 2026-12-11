@@ -29,8 +29,8 @@ def load(name, rel):
     return mod
 
 
-MX = load("lab_mock_maximo", "mock_maximo/server.py")
-SAPM = load("lab_mock_sap", "mock_sap/server.py")
+MX = load("lab_maximo_connector", "maximo_connector/server.py")
+SAPM = load("lab_sap_connector", "sap_connector/server.py")
 CONSOLE = load("lab_console", "console/server.py")
 LOADER = load("lab_sap_loader", "sap_loader.py")
 APIKEY = "test-key"
@@ -506,7 +506,7 @@ class TestConsole(Lab):
 
 
 class TestLegacyCli(Lab):
-    def test_sto_agent_cli_still_works_against_the_mock_sap(self):
+    def test_sto_agent_cli_still_works_against_the_sap_connector(self):
         env = {**os.environ, "SAP_BASE_URL": self.sap_url, "SAP_USER": "mockuser", "SAP_PASSWORD": "mockpass", "SAP_CLIENT": "100",
                "AUDIT_LOG": os.path.join(self.tmp, "a.jsonl"), "IDEMPOTENCY_LEDGER": os.path.join(self.tmp, "l.jsonl"), "NO_PROXY": "127.0.0.1"}
         base = [sys.executable, "-I", os.path.join(LAB, "sto_agent.py"), "--material", "SEAL-3300", "--source-plant", "1710", "--target-plant", "1720",
@@ -522,7 +522,7 @@ class TestLegacyCli(Lab):
                 "--source-sloc", "171A", "--target-sloc", "172A", "--threshold", "10", "--uom", "EA", "--no-dry-run"]
         out = subprocess.run(soap, input="approve\n", capture_output=True, text=True, env=env, cwd=self.tmp, timeout=60)
         self.assertIn('"status": "posted"', out.stdout, out.stdout + out.stderr)
-        out = subprocess.run([sys.executable, "-I", os.path.join(LAB, "sto_agent.py"), "--maximo-mock", os.path.join(LAB, "maximo_mock_inventory.json"), "--item", "BRG-6205",
+        out = subprocess.run([sys.executable, "-I", os.path.join(LAB, "sto_agent.py"), "--maximo-mock", os.path.join(LAB, "maximo_inventory.json"), "--item", "BRG-6205",
                               "--site", "BEDFORD", "--from-storeroom", "CENTRAL", "--to-storeroom", "SATELLITE"], input="reject\n", capture_output=True, text=True,
                              env=env, cwd=self.tmp, timeout=60)
         self.assertIn("PROPOSAL", out.stdout)

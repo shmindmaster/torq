@@ -6,8 +6,8 @@ inclusion: always
 - Python 3.13, standard library plus `requests`. No web framework: `http.server.ThreadingHTTPServer` for the console and both mocks.
 - Tests: stdlib `unittest`. `python3 -I tests/test_e2e.py` (spins its own mocks on free ports) and
   `python3 -I -m unittest discover -s tests -p "test_*.py"`. Tests must pass offline.
-- Mock SAP (`mock_sap/server.py`, :8702): OData v2 with CSRF fetch, `/sap/bc/soap/rfc` BAPIs, session isolation option, SAP-style messages.
-- Mock Maximo (`mock_maximo/server.py`, :8701): `/maximo/api/os/...` object structures, `apikey` header, `x-method-override: PATCH`, `/_admin/*` helpers.
+- Mock SAP (`sap_connector/server.py`, :8702): OData v2 with CSRF fetch, `/sap/bc/soap/rfc` BAPIs, session isolation option, SAP-style messages.
+- Mock Maximo (`maximo_connector/server.py`, :8701): `/maximo/api/os/...` object structures, `apikey` header, `x-method-override: PATCH`, `/_admin/*` helpers.
 - Real SAP path: `agent/sap_real.py` over SOAP RFC, with same-LUW ABAP wrappers in `abap/` (installed by `agent/sap_wrappers.py`).
 - Product UI: Next.js 16, React, shadcn/ui, TanStack Query/Table, React Flow, in `web/`. It proxies `/api/*` to the console (`MRO_API_URL`).
   Read `web/AGENTS.md` before changing the web app (this Next.js version has breaking changes).

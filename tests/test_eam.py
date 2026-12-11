@@ -8,7 +8,7 @@ import unittest
 
 TESTS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TESTS)
-from mock_lab import MockLab  # noqa: E402
+from connector_lab import ConnectorLab  # noqa: E402
 
 from console.eam import records, source  # noqa: E402
 
@@ -18,7 +18,7 @@ class RecordTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab(with_console=False).start()
+        cls.lab = ConnectorLab(with_console=False).start()
         cls.lab.scan()
         cls.eam = source.EamSource(cls.lab.orch)
 
@@ -104,7 +104,7 @@ class RecordTests(unittest.TestCase):
 class ExecutedDocumentsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         props = cls.lab.scan()
         cls.sto = next(p for p in props if p["item"] == "SEAL-3300" and p["type"] == "transfer")
         cls.lab.orch.approve(cls.sto["id"], "Marcus Bell", "test", execute=True, dry_run=False)
@@ -190,7 +190,7 @@ class ExecutedDocumentsTests(unittest.TestCase):
 class MergeStatusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab(with_console=False).start()
+        cls.lab = ConnectorLab(with_console=False).start()
         props = cls.lab.scan()
         cls.merge = next(p for p in props if p["type"] == "duplicate_item")
         cls.eam = source.EamSource(cls.lab.orch)

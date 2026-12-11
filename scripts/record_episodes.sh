@@ -123,13 +123,13 @@ start_console() {
 
 phase "lab: mock Maximo, $([ "$SAP_MODE" = real ] && echo 'real SAP' || echo 'mock SAP'), connector mocks, console"
 rm -f runtime/proposals.json runtime/ledger.jsonl runtime/audit.jsonl
-"$PY" -I mock_maximo/server.py --port 8701 --reset > runtime/mock_maximo.out.log 2> runtime/mock_maximo.err.log &
+"$PY" -I maximo_connector/server.py --port 8701 --reset > runtime/maximo_connector.out.log 2> runtime/maximo_connector.err.log &
 PIDS+=($!)
-wait_url http://127.0.0.1:8701/_admin/health mock_maximo || die "mock Maximo did not start"
+wait_url http://127.0.0.1:8701/_admin/health maximo_connector || die "mock Maximo did not start"
 if [ "$SAP_MODE" != real ]; then
-  "$PY" -I mock_sap/server.py --port 8702 --reset > runtime/mock_sap.out.log 2> runtime/mock_sap.err.log &
+  "$PY" -I sap_connector/server.py --port 8702 --reset > runtime/sap_connector.out.log 2> runtime/sap_connector.err.log &
   PIDS+=($!)
-  wait_url http://127.0.0.1:8702/_admin/health mock_sap || die "mock SAP did not start"
+  wait_url http://127.0.0.1:8702/_admin/health sap_connector || die "mock SAP did not start"
 fi
 "$PY" -I connectors/mocks/serve.py > runtime/connector_mocks.out.log 2> runtime/connector_mocks.err.log &
 PIDS+=($!)

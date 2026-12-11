@@ -59,10 +59,10 @@ python3 -m venv /tmp/v
 phase "lab: reset state and start mocks"
 mkdir -p runtime
 rm -f runtime/proposals.json runtime/ledger.jsonl runtime/audit.jsonl
-$PY -I mock_maximo/server.py --port 8701 --reset > runtime/mock_maximo.out.log 2> runtime/mock_maximo.err.log &
-$PY -I mock_sap/server.py --port 8702 --reset > runtime/mock_sap.out.log 2> runtime/mock_sap.err.log &
-wait_url http://127.0.0.1:8701/_admin/health mock_maximo
-wait_url http://127.0.0.1:8702/_admin/health mock_sap
+$PY -I maximo_connector/server.py --port 8701 --reset > runtime/maximo_connector.out.log 2> runtime/maximo_connector.err.log &
+$PY -I sap_connector/server.py --port 8702 --reset > runtime/sap_connector.out.log 2> runtime/sap_connector.err.log &
+wait_url http://127.0.0.1:8701/_admin/health maximo_connector
+wait_url http://127.0.0.1:8702/_admin/health sap_connector
 
 phase "lab: connector mocks and console"
 $PY -I connectors/mocks/serve.py > runtime/connector_mocks.out.log 2> runtime/connector_mocks.err.log &

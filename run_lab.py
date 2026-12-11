@@ -84,13 +84,13 @@ def main():
     if not a.no_reset:
         subprocess.run([sys.executable, "-I", os.path.join("data", "generate.py")], cwd=LAB, check=True, stdout=subprocess.DEVNULL)
     reset = [] if a.no_reset else ["--reset", "--keep-data"]
-    procs = {"mock_maximo": start("mock_maximo", [os.path.join("mock_maximo", "server.py"), "--port", "8701"] + reset, a.foreground)}
-    sap = [os.path.join("mock_sap", "server.py"), "--port", "8702"] + reset
+    procs = {"maximo_connector": start("maximo_connector", [os.path.join("maximo_connector", "server.py"), "--port", "8701"] + reset, a.foreground)}
+    sap = [os.path.join("sap_connector", "server.py"), "--port", "8702"] + reset
     if a.bare_sap:
         sap += ["--bare"] + (["--reset"] if a.no_reset else [])
-    procs["mock_sap"] = start("mock_sap", sap, a.foreground)
-    okm = wait("http://127.0.0.1:8701/_admin/health", "mock_maximo")
-    oks = wait("http://127.0.0.1:8702/_admin/health", "mock_sap")
+    procs["sap_connector"] = start("sap_connector", sap, a.foreground)
+    okm = wait("http://127.0.0.1:8701/_admin/health", "maximo_connector")
+    oks = wait("http://127.0.0.1:8702/_admin/health", "sap_connector")
     console = [os.path.join("console", "server.py"), "--port", str(a.port), "--host", a.host]
     if a.allow_real_execute:
         console.append("--allow-real-execute")

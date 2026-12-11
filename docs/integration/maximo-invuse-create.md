@@ -77,7 +77,7 @@ Location: /maximo/api/os/mxapiinvuse/88421
 | BMXAA1791E | From and to storeroom are the same | `MaximoError`. A same-bin move is not an INVUSE. |
 | BMXAA4195E | Object structure not deployed | `MaximoError`. |
 
-Illustrated codes are marked as such in `mock_maximo/server.py`. The agent does not branch on each code. Any HTTP ≥ 400 aborts the step.
+Illustrated codes are marked as such in `maximo_connector/server.py`. The agent does not branch on each code. Any HTTP ≥ 400 aborts the step.
 
 If `find_invuse` already returned a row, create is skipped (`MX_REUSE`) and this POST does not run.
 

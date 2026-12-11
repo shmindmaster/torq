@@ -240,7 +240,7 @@ MVT_LEG = {"101": "gr101", "102": "comp", "641": "gi641", "642": "comp", "311": 
 DOC_TAGS = ["MATERIALDOCUMENT", "MATDOCUMENTYEAR", "EXPPURCHASEORDER", "DELIVERY", "NUMBER", "REV_MATERIALDOCUMENT", "REV_MATDOCUMENTYEAR", "E_MBLNR", "E_MJAHR", "MAT_DOC", "DOC_YEAR"]
 NOTE_STATELESS = ("/sap/bc/soap/rfc is stateless: every HTTP call is its own SAP session (no sap-contextid). On the real S/4 this separate "
                   "BAPI_TRANSACTION_COMMIT commits nothing from the previous call. The mock persists staged work by default "
-                  "(mock_sap --isolated-sessions reproduces the real behaviour); the fix is a same-LUW Z_ST_* wrapper.")
+                  "(sap_connector --isolated-sessions reproduces the real behaviour); the fix is a same-LUW Z_ST_* wrapper.")
 
 
 def protocol(path):

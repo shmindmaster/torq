@@ -60,17 +60,17 @@ if (-not $NoReset) {
 if (-not $NoReset) { & $Py -I (Join-Path $Lab 'data\generate.py') | Out-Null }
 $reset = if ($NoReset) { @() } else { @('--reset', '--keep-data') }
 
-if (-not $NoMockMaximo) { Start-Hidden 'mock_maximo' (@((Join-Path $Lab 'mock_maximo\server.py'), '--port', '8701') + $reset) }
+if (-not $NoMockMaximo) { Start-Hidden 'maximo_connector' (@((Join-Path $Lab 'maximo_connector\server.py'), '--port', '8701') + $reset) }
 if (-not $NoMockSap) {
-    $sapArgs = @((Join-Path $Lab 'mock_sap\server.py'), '--port', '8702') + $reset
+    $sapArgs = @((Join-Path $Lab 'sap_connector\server.py'), '--port', '8702') + $reset
     if ($BareSap) { $sapArgs += '--bare'; if ($NoReset) { $sapArgs += '--reset' } }
-    Start-Hidden 'mock_sap' $sapArgs
+    Start-Hidden 'sap_connector' $sapArgs
 }
 $consoleArgs = @((Join-Path $Lab 'console\server.py'), '--port', '8765')
 if ($AllowRealExecute) { $consoleArgs += '--allow-real-execute' }
 
-$okM = $NoMockMaximo -or (Wait-Url 'http://127.0.0.1:8701/_admin/health' 'mock_maximo')
-$okS = $NoMockSap -or (Wait-Url 'http://127.0.0.1:8702/_admin/health' 'mock_sap')
+$okM = $NoMockMaximo -or (Wait-Url 'http://127.0.0.1:8701/_admin/health' 'maximo_connector')
+$okS = $NoMockSap -or (Wait-Url 'http://127.0.0.1:8702/_admin/health' 'sap_connector')
 Start-Hidden 'console' $consoleArgs
 $okC = Wait-Url 'http://127.0.0.1:8765/' 'console'
 

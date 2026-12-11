@@ -3,11 +3,11 @@
  *
  * Playwright is required from PLAYWRIGHT_MODULE (or the default Media Studio tools folder).
  * ffmpeg must be on PATH for --format mp4. Run it in a sandbox, not on a workstation:
- * demo/motion/e2b-render.sh does the install and the whole pack.
+ * media/motion/e2b-render.sh does the install and the whole pack.
  *
- *   node demo/motion/render.mjs --list
- *   node demo/motion/render.mjs sto-chain --aspect both --format png --times 2,9,16,24 --out <dir>
- *   node demo/motion/render.mjs --all --aspect both --format mp4 --fps 30 --jobs 3 --out <dir>
+ *   node media/motion/render.mjs --list
+ *   node media/motion/render.mjs sto-chain --aspect both --format png --times 2,9,16,24 --out <dir>
+ *   node media/motion/render.mjs --all --aspect both --format mp4 --fps 30 --jobs 3 --out <dir>
  *
  * Pages expose window.__seek(t), so a frame is a pure function of time: the renderer steps t by 1/fps and
  * takes a screenshot per step. Aspect 16x9 is 1920x1080 (?v=16x9); 9x16 is 1080x1920 (?v=9x16).

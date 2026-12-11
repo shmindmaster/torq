@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Render the explainer pack inside an E2B sandbox (4 CPU, Linux). Never run this on a workstation.
-#   bash demo/motion/e2b-render.sh stills [ids...]   PNG stills plus one contact sheet per film and aspect, in $OUT
-#   bash demo/motion/e2b-render.sh video             30 fps MP4s, contact sheets, ffprobe report, packed to $OUT/pack.tar
+#   bash media/motion/e2b-render.sh stills [ids...]   PNG stills plus one contact sheet per film and aspect, in $OUT
+#   bash media/motion/e2b-render.sh video             30 fps MP4s, contact sheets, ffprobe report, packed to $OUT/pack.tar
 # Environment: OUT (default /tmp/out), TIMES (stills), JOBS (parallel renders, default 3).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -14,13 +14,13 @@ if [ ! -d "$PLAYWRIGHT_MODULE" ]; then
   sudo env "PATH=$PATH" PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb node /tmp/pw/node_modules/playwright/cli.js install --with-deps chromium >/dev/null 2>&1
 fi
 mkdir -p "$OUT"
-python3 "$ROOT/demo/motion/build_pages.py" >/dev/null
+python3 "$ROOT/media/motion/build_pages.py" >/dev/null
 mode="${1:-stills}"; shift || true
 
 if [ "$mode" = "stills" ]; then
   TIMES="${TIMES:-3,8,13,19}"
   if [ $# -gt 0 ]; then sel=("$@"); else sel=(--all); fi
-  node "$ROOT/demo/motion/render.mjs" "${sel[@]}" --aspect both --format png --times "$TIMES" --jobs "$JOBS" --out "$OUT/stills" | tee "$OUT/render.log"
+  node "$ROOT/media/motion/render.mjs" "${sel[@]}" --aspect both --format png --times "$TIMES" --jobs "$JOBS" --out "$OUT/stills" | tee "$OUT/render.log"
   grep AUDIT "$OUT/render.log" | sort -u > "$OUT/audit.txt" || true
   mkdir -p "$OUT/sheets"
   for id in $(ls "$OUT/stills" | sed -E 's/-(16x9|9x16)-.*//' | sort -u); do
@@ -39,7 +39,7 @@ if [ "$mode" = "stills" ]; then
   ls "$OUT/sheets"
   tar -C "$OUT" -cf "$OUT/pack.tar" sheets stills audit.txt
 elif [ "$mode" = "video" ]; then
-  node "$ROOT/demo/motion/render.mjs" --all --aspect both --format mp4 --fps 30 --jobs "$JOBS" --out "$OUT/mp4" | tee "$OUT/render.log"
+  node "$ROOT/media/motion/render.mjs" --all --aspect both --format mp4 --fps 30 --jobs "$JOBS" --out "$OUT/mp4" | tee "$OUT/render.log"
   grep AUDIT "$OUT/render.log" | sort -u > "$OUT/audit.txt" || true
   mkdir -p "$OUT/sheets"
   : > "$OUT/probe.txt"
