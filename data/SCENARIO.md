@@ -1,4 +1,4 @@
-# Planted scenario (as of 2026-12-11, seed 20261202)
+# Planted scenario (as of 2026-12-02, seed 20261202)
 
 ## Customer archetype
 

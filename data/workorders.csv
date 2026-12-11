@@ -1,34 +1,34 @@
 wonum,site,status,description,priority,asset,crew,due_date,itemnum,storeroom,qty,directreq
-WO-10231,BEDFORD,APPR,"D-110 Resin Dryer blower motor, drive-end bearing running hot, replace bearing",1,D-110,E&I Crew,2026-12-14,BRG-6205,SATELLITE,4,False
-WO-10198,BEDFORD,APPR,"CV-14 Bagging Conveyor gearmotor quarterly PM, replace bearing",2,CV-14,E&I Crew,2026-12-20,BRG-6205,CENTRAL,2,False
-WO-20418,NASHUA,APPR,"P-207A mechanical seal leak, replace seal, planned outage Thu",1,P-207A,E&I Crew,2026-12-13,SEAL-3300,NASH-MAIN,2,False
-WO-10240,BEDFORD,APPR,P-118 Resin Transfer Pump scheduled seal change,2,P-118,E&I Crew,2026-12-23,SEAL-3300,CENTRAL,1,False
-WO-10305,BEDFORD,APPR,CV-14 Bagging Conveyor drive belt change,2,CV-14,Rotating Equipment,2026-12-17,BLT-B68,SATELLITE,4,False
-WO-10306,BEDFORD,APPR,CV-15 Drum Filling Conveyor drive belt change,3,CV-15,E&I Crew,2026-12-22,BLT-B68,SATELLITE,3,False
-WO-10377,BEDFORD,APPR,"P-121 Solvent Recovery Pump rebuild, replace impeller",2,P-121,Rotating Equipment,2026-12-16,IMP-PMP-4X3,CENTRAL,1,False
-WO-20455,NASHUA,APPR,"R-3 Reactor Control PLC Rack, replace failed digital input card, loop check after",2,R-3,Outage Crew,2026-12-21,PLC-1756-IB16,NASH-MAIN,3,False
-WO-10412,BEDFORD,APPR,"CT-4 Cooling Tower Fan Drives, install VFDs before turnaround",2,CT-4,Mechanical Crew A,2026-12-15,VFD-ACS580-15,SATELLITE,3,False
-WO-10450,BEDFORD,APPR,"HPU-9 Press Hydraulic Power Unit, return filter change",2,HPU-9,E&I Crew,2026-12-16,FLT-HYD-10M,SATELLITE,2,False
-WO-20500,NASHUA,APPR,P-207A Reactor Feed Pump PM-219: scheduled inspection and wear-part change,2,P-207A,Outage Crew,2027-01-08,VFD-PF525-10,NASH-MAIN,1,False
-WO-10501,BEDFORD,APPR,HPU-9 Press Hydraulic Power Unit PM-415: scheduled inspection and wear-part change,3,HPU-9,E&I Crew,2027-01-09,BRG-6305,CENTRAL,1,False
-WO-20502,NASHUA,WSCH,F-22 Thermal Oxidizer Fan PM-650: scheduled inspection and wear-part change,2,F-22,E&I Crew,2027-01-05,BLT-A42,NASH-MAIN,1,False
-WO-20503,NASHUA,INPRG,F-22 Thermal Oxidizer Fan PM-633: scheduled inspection and wear-part change,2,F-22,Outage Crew,2027-01-14,PLC-1756-OB16,NASH-MAIN,2,False
-WO-10504,BEDFORD,APPR,AG-12 Kettle Agitator Gearbox PM-596: scheduled inspection and wear-part change,2,AG-12,E&I Crew,2027-01-11,SEAL-OIL-35,CENTRAL,1,False
-WO-10505,BEDFORD,APPR,P-121 Solvent Recovery Pump PM-452: scheduled inspection and wear-part change,2,P-121,Mechanical Crew A,2026-12-19,PLC-1769-IQ16,CENTRAL,2,False
-WO-20506,NASHUA,APPR,F-22 Thermal Oxidizer Fan PM-711: scheduled inspection and wear-part change,2,F-22,Outage Crew,2026-12-30,BRG-6305,NASH-MAIN,2,False
-WO-20507,NASHUA,INPRG,R-3 Reactor Control PLC Rack PM-162: scheduled inspection and wear-part change,2,R-3,Mechanical Crew B,2027-01-09,MTR-5HP-1800,NASH-MAIN,1,False
-WO-10508,BEDFORD,APPR,CT-4 Cooling Tower Fan Drives PM-232: scheduled inspection and wear-part change,3,CT-4,Mechanical Crew A,2027-01-06,VLV-SOL-24,CENTRAL,2,False
-WO-20509,NASHUA,APPR,R-3 Reactor Control PLC Rack PM-622: scheduled inspection and wear-part change,3,R-3,Outage Crew,2027-01-13,SEAL-OIL-35,NASH-MAIN,1,False
-WO-10510,BEDFORD,INPRG,HPU-9 Press Hydraulic Power Unit PM-607: scheduled inspection and wear-part change,2,HPU-9,E&I Crew,2027-01-14,VFD-ACS580-5,CENTRAL,2,False
-WO-10511,BEDFORD,WSCH,CV-15 Drum Filling Conveyor PM-716: scheduled inspection and wear-part change,3,CV-15,Mechanical Crew A,2027-01-01,PLC-PS-24,CENTRAL,2,False
-WO-20512,NASHUA,APPR,R-3 Reactor Control PLC Rack PM-869: scheduled inspection and wear-part change,3,R-3,Outage Crew,2026-12-28,FLT-OIL-LF,NASH-MAIN,1,False
-WO-10513,BEDFORD,INPRG,D-110 Resin Dryer PM-908: scheduled inspection and wear-part change,3,D-110,E&I Crew,2027-01-11,SEAL-OIL-35,CENTRAL,2,False
-WO-20431,NASHUA,APPR,"P-310 Adhesive Metering Pump, replace worn 6206 bearings",2,P-310,Outage Crew,2026-12-17,BRG-6206,NASH-MAIN,2,False
-WO-10468,BEDFORD,APPR,"K-301 Instrument Air Compressor, replace fan motor, trips on high temperature",1,K-301,E&I Crew,2026-12-14,MTR-5HP-1800,SATELLITE,1,False
-WO-20470,NASHUA,APPR,"R-3 Reactor Control PLC Rack, add spare output card for batch sequencer",1,R-3,Outage Crew,2026-12-15,PLC-1756-OB16,NASH-MAIN,1,False
-WO-10473,BEDFORD,APPR,"AG-12 Kettle Agitator Gearbox, change seal and oil",2,AG-12,Rotating Equipment,2026-12-18,SEAL-3310,CENTRAL,1,False
-WO-10479,BEDFORD,APPR,"D-110 Resin Dryer, replace motor on discharge screw",2,D-110,Rotating Equipment,2026-12-19,MTR-10HP-1800,SATELLITE,1,False
-WO-10484,BEDFORD,APPR,"CV-15 Drum Filling Conveyor, replace sync drive belt",3,CV-15,Mechanical Crew A,2026-12-20,BLT-SYNC-8M,SATELLITE,1,False
-WO-20488,NASHUA,APPR,"F-22 Thermal Oxidizer Fan, change 3-pole contactor on starter",2,F-22,Outage Crew,2026-12-16,CON-3P-40A,NASH-MAIN,1,False
-WO-10496,BEDFORD,APPR,"CV-14 Bagging Conveyor, replace zero-speed proximity sensor",2,CV-14,Mechanical Crew A,2026-12-17,VLV-SOL-24,SATELLITE,1,False
-WO-20499,NASHUA,APPR,"F-22 Thermal Oxidizer Fan, replace bearing set",2,F-22,E&I Crew,2026-12-16,BRG-22210,CENTRAL,1,False
+WO-10231,BEDFORD,APPR,"D-110 Resin Dryer blower motor, drive-end bearing running hot, replace bearing",1,D-110,E&I Crew,2026-12-05,BRG-6205,SATELLITE,4,False
+WO-10198,BEDFORD,APPR,"CV-14 Bagging Conveyor gearmotor quarterly PM, replace bearing",2,CV-14,E&I Crew,2026-12-11,BRG-6205,CENTRAL,2,False
+WO-20418,NASHUA,APPR,"P-207A mechanical seal leak, replace seal, planned outage Thu",1,P-207A,E&I Crew,2026-12-04,SEAL-3300,NASH-MAIN,2,False
+WO-10240,BEDFORD,APPR,P-118 Resin Transfer Pump scheduled seal change,2,P-118,E&I Crew,2026-12-14,SEAL-3300,CENTRAL,1,False
+WO-10305,BEDFORD,APPR,CV-14 Bagging Conveyor drive belt change,2,CV-14,Rotating Equipment,2026-12-08,BLT-B68,SATELLITE,4,False
+WO-10306,BEDFORD,APPR,CV-15 Drum Filling Conveyor drive belt change,3,CV-15,E&I Crew,2026-12-13,BLT-B68,SATELLITE,3,False
+WO-10377,BEDFORD,APPR,"P-121 Solvent Recovery Pump rebuild, replace impeller",2,P-121,Rotating Equipment,2026-12-07,IMP-PMP-4X3,CENTRAL,1,False
+WO-20455,NASHUA,APPR,"R-3 Reactor Control PLC Rack, replace failed digital input card, loop check after",2,R-3,Outage Crew,2026-12-12,PLC-1756-IB16,NASH-MAIN,3,False
+WO-10412,BEDFORD,APPR,"CT-4 Cooling Tower Fan Drives, install VFDs before turnaround",2,CT-4,Mechanical Crew A,2026-12-06,VFD-ACS580-15,SATELLITE,3,False
+WO-10450,BEDFORD,APPR,"HPU-9 Press Hydraulic Power Unit, return filter change",2,HPU-9,E&I Crew,2026-12-07,FLT-HYD-10M,SATELLITE,2,False
+WO-20500,NASHUA,APPR,P-207A Reactor Feed Pump PM-219: scheduled inspection and wear-part change,2,P-207A,Outage Crew,2026-12-30,VFD-PF525-10,NASH-MAIN,1,False
+WO-10501,BEDFORD,APPR,HPU-9 Press Hydraulic Power Unit PM-415: scheduled inspection and wear-part change,3,HPU-9,E&I Crew,2026-12-31,BRG-6305,CENTRAL,1,False
+WO-20502,NASHUA,WSCH,F-22 Thermal Oxidizer Fan PM-650: scheduled inspection and wear-part change,2,F-22,E&I Crew,2026-12-27,BLT-A42,NASH-MAIN,1,False
+WO-20503,NASHUA,INPRG,F-22 Thermal Oxidizer Fan PM-633: scheduled inspection and wear-part change,2,F-22,Outage Crew,2027-01-05,PLC-1756-OB16,NASH-MAIN,2,False
+WO-10504,BEDFORD,APPR,AG-12 Kettle Agitator Gearbox PM-596: scheduled inspection and wear-part change,2,AG-12,E&I Crew,2027-01-02,SEAL-OIL-35,CENTRAL,1,False
+WO-10505,BEDFORD,APPR,P-121 Solvent Recovery Pump PM-452: scheduled inspection and wear-part change,2,P-121,Mechanical Crew A,2026-12-10,PLC-1769-IQ16,CENTRAL,2,False
+WO-20506,NASHUA,APPR,F-22 Thermal Oxidizer Fan PM-711: scheduled inspection and wear-part change,2,F-22,Outage Crew,2026-12-21,BRG-6305,NASH-MAIN,2,False
+WO-20507,NASHUA,INPRG,R-3 Reactor Control PLC Rack PM-162: scheduled inspection and wear-part change,2,R-3,Mechanical Crew B,2026-12-31,MTR-5HP-1800,NASH-MAIN,1,False
+WO-10508,BEDFORD,APPR,CT-4 Cooling Tower Fan Drives PM-232: scheduled inspection and wear-part change,3,CT-4,Mechanical Crew A,2026-12-28,VLV-SOL-24,CENTRAL,2,False
+WO-20509,NASHUA,APPR,R-3 Reactor Control PLC Rack PM-622: scheduled inspection and wear-part change,3,R-3,Outage Crew,2027-01-04,SEAL-OIL-35,NASH-MAIN,1,False
+WO-10510,BEDFORD,INPRG,HPU-9 Press Hydraulic Power Unit PM-607: scheduled inspection and wear-part change,2,HPU-9,E&I Crew,2027-01-05,VFD-ACS580-5,CENTRAL,2,False
+WO-10511,BEDFORD,WSCH,CV-15 Drum Filling Conveyor PM-716: scheduled inspection and wear-part change,3,CV-15,Mechanical Crew A,2026-12-23,PLC-PS-24,CENTRAL,2,False
+WO-20512,NASHUA,APPR,R-3 Reactor Control PLC Rack PM-869: scheduled inspection and wear-part change,3,R-3,Outage Crew,2026-12-19,FLT-OIL-LF,NASH-MAIN,1,False
+WO-10513,BEDFORD,INPRG,D-110 Resin Dryer PM-908: scheduled inspection and wear-part change,3,D-110,E&I Crew,2027-01-02,SEAL-OIL-35,CENTRAL,2,False
+WO-20431,NASHUA,APPR,"P-310 Adhesive Metering Pump, replace worn 6206 bearings",2,P-310,Outage Crew,2026-12-08,BRG-6206,NASH-MAIN,2,False
+WO-10468,BEDFORD,APPR,"K-301 Instrument Air Compressor, replace fan motor, trips on high temperature",1,K-301,E&I Crew,2026-12-05,MTR-5HP-1800,SATELLITE,1,False
+WO-20470,NASHUA,APPR,"R-3 Reactor Control PLC Rack, add spare output card for batch sequencer",1,R-3,Outage Crew,2026-12-06,PLC-1756-OB16,NASH-MAIN,1,False
+WO-10473,BEDFORD,APPR,"AG-12 Kettle Agitator Gearbox, change seal and oil",2,AG-12,Rotating Equipment,2026-12-09,SEAL-3310,CENTRAL,1,False
+WO-10479,BEDFORD,APPR,"D-110 Resin Dryer, replace motor on discharge screw",2,D-110,Rotating Equipment,2026-12-10,MTR-10HP-1800,SATELLITE,1,False
+WO-10484,BEDFORD,APPR,"CV-15 Drum Filling Conveyor, replace sync drive belt",3,CV-15,Mechanical Crew A,2026-12-11,BLT-SYNC-8M,SATELLITE,1,False
+WO-20488,NASHUA,APPR,"F-22 Thermal Oxidizer Fan, change 3-pole contactor on starter",2,F-22,Outage Crew,2026-12-07,CON-3P-40A,NASH-MAIN,1,False
+WO-10496,BEDFORD,APPR,"CV-14 Bagging Conveyor, replace zero-speed proximity sensor",2,CV-14,Mechanical Crew A,2026-12-08,VLV-SOL-24,SATELLITE,1,False
+WO-20499,NASHUA,APPR,"F-22 Thermal Oxidizer Fan, replace bearing set",2,F-22,E&I Crew,2026-12-07,BRG-22210,CENTRAL,1,False

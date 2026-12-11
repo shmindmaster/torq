@@ -1054,7 +1054,7 @@
    "avgcost": 90.26,
    "lastcost": 90.26,
    "vendor": "Applied Industrial",
-   "lastissuedate": "2024-11-11T10:00:00+00:00",
+   "lastissuedate": "2024-11-02T10:00:00+00:00",
    "invbalances": [
     {
      "binnum": "N-32",
@@ -2323,7 +2323,7 @@
    "avgcost": 780.03,
    "lastcost": 780.03,
    "vendor": "Xylem Goulds",
-   "lastissuedate": "2025-03-11T10:00:00+00:00",
+   "lastissuedate": "2025-03-02T10:00:00+00:00",
    "invbalances": [
     {
      "binnum": "N-27",
@@ -2404,7 +2404,7 @@
    "avgcost": 1850.0,
    "lastcost": 1850.0,
    "vendor": "Xylem Goulds",
-   "lastissuedate": "2024-10-22T10:00:00+00:00",
+   "lastissuedate": "2024-10-13T10:00:00+00:00",
    "invbalances": [
     {
      "binnum": "N-29",
@@ -2836,7 +2836,7 @@
    "avgcost": 410.0,
    "lastcost": 410.0,
    "vendor": "Rockwell Distributor",
-   "lastissuedate": "2024-09-12T10:00:00+00:00",
+   "lastissuedate": "2024-09-03T10:00:00+00:00",
    "invbalances": [
     {
      "binnum": "N-28",
@@ -3268,7 +3268,7 @@
    "avgcost": 2400.0,
    "lastcost": 2400.0,
    "vendor": "ABB Drives",
-   "lastissuedate": "2026-10-14T10:00:00+00:00",
+   "lastissuedate": "2026-10-05T10:00:00+00:00",
    "invbalances": [
     {
      "binnum": "S-29",
@@ -3538,7 +3538,7 @@
    "avgcost": 374.85,
    "lastcost": 374.85,
    "vendor": "Applied Industrial",
-   "lastissuedate": "2025-01-10T10:00:00+00:00",
+   "lastissuedate": "2025-01-01T10:00:00+00:00",
    "invbalances": [
     {
      "binnum": "C-39",
@@ -3693,15 +3693,15 @@
    "wopriority": 1,
    "assetnum": "D-110",
    "worktype": "CM",
-   "targcompdate": "2026-12-14T17:00:00+00:00",
-   "schedstart": "2026-12-14T17:00:00+00:00",
+   "targcompdate": "2026-12-05T17:00:00+00:00",
+   "schedstart": "2026-12-05T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BRG-6205",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 4,
-     "requiredate": "2026-12-14T17:00:00+00:00",
+     "requiredate": "2026-12-05T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3716,15 +3716,15 @@
    "wopriority": 2,
    "assetnum": "CV-14",
    "worktype": "CM",
-   "targcompdate": "2026-12-20T17:00:00+00:00",
-   "schedstart": "2026-12-20T17:00:00+00:00",
+   "targcompdate": "2026-12-11T17:00:00+00:00",
+   "schedstart": "2026-12-11T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BRG-6205",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 2,
-     "requiredate": "2026-12-20T17:00:00+00:00",
+     "requiredate": "2026-12-11T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3739,15 +3739,15 @@
    "wopriority": 1,
    "assetnum": "P-207A",
    "worktype": "CM",
-   "targcompdate": "2026-12-13T17:00:00+00:00",
-   "schedstart": "2026-12-13T17:00:00+00:00",
+   "targcompdate": "2026-12-04T17:00:00+00:00",
+   "schedstart": "2026-12-04T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "SEAL-3300",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 2,
-     "requiredate": "2026-12-13T17:00:00+00:00",
+     "requiredate": "2026-12-04T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3762,15 +3762,15 @@
    "wopriority": 2,
    "assetnum": "P-118",
    "worktype": "CM",
-   "targcompdate": "2026-12-23T17:00:00+00:00",
-   "schedstart": "2026-12-23T17:00:00+00:00",
+   "targcompdate": "2026-12-14T17:00:00+00:00",
+   "schedstart": "2026-12-14T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "SEAL-3300",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2026-12-23T17:00:00+00:00",
+     "requiredate": "2026-12-14T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3785,15 +3785,15 @@
    "wopriority": 2,
    "assetnum": "CV-14",
    "worktype": "CM",
-   "targcompdate": "2026-12-17T17:00:00+00:00",
-   "schedstart": "2026-12-17T17:00:00+00:00",
+   "targcompdate": "2026-12-08T17:00:00+00:00",
+   "schedstart": "2026-12-08T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BLT-B68",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 4,
-     "requiredate": "2026-12-17T17:00:00+00:00",
+     "requiredate": "2026-12-08T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3808,15 +3808,15 @@
    "wopriority": 3,
    "assetnum": "CV-15",
    "worktype": "CM",
-   "targcompdate": "2026-12-22T17:00:00+00:00",
-   "schedstart": "2026-12-22T17:00:00+00:00",
+   "targcompdate": "2026-12-13T17:00:00+00:00",
+   "schedstart": "2026-12-13T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BLT-B68",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 3,
-     "requiredate": "2026-12-22T17:00:00+00:00",
+     "requiredate": "2026-12-13T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3831,15 +3831,15 @@
    "wopriority": 2,
    "assetnum": "P-121",
    "worktype": "CM",
-   "targcompdate": "2026-12-16T17:00:00+00:00",
-   "schedstart": "2026-12-16T17:00:00+00:00",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "IMP-PMP-4X3",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2026-12-16T17:00:00+00:00",
+     "requiredate": "2026-12-07T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3854,15 +3854,15 @@
    "wopriority": 2,
    "assetnum": "R-3",
    "worktype": "CM",
-   "targcompdate": "2026-12-21T17:00:00+00:00",
-   "schedstart": "2026-12-21T17:00:00+00:00",
+   "targcompdate": "2026-12-12T17:00:00+00:00",
+   "schedstart": "2026-12-12T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "PLC-1756-IB16",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 3,
-     "requiredate": "2026-12-21T17:00:00+00:00",
+     "requiredate": "2026-12-12T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3877,15 +3877,15 @@
    "wopriority": 2,
    "assetnum": "CT-4",
    "worktype": "CM",
-   "targcompdate": "2026-12-15T17:00:00+00:00",
-   "schedstart": "2026-12-15T17:00:00+00:00",
+   "targcompdate": "2026-12-06T17:00:00+00:00",
+   "schedstart": "2026-12-06T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "VFD-ACS580-15",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 3,
-     "requiredate": "2026-12-15T17:00:00+00:00",
+     "requiredate": "2026-12-06T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3900,15 +3900,15 @@
    "wopriority": 2,
    "assetnum": "HPU-9",
    "worktype": "CM",
-   "targcompdate": "2026-12-16T17:00:00+00:00",
-   "schedstart": "2026-12-16T17:00:00+00:00",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "FLT-HYD-10M",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 2,
-     "requiredate": "2026-12-16T17:00:00+00:00",
+     "requiredate": "2026-12-07T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3923,15 +3923,15 @@
    "wopriority": 2,
    "assetnum": "P-207A",
    "worktype": "CM",
-   "targcompdate": "2027-01-08T17:00:00+00:00",
-   "schedstart": "2027-01-08T17:00:00+00:00",
+   "targcompdate": "2026-12-30T17:00:00+00:00",
+   "schedstart": "2026-12-30T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "VFD-PF525-10",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2027-01-08T17:00:00+00:00",
+     "requiredate": "2026-12-30T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3946,15 +3946,15 @@
    "wopriority": 3,
    "assetnum": "HPU-9",
    "worktype": "CM",
-   "targcompdate": "2027-01-09T17:00:00+00:00",
-   "schedstart": "2027-01-09T17:00:00+00:00",
+   "targcompdate": "2026-12-31T17:00:00+00:00",
+   "schedstart": "2026-12-31T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BRG-6305",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2027-01-09T17:00:00+00:00",
+     "requiredate": "2026-12-31T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3969,15 +3969,15 @@
    "wopriority": 2,
    "assetnum": "F-22",
    "worktype": "CM",
-   "targcompdate": "2027-01-05T17:00:00+00:00",
-   "schedstart": "2027-01-05T17:00:00+00:00",
+   "targcompdate": "2026-12-27T17:00:00+00:00",
+   "schedstart": "2026-12-27T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BLT-A42",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2027-01-05T17:00:00+00:00",
+     "requiredate": "2026-12-27T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -3992,15 +3992,15 @@
    "wopriority": 2,
    "assetnum": "F-22",
    "worktype": "CM",
-   "targcompdate": "2027-01-14T17:00:00+00:00",
-   "schedstart": "2027-01-14T17:00:00+00:00",
+   "targcompdate": "2027-01-05T17:00:00+00:00",
+   "schedstart": "2027-01-05T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "PLC-1756-OB16",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 2,
-     "requiredate": "2027-01-14T17:00:00+00:00",
+     "requiredate": "2027-01-05T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4015,15 +4015,15 @@
    "wopriority": 2,
    "assetnum": "AG-12",
    "worktype": "CM",
-   "targcompdate": "2027-01-11T17:00:00+00:00",
-   "schedstart": "2027-01-11T17:00:00+00:00",
+   "targcompdate": "2027-01-02T17:00:00+00:00",
+   "schedstart": "2027-01-02T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "SEAL-OIL-35",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2027-01-11T17:00:00+00:00",
+     "requiredate": "2027-01-02T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4038,15 +4038,15 @@
    "wopriority": 2,
    "assetnum": "P-121",
    "worktype": "CM",
-   "targcompdate": "2026-12-19T17:00:00+00:00",
-   "schedstart": "2026-12-19T17:00:00+00:00",
+   "targcompdate": "2026-12-10T17:00:00+00:00",
+   "schedstart": "2026-12-10T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "PLC-1769-IQ16",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 2,
-     "requiredate": "2026-12-19T17:00:00+00:00",
+     "requiredate": "2026-12-10T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4061,15 +4061,15 @@
    "wopriority": 2,
    "assetnum": "F-22",
    "worktype": "CM",
-   "targcompdate": "2026-12-30T17:00:00+00:00",
-   "schedstart": "2026-12-30T17:00:00+00:00",
+   "targcompdate": "2026-12-21T17:00:00+00:00",
+   "schedstart": "2026-12-21T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BRG-6305",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 2,
-     "requiredate": "2026-12-30T17:00:00+00:00",
+     "requiredate": "2026-12-21T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4084,15 +4084,15 @@
    "wopriority": 2,
    "assetnum": "R-3",
    "worktype": "CM",
-   "targcompdate": "2027-01-09T17:00:00+00:00",
-   "schedstart": "2027-01-09T17:00:00+00:00",
+   "targcompdate": "2026-12-31T17:00:00+00:00",
+   "schedstart": "2026-12-31T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "MTR-5HP-1800",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2027-01-09T17:00:00+00:00",
+     "requiredate": "2026-12-31T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4107,15 +4107,15 @@
    "wopriority": 3,
    "assetnum": "CT-4",
    "worktype": "CM",
-   "targcompdate": "2027-01-06T17:00:00+00:00",
-   "schedstart": "2027-01-06T17:00:00+00:00",
+   "targcompdate": "2026-12-28T17:00:00+00:00",
+   "schedstart": "2026-12-28T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "VLV-SOL-24",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 2,
-     "requiredate": "2027-01-06T17:00:00+00:00",
+     "requiredate": "2026-12-28T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4130,15 +4130,15 @@
    "wopriority": 3,
    "assetnum": "R-3",
    "worktype": "CM",
-   "targcompdate": "2027-01-13T17:00:00+00:00",
-   "schedstart": "2027-01-13T17:00:00+00:00",
+   "targcompdate": "2027-01-04T17:00:00+00:00",
+   "schedstart": "2027-01-04T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "SEAL-OIL-35",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2027-01-13T17:00:00+00:00",
+     "requiredate": "2027-01-04T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4153,15 +4153,15 @@
    "wopriority": 2,
    "assetnum": "HPU-9",
    "worktype": "CM",
-   "targcompdate": "2027-01-14T17:00:00+00:00",
-   "schedstart": "2027-01-14T17:00:00+00:00",
+   "targcompdate": "2027-01-05T17:00:00+00:00",
+   "schedstart": "2027-01-05T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "VFD-ACS580-5",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 2,
-     "requiredate": "2027-01-14T17:00:00+00:00",
+     "requiredate": "2027-01-05T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4176,15 +4176,15 @@
    "wopriority": 3,
    "assetnum": "CV-15",
    "worktype": "CM",
-   "targcompdate": "2027-01-01T17:00:00+00:00",
-   "schedstart": "2027-01-01T17:00:00+00:00",
+   "targcompdate": "2026-12-23T17:00:00+00:00",
+   "schedstart": "2026-12-23T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "PLC-PS-24",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 2,
-     "requiredate": "2027-01-01T17:00:00+00:00",
+     "requiredate": "2026-12-23T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4199,15 +4199,15 @@
    "wopriority": 3,
    "assetnum": "R-3",
    "worktype": "CM",
-   "targcompdate": "2026-12-28T17:00:00+00:00",
-   "schedstart": "2026-12-28T17:00:00+00:00",
+   "targcompdate": "2026-12-19T17:00:00+00:00",
+   "schedstart": "2026-12-19T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "FLT-OIL-LF",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2026-12-28T17:00:00+00:00",
+     "requiredate": "2026-12-19T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4222,15 +4222,15 @@
    "wopriority": 3,
    "assetnum": "D-110",
    "worktype": "CM",
-   "targcompdate": "2027-01-11T17:00:00+00:00",
-   "schedstart": "2027-01-11T17:00:00+00:00",
+   "targcompdate": "2027-01-02T17:00:00+00:00",
+   "schedstart": "2027-01-02T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "SEAL-OIL-35",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 2,
-     "requiredate": "2027-01-11T17:00:00+00:00",
+     "requiredate": "2027-01-02T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4245,15 +4245,15 @@
    "wopriority": 2,
    "assetnum": "P-310",
    "worktype": "CM",
-   "targcompdate": "2026-12-17T17:00:00+00:00",
-   "schedstart": "2026-12-17T17:00:00+00:00",
+   "targcompdate": "2026-12-08T17:00:00+00:00",
+   "schedstart": "2026-12-08T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BRG-6206",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 2,
-     "requiredate": "2026-12-17T17:00:00+00:00",
+     "requiredate": "2026-12-08T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4268,15 +4268,15 @@
    "wopriority": 1,
    "assetnum": "K-301",
    "worktype": "CM",
-   "targcompdate": "2026-12-14T17:00:00+00:00",
-   "schedstart": "2026-12-14T17:00:00+00:00",
+   "targcompdate": "2026-12-05T17:00:00+00:00",
+   "schedstart": "2026-12-05T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "MTR-5HP-1800",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2026-12-14T17:00:00+00:00",
+     "requiredate": "2026-12-05T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4291,15 +4291,15 @@
    "wopriority": 1,
    "assetnum": "R-3",
    "worktype": "CM",
-   "targcompdate": "2026-12-15T17:00:00+00:00",
-   "schedstart": "2026-12-15T17:00:00+00:00",
+   "targcompdate": "2026-12-06T17:00:00+00:00",
+   "schedstart": "2026-12-06T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "PLC-1756-OB16",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2026-12-15T17:00:00+00:00",
+     "requiredate": "2026-12-06T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4314,15 +4314,15 @@
    "wopriority": 2,
    "assetnum": "AG-12",
    "worktype": "CM",
-   "targcompdate": "2026-12-18T17:00:00+00:00",
-   "schedstart": "2026-12-18T17:00:00+00:00",
+   "targcompdate": "2026-12-09T17:00:00+00:00",
+   "schedstart": "2026-12-09T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "SEAL-3310",
      "location": "CENTRAL",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2026-12-18T17:00:00+00:00",
+     "requiredate": "2026-12-09T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4337,15 +4337,15 @@
    "wopriority": 2,
    "assetnum": "D-110",
    "worktype": "CM",
-   "targcompdate": "2026-12-19T17:00:00+00:00",
-   "schedstart": "2026-12-19T17:00:00+00:00",
+   "targcompdate": "2026-12-10T17:00:00+00:00",
+   "schedstart": "2026-12-10T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "MTR-10HP-1800",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2026-12-19T17:00:00+00:00",
+     "requiredate": "2026-12-10T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4360,15 +4360,15 @@
    "wopriority": 3,
    "assetnum": "CV-15",
    "worktype": "CM",
-   "targcompdate": "2026-12-20T17:00:00+00:00",
-   "schedstart": "2026-12-20T17:00:00+00:00",
+   "targcompdate": "2026-12-11T17:00:00+00:00",
+   "schedstart": "2026-12-11T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BLT-SYNC-8M",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2026-12-20T17:00:00+00:00",
+     "requiredate": "2026-12-11T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4383,15 +4383,15 @@
    "wopriority": 2,
    "assetnum": "F-22",
    "worktype": "CM",
-   "targcompdate": "2026-12-16T17:00:00+00:00",
-   "schedstart": "2026-12-16T17:00:00+00:00",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "CON-3P-40A",
      "location": "NASH-MAIN",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2026-12-16T17:00:00+00:00",
+     "requiredate": "2026-12-07T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4406,15 +4406,15 @@
    "wopriority": 2,
    "assetnum": "CV-14",
    "worktype": "CM",
-   "targcompdate": "2026-12-17T17:00:00+00:00",
-   "schedstart": "2026-12-17T17:00:00+00:00",
+   "targcompdate": "2026-12-08T17:00:00+00:00",
+   "schedstart": "2026-12-08T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "VLV-SOL-24",
      "location": "SATELLITE",
      "siteid": "BEDFORD",
      "itemqty": 1,
-     "requiredate": "2026-12-17T17:00:00+00:00",
+     "requiredate": "2026-12-08T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4429,15 +4429,15 @@
    "wopriority": 2,
    "assetnum": "F-22",
    "worktype": "CM",
-   "targcompdate": "2026-12-16T17:00:00+00:00",
-   "schedstart": "2026-12-16T17:00:00+00:00",
+   "targcompdate": "2026-12-07T17:00:00+00:00",
+   "schedstart": "2026-12-07T17:00:00+00:00",
    "wpmaterial": [
     {
      "itemnum": "BRG-22210",
      "location": "CENTRAL",
      "siteid": "NASHUA",
      "itemqty": 1,
-     "requiredate": "2026-12-16T17:00:00+00:00",
+     "requiredate": "2026-12-07T17:00:00+00:00",
      "directreq": false,
      "linetype": "ITEM"
     }
@@ -4454,7 +4454,7 @@
    "status": "SHIPPED",
    "description": "Shipped transfer (seed)",
    "fromstoreloc": "CENTRAL",
-   "statusdate": "2026-12-11T23:29:57+00:00",
+   "statusdate": "2026-12-03T02:34:16+00:00",
    "changeby": "SEED",
    "invuseline": [
     {

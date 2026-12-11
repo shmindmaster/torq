@@ -7,7 +7,7 @@
   "priority": 1,
   "asset": "D-110",
   "crew": "E&I Crew",
-  "due_date": "2026-12-14",
+  "due_date": "2026-12-05",
   "materials": [
    {
     "itemnum": "BRG-6205",
@@ -25,7 +25,7 @@
   "priority": 2,
   "asset": "CV-14",
   "crew": "E&I Crew",
-  "due_date": "2026-12-20",
+  "due_date": "2026-12-11",
   "materials": [
    {
     "itemnum": "BRG-6205",
@@ -43,7 +43,7 @@
   "priority": 1,
   "asset": "P-207A",
   "crew": "E&I Crew",
-  "due_date": "2026-12-13",
+  "due_date": "2026-12-04",
   "materials": [
    {
     "itemnum": "SEAL-3300",
@@ -61,7 +61,7 @@
   "priority": 2,
   "asset": "P-118",
   "crew": "E&I Crew",
-  "due_date": "2026-12-23",
+  "due_date": "2026-12-14",
   "materials": [
    {
     "itemnum": "SEAL-3300",
@@ -79,7 +79,7 @@
   "priority": 2,
   "asset": "CV-14",
   "crew": "Rotating Equipment",
-  "due_date": "2026-12-17",
+  "due_date": "2026-12-08",
   "materials": [
    {
     "itemnum": "BLT-B68",
@@ -97,7 +97,7 @@
   "priority": 3,
   "asset": "CV-15",
   "crew": "E&I Crew",
-  "due_date": "2026-12-22",
+  "due_date": "2026-12-13",
   "materials": [
    {
     "itemnum": "BLT-B68",
@@ -115,7 +115,7 @@
   "priority": 2,
   "asset": "P-121",
   "crew": "Rotating Equipment",
-  "due_date": "2026-12-16",
+  "due_date": "2026-12-07",
   "materials": [
    {
     "itemnum": "IMP-PMP-4X3",
@@ -133,7 +133,7 @@
   "priority": 2,
   "asset": "R-3",
   "crew": "Outage Crew",
-  "due_date": "2026-12-21",
+  "due_date": "2026-12-12",
   "materials": [
    {
     "itemnum": "PLC-1756-IB16",
@@ -151,7 +151,7 @@
   "priority": 2,
   "asset": "CT-4",
   "crew": "Mechanical Crew A",
-  "due_date": "2026-12-15",
+  "due_date": "2026-12-06",
   "materials": [
    {
     "itemnum": "VFD-ACS580-15",
@@ -169,7 +169,7 @@
   "priority": 2,
   "asset": "HPU-9",
   "crew": "E&I Crew",
-  "due_date": "2026-12-16",
+  "due_date": "2026-12-07",
   "materials": [
    {
     "itemnum": "FLT-HYD-10M",
@@ -187,7 +187,7 @@
   "priority": 2,
   "asset": "P-207A",
   "crew": "Outage Crew",
-  "due_date": "2027-01-08",
+  "due_date": "2026-12-30",
   "materials": [
    {
     "itemnum": "VFD-PF525-10",
@@ -205,7 +205,7 @@
   "priority": 3,
   "asset": "HPU-9",
   "crew": "E&I Crew",
-  "due_date": "2027-01-09",
+  "due_date": "2026-12-31",
   "materials": [
    {
     "itemnum": "BRG-6305",
@@ -223,7 +223,7 @@
   "priority": 2,
   "asset": "F-22",
   "crew": "E&I Crew",
-  "due_date": "2027-01-05",
+  "due_date": "2026-12-27",
   "materials": [
    {
     "itemnum": "BLT-A42",
@@ -241,7 +241,7 @@
   "priority": 2,
   "asset": "F-22",
   "crew": "Outage Crew",
-  "due_date": "2027-01-14",
+  "due_date": "2027-01-05",
   "materials": [
    {
     "itemnum": "PLC-1756-OB16",
@@ -259,7 +259,7 @@
   "priority": 2,
   "asset": "AG-12",
   "crew": "E&I Crew",
-  "due_date": "2027-01-11",
+  "due_date": "2027-01-02",
   "materials": [
    {
     "itemnum": "SEAL-OIL-35",
@@ -277,7 +277,7 @@
   "priority": 2,
   "asset": "P-121",
   "crew": "Mechanical Crew A",
-  "due_date": "2026-12-19",
+  "due_date": "2026-12-10",
   "materials": [
    {
     "itemnum": "PLC-1769-IQ16",
@@ -295,7 +295,7 @@
   "priority": 2,
   "asset": "F-22",
   "crew": "Outage Crew",
-  "due_date": "2026-12-30",
+  "due_date": "2026-12-21",
   "materials": [
    {
     "itemnum": "BRG-6305",
@@ -313,7 +313,7 @@
   "priority": 2,
   "asset": "R-3",
   "crew": "Mechanical Crew B",
-  "due_date": "2027-01-09",
+  "due_date": "2026-12-31",
   "materials": [
    {
     "itemnum": "MTR-5HP-1800",
@@ -331,7 +331,7 @@
   "priority": 3,
   "asset": "CT-4",
   "crew": "Mechanical Crew A",
-  "due_date": "2027-01-06",
+  "due_date": "2026-12-28",
   "materials": [
    {
     "itemnum": "VLV-SOL-24",
@@ -349,7 +349,7 @@
   "priority": 3,
   "asset": "R-3",
   "crew": "Outage Crew",
-  "due_date": "2027-01-13",
+  "due_date": "2027-01-04",
   "materials": [
    {
     "itemnum": "SEAL-OIL-35",
@@ -367,7 +367,7 @@
   "priority": 2,
   "asset": "HPU-9",
   "crew": "E&I Crew",
-  "due_date": "2027-01-14",
+  "due_date": "2027-01-05",
   "materials": [
    {
     "itemnum": "VFD-ACS580-5",
@@ -385,7 +385,7 @@
   "priority": 3,
   "asset": "CV-15",
   "crew": "Mechanical Crew A",
-  "due_date": "2027-01-01",
+  "due_date": "2026-12-23",
   "materials": [
    {
     "itemnum": "PLC-PS-24",
@@ -403,7 +403,7 @@
   "priority": 3,
   "asset": "R-3",
   "crew": "Outage Crew",
-  "due_date": "2026-12-28",
+  "due_date": "2026-12-19",
   "materials": [
    {
     "itemnum": "FLT-OIL-LF",
@@ -421,7 +421,7 @@
   "priority": 3,
   "asset": "D-110",
   "crew": "E&I Crew",
-  "due_date": "2027-01-11",
+  "due_date": "2027-01-02",
   "materials": [
    {
     "itemnum": "SEAL-OIL-35",
@@ -439,7 +439,7 @@
   "priority": 2,
   "asset": "P-310",
   "crew": "Outage Crew",
-  "due_date": "2026-12-17",
+  "due_date": "2026-12-08",
   "materials": [
    {
     "itemnum": "BRG-6206",
@@ -457,7 +457,7 @@
   "priority": 1,
   "asset": "K-301",
   "crew": "E&I Crew",
-  "due_date": "2026-12-14",
+  "due_date": "2026-12-05",
   "materials": [
    {
     "itemnum": "MTR-5HP-1800",
@@ -475,7 +475,7 @@
   "priority": 1,
   "asset": "R-3",
   "crew": "Outage Crew",
-  "due_date": "2026-12-15",
+  "due_date": "2026-12-06",
   "materials": [
    {
     "itemnum": "PLC-1756-OB16",
@@ -493,7 +493,7 @@
   "priority": 2,
   "asset": "AG-12",
   "crew": "Rotating Equipment",
-  "due_date": "2026-12-18",
+  "due_date": "2026-12-09",
   "materials": [
    {
     "itemnum": "SEAL-3310",
@@ -511,7 +511,7 @@
   "priority": 2,
   "asset": "D-110",
   "crew": "Rotating Equipment",
-  "due_date": "2026-12-19",
+  "due_date": "2026-12-10",
   "materials": [
    {
     "itemnum": "MTR-10HP-1800",
@@ -529,7 +529,7 @@
   "priority": 3,
   "asset": "CV-15",
   "crew": "Mechanical Crew A",
-  "due_date": "2026-12-20",
+  "due_date": "2026-12-11",
   "materials": [
    {
     "itemnum": "BLT-SYNC-8M",
@@ -547,7 +547,7 @@
   "priority": 2,
   "asset": "F-22",
   "crew": "Outage Crew",
-  "due_date": "2026-12-16",
+  "due_date": "2026-12-07",
   "materials": [
    {
     "itemnum": "CON-3P-40A",
@@ -565,7 +565,7 @@
   "priority": 2,
   "asset": "CV-14",
   "crew": "Mechanical Crew A",
-  "due_date": "2026-12-17",
+  "due_date": "2026-12-08",
   "materials": [
    {
     "itemnum": "VLV-SOL-24",
@@ -583,7 +583,7 @@
   "priority": 2,
   "asset": "F-22",
   "crew": "E&I Crew",
-  "due_date": "2026-12-16",
+  "due_date": "2026-12-07",
   "materials": [
    {
     "itemnum": "BRG-22210",

@@ -117,7 +117,7 @@
   "maxlevel": 3,
   "sstock": 0,
   "orderqty": 1,
-  "last_issue_date": "2024-11-11"
+  "last_issue_date": "2024-11-02"
  },
  {
   "itemnum": "BRG-22210",
@@ -681,7 +681,7 @@
   "maxlevel": 4,
   "sstock": 0,
   "orderqty": 1,
-  "last_issue_date": "2025-03-11"
+  "last_issue_date": "2025-03-02"
  },
  {
   "itemnum": "IMP-PMP-3X2",
@@ -717,7 +717,7 @@
   "maxlevel": 6,
   "sstock": 0,
   "orderqty": 1,
-  "last_issue_date": "2024-10-22"
+  "last_issue_date": "2024-10-13"
  },
  {
   "itemnum": "MTR-10HP-1800",
@@ -909,7 +909,7 @@
   "maxlevel": 5,
   "sstock": 0,
   "orderqty": 1,
-  "last_issue_date": "2024-09-12"
+  "last_issue_date": "2024-09-03"
  },
  {
   "itemnum": "PLC-PS-24",
@@ -1101,7 +1101,7 @@
   "maxlevel": 4,
   "sstock": 1,
   "orderqty": 1,
-  "last_issue_date": "2026-10-14"
+  "last_issue_date": "2026-10-05"
  },
  {
   "itemnum": "VFD-ACS580-5",
@@ -1221,7 +1221,7 @@
   "maxlevel": 3,
   "sstock": 0,
   "orderqty": 6,
-  "last_issue_date": "2025-01-10"
+  "last_issue_date": "2025-01-01"
  },
  {
   "itemnum": "VLV-GATE-3",
