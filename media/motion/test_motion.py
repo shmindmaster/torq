@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-MOTION = ROOT / "demo" / "motion"
+MOTION = ROOT / "media" / "motion"
 DOCS = ROOT / "docs" / "integration"
 
 EXPLAINERS = {
@@ -88,7 +88,7 @@ class MotionPackTests(unittest.TestCase):
     def test_readme_points_at_the_pack(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("Explainer motion pack", readme)
-        self.assertIn("demo/motion/render.mjs", readme)
+        self.assertIn("media/motion/render.mjs", readme)
         self.assertIn("docs/integration/", readme)
 
 

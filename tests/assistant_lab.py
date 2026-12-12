@@ -26,8 +26,8 @@ def load(name, rel):
     return mod
 
 
-MX = load("lab_mock_maximo_a", "mock_maximo/server.py")
-SAPM = load("lab_mock_sap_a", "mock_sap/server.py")
+MX = load("lab_maximo_connector_a", "maximo_connector/server.py")
+SAPM = load("lab_sap_connector_a", "sap_connector/server.py")
 CONSOLE = load("lab_console_a", "console/server.py")
 
 

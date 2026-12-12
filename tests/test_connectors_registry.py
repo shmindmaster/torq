@@ -76,7 +76,7 @@ class WebhookSecret(unittest.TestCase):
         cfg = types.SimpleNamespace(runtime_dir=tempfile_dir(), profile=None, mode=lambda system: maximo_mode if system == "maximo" else "mock")
         return types.SimpleNamespace(cfg=cfg, maximo=None, sap=None, store=None)
 
-    def test_mock_maximo_may_use_the_mock_secret(self):
+    def test_maximo_connector_may_use_the_mock_secret(self):
         reg = build(self.stub("mock"), env={})
         self.assertEqual(reg.webhook.secret, maximo_events.MOCK_SECRET)
 

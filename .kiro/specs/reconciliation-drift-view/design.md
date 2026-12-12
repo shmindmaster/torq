@@ -11,7 +11,7 @@ It follows the steering's "new read-only views" pattern exactly:
 - a GET route `/api/drift` wired into `console/server.py`'s existing dispatch chain and documented in `docs/API.md`;
 - a typed client `web/lib/api/drift.ts`;
 - a page `web/app/(app)/drift/page.tsx` with presentational components under `web/components/drift/`;
-- tests in `tests/test_drift.py`, offline, against `tests/mock_lab.py`.
+- tests in `tests/test_drift.py`, offline, against `tests/connector_lab.py`.
 
 No new route module, no new dependency, no write path. The route only reads: `Orchestrator.snapshot()`, `Orchestrator.store.load()` and `Orchestrator.audit.read()`, all of which already exist and are already used read-only by `/api/overview`, `/api/harmonize` and `/api/value`.
 
@@ -252,7 +252,7 @@ For any row with no matching proposals and no matching audit rows, `evidence.pro
 
 ## Testing Strategy
 
-### Unit and integration tests (`tests/test_drift.py`, stdlib `unittest`, offline via `tests/mock_lab.py`)
+### Unit and integration tests (`tests/test_drift.py`, stdlib `unittest`, offline via `tests/connector_lab.py`)
 
 Example-based tests cover the specific scenarios the requirements name directly (Requirement 3.12):
 

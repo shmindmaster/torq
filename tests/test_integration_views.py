@@ -28,8 +28,8 @@ def load(name, rel):
     return mod
 
 
-MX = load("lab_mock_maximo_v", "mock_maximo/server.py")
-SAPM = load("lab_mock_sap_v", "mock_sap/server.py")
+MX = load("lab_maximo_connector_v", "maximo_connector/server.py")
+SAPM = load("lab_sap_connector_v", "sap_connector/server.py")
 CONSOLE = load("lab_console_v", "console/server.py")
 from console import integration_views as views  # noqa: E402
 

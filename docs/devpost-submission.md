@@ -117,12 +117,12 @@ Rules: footage of the Torq UI against the bundled mocks only. No SAP Fiori, SAP 
 
 | Time | Shot | Voice-over idea |
 |---|---|---|
-| 0:00-0:15 | Title card (`demo/motion/title-card.html`) | "Torq stitches SAP and Maximo into one agent loop." |
-| 0:15-0:35 | System map (`demo/motion/system-map.html`) | The body parts: SAP OData and SOAP RFC, Maximo REST, Python agent, Next.js UI, MCP. |
+| 0:00-0:15 | Title card (`media/motion/title-card.html`) | "Torq stitches SAP and Maximo into one agent loop." |
+| 0:15-0:35 | System map (`media/motion/system-map.html`) | The body parts: SAP OData and SOAP RFC, Maximo REST, Python agent, Next.js UI, MCP. |
 | 0:35-1:00 | Overview, Proposals, *Rescan* | It reads both systems and finds the shortages a balance-only view misses (BLT-B68 reservation trap). |
 | 1:00-1:40 | SEAL-3300: evidence, approval gate, approve, Live execution | PO UB, delivery, 641, 101, then the Maximo transfer, then reconcile. |
 | 1:40-2:05 | *Failure injection* on Live execution, run, compensation | Maximo fails, Torq reverses SAP. |
 | 2:05-2:25 | Audit and the run trace | Every call, every decision, masked. |
 | 2:25-2:50 | Kiro: `.kiro/` in the editor, the drift-view spec, the hook running tests, the new drift page | SAROSH: show your real Kiro session. |
-| 2:50-3:00 | End card (`demo/motion/end-card.html`) | Repo and demo URL. |
+| 2:50-3:00 | End card (`media/motion/end-card.html`) | Repo and demo URL. |
 

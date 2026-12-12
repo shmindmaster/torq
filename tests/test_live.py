@@ -9,7 +9,7 @@ import unittest
 
 TESTS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TESTS)
-from mock_lab import MockLab  # noqa: E402
+from connector_lab import ConnectorLab  # noqa: E402
 
 from console.live import model  # noqa: E402
 
@@ -72,7 +72,7 @@ class StepModelTests(unittest.TestCase):
 
 class LiveSnapshotTests(unittest.TestCase):
     def setUp(self):
-        self.lab = MockLab().start()
+        self.lab = ConnectorLab().start()
         props = self.lab.scan()
         self.sto = next(p for p in props if p["item"] == "SEAL-3300" and p["type"] == "transfer")
         self.intra = next(p for p in props if p["item"] == "BRG-6205" and p["type"] == "transfer")
@@ -209,7 +209,7 @@ class LiveSnapshotTests(unittest.TestCase):
 
 class LiveRunTests(unittest.TestCase):
     def setUp(self):
-        self.lab = MockLab().start()
+        self.lab = ConnectorLab().start()
         self.sto = next(p for p in self.lab.scan() if p["item"] == "SEAL-3300" and p["type"] == "transfer")
 
     def tearDown(self):

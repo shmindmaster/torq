@@ -26,8 +26,8 @@ def load(name, rel):
     return mod
 
 
-MX = load("persona_mock_maximo", "mock_maximo/server.py")
-SAPM = load("persona_mock_sap", "mock_sap/server.py")
+MX = load("persona_maximo_connector", "maximo_connector/server.py")
+SAPM = load("persona_sap_connector", "sap_connector/server.py")
 CONSOLE = load("persona_console", "console/server.py")
 APIKEY = "persona-test-key"
 TODAY = "2026-12-02"  # the day the mock data was generated for (data/meta.json as_of)

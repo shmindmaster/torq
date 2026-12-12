@@ -1,7 +1,7 @@
-"""Write the self-contained explainer pages. Run from anywhere: python demo/motion/build_pages.py
+"""Write the self-contained explainer pages. Run from anywhere: python media/motion/build_pages.py
 
 Design tokens come from web/app/globals.css (shadcn Nova, Zinc base, Blue theme, small radius) and the
-Geist / Geist Mono variable fonts in demo/motion/fonts/. Every page is built for 1920x1080 and re-laid out
+Geist / Geist Mono variable fonts in media/motion/fonts/. Every page is built for 1920x1080 and re-laid out
 (not cropped) for 1080x1920. Animation is a pure function of time: window.__seek(t) paints one frame, so the
 renderer can step 30 fps without any wall-clock dependence. No captions are drawn into the picture.
 """

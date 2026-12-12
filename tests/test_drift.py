@@ -15,7 +15,7 @@ TESTS = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(TESTS)
 sys.path.insert(0, TESTS)
 sys.path.insert(0, LAB)
-from mock_lab import MockLab  # noqa: E402
+from connector_lab import ConnectorLab  # noqa: E402
 
 from agent import drift  # noqa: E402
 from agent.store import Audit  # noqa: E402
@@ -223,9 +223,9 @@ class TestProperties(unittest.TestCase):
                 self.assertEqual(drift._evidence("T-1", "CENTRAL", props, rows), {"proposals": [], "audit": [], "omitted": 0})
 
 
-class TestMockLab(unittest.TestCase):
+class TestConnectorLab(unittest.TestCase):
     def setUp(self):
-        self.lab = MockLab().start()
+        self.lab = ConnectorLab().start()
         self.o = self.lab.orch
 
     def tearDown(self):

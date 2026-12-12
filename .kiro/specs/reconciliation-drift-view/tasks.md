@@ -64,7 +64,7 @@ Conventions for every task: Python standard library plus `requests` only, stdlib
     - Take no lock and write nothing; let client exceptions propagate so no partial rows are built
     - _Requirements: 1.1, 1.7, 1.9, 1.11_
 
-  - [ ] 3.2 Add mock-lab tests to `tests/test_drift.py` using `tests/mock_lab.py`
+  - [ ] 3.2 Add mock-lab tests to `tests/test_drift.py` using `tests/connector_lab.py`
     - Balances per row match values read from the mocks (curbal plus in-transit, SAP sum), and rows exist for every mapped storeroom inventory record
     - E9: VLV-BALL-2 at CENTRAL is flagged with difference -2 before reconcile and is in agreement after the `reconciliation_drift` proposal executes
     - Missing `runtime/audit.jsonl` still returns balances with empty evidence

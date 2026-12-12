@@ -8,13 +8,13 @@ import unittest
 
 TESTS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TESTS)
-from mock_lab import MockLab  # noqa: E402
+from connector_lab import ConnectorLab  # noqa: E402
 
 
 class ApiContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.lab.console.config_dir = cls.lab.config_dir
         props = cls.lab.scan()
         cls.sto = next(p for p in props if p["item"] == "SEAL-3300" and p["type"] == "transfer")

@@ -1,7 +1,7 @@
 """Shared fixture for the onboarding, EAM and live tests: both mocks and the console run in-process on ephemeral ports.
 No real SAP or Maximo is contacted and no Docker is needed.
 
-Usage:  lab = MockLab(); lab.start(); ...; lab.stop()   (setUpClass / tearDownClass)"""
+Usage:  lab = ConnectorLab(); lab.start(); ...; lab.stop()   (setUpClass / tearDownClass)"""
 import importlib.util
 import os
 import shutil
@@ -27,14 +27,14 @@ def _load(name, rel):
     return mod
 
 
-class MockLab:
+class ConnectorLab:
     def __init__(self, with_console=True):
         self.with_console = with_console
 
     def start(self):
         self.tmp = tempfile.mkdtemp(prefix="lab_mockfix_")
         data = os.path.join(self.tmp, "data")
-        mx_mod, sap_mod = _load("mock_lab_maximo", "mock_maximo/server.py"), _load("mock_lab_sap", "mock_sap/server.py")
+        mx_mod, sap_mod = _load("connector_lab_maximo", "maximo_connector/server.py"), _load("connector_lab_sap", "sap_connector/server.py")
         self.mx = mx_mod.make_server(0, os.path.join(self.tmp, "mx.json"), data, apikey=APIKEY, reset=True)
         self.sap = sap_mod.make_server(0, os.path.join(self.tmp, "sap.json"), data, reset=True)
         self.servers = [self.mx, self.sap]
@@ -50,7 +50,7 @@ class MockLab:
         self.http.trust_env = False
         self.console = None
         if self.with_console:
-            console_mod = _load("mock_lab_console", "console/server.py")
+            console_mod = _load("connector_lab_console", "console/server.py")
             self.console = console_mod.make_server(0, self.orch)
             self.console.config_dir = self.config_dir  # Save writes the lab's temp copy, never the repository's config/
             self.servers.append(self.console)

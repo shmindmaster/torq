@@ -39,8 +39,8 @@ class Lab:
         from agent.orchestrator import Orchestrator
         self.tmp = tempfile.mkdtemp(prefix="lab_connectors_")
         data = os.path.join(self.tmp, "data")
-        mx = load("lab_env_mock_maximo", "mock_maximo/server.py").make_server(0, os.path.join(self.tmp, "mx.json"), data, apikey=APIKEY, reset=True)
-        sap = load("lab_env_mock_sap", "mock_sap/server.py").make_server(0, os.path.join(self.tmp, "sap.json"), data, reset=True)
+        mx = load("lab_env_maximo_connector", "maximo_connector/server.py").make_server(0, os.path.join(self.tmp, "mx.json"), data, apikey=APIKEY, reset=True)
+        sap = load("lab_env_sap_connector", "sap_connector/server.py").make_server(0, os.path.join(self.tmp, "sap.json"), data, reset=True)
         self.servers = [mx, sap]
         self.cfg = Config(sap_base=f"http://127.0.0.1:{sap.server_address[1]}", maximo_base=f"http://127.0.0.1:{mx.server_address[1]}", maximo_apikey=APIKEY,
                           runtime_dir=os.path.join(self.tmp, "rt"))

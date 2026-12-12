@@ -103,6 +103,7 @@ flowchart LR
 | `data/` | Deterministic MRO data (`data/generate.py`, seed 20261202) for the company Ostrander Specialty Chemicals, with no client data |
 | `abap/` | Same-LUW RFC wrappers for a real S/4HANA (optional) |
 | `docs/` | API, integration call specs, process flows, episodes |
+| `media/motion/` | Explainer motion pack: title cards, system map and flow animations, rendered with `media/motion/render.mjs` |
 | `tests/` | Unit and end-to-end tests (stdlib `unittest`) |
 | `deploy/` | Container image and its entrypoint |
 | `.kiro/` | Kiro steering, specs and hooks |

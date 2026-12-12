@@ -11,7 +11,7 @@ from unittest import mock
 
 TESTS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TESTS)
-from mock_lab import MockLab  # noqa: E402
+from connector_lab import ConnectorLab  # noqa: E402
 
 from agent.onboarding import connect, mapping, materials, policy, probe, save, scan  # noqa: E402
 from agent.profile import Profile  # noqa: E402
@@ -20,7 +20,7 @@ from agent.profile import Profile  # noqa: E402
 class ConnectTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab(with_console=False).start()
+        cls.lab = ConnectorLab(with_console=False).start()
 
     @classmethod
     def tearDownClass(cls):
@@ -77,7 +77,7 @@ class ConnectTests(unittest.TestCase):
 class MappingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab(with_console=False).start()
+        cls.lab = ConnectorLab(with_console=False).start()
         cls.sap, cls.mx = probe.clients(cls.lab.cfg)
         cls.profile = Profile()
 
@@ -224,7 +224,7 @@ def sha(path):
 class FirstScanTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab(with_console=False).start()
+        cls.lab = ConnectorLab(with_console=False).start()
 
     @classmethod
     def tearDownClass(cls):
@@ -266,7 +266,7 @@ class FirstScanTests(unittest.TestCase):
 
 class SaveTests(unittest.TestCase):
     def setUp(self):
-        self.lab = MockLab(with_console=False).start()
+        self.lab = ConnectorLab(with_console=False).start()
         self.dir = self.lab.config_dir
         self.paths = {n: os.path.join(self.dir, n) for n in ("mapping.json", "policy.json", "material_map.json")}
 
@@ -341,7 +341,7 @@ class SaveTests(unittest.TestCase):
 class OnboardingConsoleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.lab.console.config_dir = cls.lab.config_dir
         cls.conn = {"sap": {"base_url": cls.lab.sap_url, "client": "100", "mode": "mock"}, "maximo": {"base_url": cls.lab.mx_url}}
 
@@ -407,7 +407,7 @@ class OnboardingSaveHttpTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.lab = MockLab().start()
+        cls.lab = ConnectorLab().start()
         cls.lab.console.config_dir = cls.lab.config_dir
         cls.conn = {"sap": {"base_url": cls.lab.sap_url, "client": "100", "mode": "mock"}, "maximo": {"base_url": cls.lab.mx_url}}
 

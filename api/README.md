@@ -18,8 +18,8 @@ Start a **separate** pair of bundled servers. Use their own ports and a throwawa
 
 ```powershell
 $tmp = New-Item -ItemType Directory -Force "$env:TEMP\lab-bruno"
-python -I lab\mock_sap\server.py    --port 18702 --reset --state "$tmp\sap.json" --data-dir "$tmp\data"
-python -I lab\mock_maximo\server.py --port 18701 --reset --state "$tmp\mx.json"  --data-dir "$tmp\data" --apikey <any-local-value>
+python -I lab\sap_connector\server.py    --port 18702 --reset --state "$tmp\sap.json" --data-dir "$tmp\data"
+python -I lab\maximo_connector\server.py --port 18701 --reset --state "$tmp\mx.json"  --data-dir "$tmp\data" --apikey <any-local-value>
 ```
 
 `--reset` with `--data-dir` writes freshly generated data into the throwaway folder, so `lab\data` stays as it is.
