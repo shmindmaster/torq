@@ -10,6 +10,8 @@ Torq reads SAP S/4HANA and IBM Maximo, proposes the transfer, merge or purchase 
 
 Needs Python 3.13+ and `pip install requests`. No accounts, keys or client data are needed.
 
+**Live product:** [torq.mahumtech.com](https://torq.mahumtech.com) — the same approval loop hosted against the bundled SAP and Maximo services with example data (reset every 30 minutes). No login.
+
 ![Torq console: one approved transfer with its SAP and Maximo steps, the reconcile and the audit entries](docs/assistant/trace-1920x1080.png)
 
 The screenshot shows one executed transfer: the SAP steps (stock transport order, delivery, goods issue 641, goods receipt 101), the Maximo steps, the reconcile, and the audit entries with who approved.

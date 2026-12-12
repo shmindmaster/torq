@@ -19,16 +19,16 @@ Frankenstein
 
 ## Try it out
 
-- **Demo:** https://d2ht99iv8tt4vo.cloudfront.net (no login; mock SAP and mock Maximo; resets every 30 minutes)
+- **Live product:** https://torq.mahumtech.com (no login; bundled SAP and Maximo services with example data; resets every 30 minutes)
 - **Repo:** https://github.com/shmindmaster/torq (public)
 - **Video:** https://www.youtube.com/watch?v=x_E-9n8haB8 (public, 2:30)
 
 ### Testing instructions for judges
-1. Open https://d2ht99iv8tt4vo.cloudfront.net. No login is needed.
+1. Open https://torq.mahumtech.com. No login is needed.
 2. Go to **Proposals**, open **SEAL-3300**, approve it with *Execute right after approval* on and *Dry run* off.
 3. Watch **Live execution**, then open **Audit**.
 4. On **Live execution**, turn on *Failure injection* (DEMO FAULT), run another approved transfer and watch the compensation.
-5. The demo resets every 30 minutes. To run locally: `./run_lab.sh` (or `python run_lab.py`), then `cd web && npm ci && npm run dev`.
+5. The hosted instance resets every 30 minutes. To run locally: `./run_lab.sh` (or `python run_lab.py`), then `cd web && npm ci && npm run dev`.
 
 ---
 

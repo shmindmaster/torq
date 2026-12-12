@@ -44,6 +44,6 @@ The honest discrepancies: the frictions above cost cycles, the drift view is *on
 
 ---
 
-Repo (Apache-2.0): [https://github.com/shmindmaster/torq](https://github.com/shmindmaster/torq) - live demo resets every 30 minutes: [https://d2ht99iv8tt4vo.cloudfront.net](https://d2ht99iv8tt4vo.cloudfront.net) - 2:30 video: [https://www.youtube.com/watch?v=x_E-9n8haB8](https://www.youtube.com/watch?v=x_E-9n8haB8)
+Repo (Apache-2.0): [https://github.com/shmindmaster/torq](https://github.com/shmindmaster/torq) - hosted product (example data resets every 30 minutes): [https://torq.mahumtech.com](https://torq.mahumtech.com) - 2:30 video: [https://www.youtube.com/watch?v=x_E-9n8haB8](https://www.youtube.com/watch?v=x_E-9n8haB8)
 
 SAP, S/4HANA, IBM and Maximo are trademarks of their respective owners, used nominatively; not affiliated with or endorsed by SAP or IBM.
