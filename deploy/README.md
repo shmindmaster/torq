@@ -1,4 +1,4 @@
-# Hosted demo
+# Hosted product
 
 One container runs the console and both bundled servers on loopback, and the Next.js product UI on port 3000.
 

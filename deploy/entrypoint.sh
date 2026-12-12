@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hosted demo: console + both mocks on loopback, product UI on :3000, demo data reset every RESET_MINUTES (default 30).
+# Hosted product: console + both bundled connectors on loopback, product UI on :3000, example data reset every RESET_MINUTES (default 30).
 set -eu
 cd /app
 export TORQ_HOSTED_DEMO=1
@@ -20,7 +20,7 @@ PY
     python3 -c 'import urllib.request as u
 for p in ("/api/reset", "/api/scan"):
     u.urlopen(u.Request("http://127.0.0.1:8765" + p, data=b"{}", headers={"Content-Type": "application/json"}), timeout=120)
-print("demo reset", flush=True)' || echo "demo reset failed"
+print("data reset", flush=True)' || echo "data reset failed"
   done
 ) &
 cd /app/web-standalone

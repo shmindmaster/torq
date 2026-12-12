@@ -1,6 +1,6 @@
-# Torq hosted demo: one image with the Python console, mock SAP, mock Maximo and the Next.js product UI.
-# Build from the repo root:  docker build -f deploy/Dockerfile -t torq-demo .
-# Run:                       docker run --rm -p 3000:3000 torq-demo     then open http://localhost:3000
+# Torq product image: one container with the approval console, the bundled SAP and Maximo connectors, and the Next.js product UI.
+# Build from the repo root:  docker build -f deploy/Dockerfile -t torq .
+# Run:                       docker run --rm -p 3000:3000 torq     then open http://localhost:3000
 FROM public.ecr.aws/docker/library/node:24-slim AS web
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
@@ -16,7 +16,7 @@ WORKDIR /app
 COPY . /app
 RUN rm -rf /app/web /app/runtime/* && mkdir -p /app/runtime
 COPY --from=web /src/web/.next/standalone /app/web-standalone
-RUN chmod +x /app/deploy/entrypoint.sh && useradd -r -u 10001 torq && chown -R torq /app
+RUN sed -i 's/\r$//' /app/deploy/entrypoint.sh /app/run_lab.sh && chmod +x /app/deploy/entrypoint.sh && useradd -r -u 10001 torq && chown -R torq /app
 USER torq
 ENV PYTHONUNBUFFERED=1 TORQ_HOSTED_DEMO=1
 EXPOSE 3000
