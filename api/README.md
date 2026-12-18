@@ -18,16 +18,16 @@ Start a **separate** pair of bundled servers. Use their own ports and a throwawa
 
 ```powershell
 $tmp = New-Item -ItemType Directory -Force "$env:TEMP\lab-bruno"
-python -I lab\sap_connector\server.py    --port 18702 --reset --state "$tmp\sap.json" --data-dir "$tmp\data"
-python -I lab\maximo_connector\server.py --port 18701 --reset --state "$tmp\mx.json"  --data-dir "$tmp\data" --apikey <any-local-value>
+python -I sap_connector\server.py    --port 18702 --reset --state "$tmp\sap.json" --data-dir "$tmp\data"
+python -I maximo_connector\server.py --port 18701 --reset --state "$tmp\mx.json"  --data-dir "$tmp\data" --apikey <any-local-value>
 ```
 
-`--reset` with `--data-dir` writes freshly generated data into the throwaway folder, so `lab\data` stays as it is.
+`--reset` with `--data-dir` writes freshly generated data into the throwaway folder, so `data\` stays as it is.
 
 Then set up Bruno:
 
 1. Open the `api` folder in Bruno as a collection.
-2. Select the `mock` environment.
+2. Select the `loopback` environment.
 3. Fill in the two secret variables. Bruno keeps these on your machine, not in these files:
    - `sapPassword`: any value. The bundled SAP server accepts any HTTP Basic password unless it was started with `--user` / `--password`.
    - `maximoApikey`: the value you passed to `--apikey`.
@@ -38,7 +38,7 @@ When you are done, stop the two bundled server processes and delete `$env:TEMP\l
 ## What to look for
 
 - **HTTP 200 is not success for a BAPI.** Check the `RETURN` rows. TYPE `S`, `W` or `I` is fine. TYPE `E` or `A` means nothing was posted.
-- **`/sap/bc/soap/rfc` is stateless on a real S/4.** Each HTTP request is its own SAP session. A posting from 03 followed by a commit from 04 therefore commits nothing on a real system. The lab installs same-LUW wrappers (`Z_ST_*`, see `lab/abap`) that call the BAPI and `BAPI_TRANSACTION_COMMIT` inside one request.
+- **`/sap/bc/soap/rfc` is stateless on a real S/4.** Each HTTP request is its own SAP session. A posting from 03 followed by a commit from 04 therefore commits nothing on a real system. The lab installs same-LUW wrappers (`Z_ST_*`, see `abap/`) that call the BAPI and `BAPI_TRANSACTION_COMMIT` inside one request.
   - The bundled SAP server commits staged work by default.
   - Start it with `--isolated-sessions` to reproduce the real behaviour.
 - **Correlation:** the reference travels in three places, so a posting can be found in both systems:

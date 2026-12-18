@@ -10,7 +10,7 @@ Torq reads SAP S/4HANA and IBM Maximo, proposes the transfer, merge or purchase 
 
 Needs Python 3.13+ and `pip install requests`. No accounts, keys or client data are needed.
 
-**Live product:** [torq.mahumtech.com](https://torq.mahumtech.com) — the same approval loop hosted against the bundled SAP and Maximo services with example data (reset every 30 minutes). No login.
+**Live product:** [torq.mahumtech.com](https://torq.mahumtech.com) runs the same approval loop, hosted against the bundled SAP and Maximo services with the bundled starting data (reset every 30 minutes). No login.
 
 ![Torq console: one approved transfer with its SAP and Maximo steps, the reconcile and the audit entries](docs/assistant/trace-1920x1080.png)
 
@@ -72,7 +72,7 @@ Try this in order in the product UI (about 5 minutes):
 
 The classic console on http://127.0.0.1:8765/ has the same data without the Next.js app.
 
-CLI: `python3 -I agent/cli.py scan | review | auto | audit`. Batch test of all episodes: `python3 -I -m agent.cli suite`.
+CLI: `python3 -I agent/cli.py scan | review | auto | audit`. Batch test of all episodes: `python3 -I agent/cli.py suite`.
 
 ## Architecture
 
