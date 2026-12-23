@@ -155,12 +155,9 @@ people, plants and parts in the data do not identify any client.
 ---
 
 **More tools for agents that act on real systems** (all Apache-2.0):
-[AgentHub](https://github.com/shmindmaster/agenthub) keeps your coding agents on one standard ·
 [faultplane](https://github.com/shmindmaster/faultplane) replays retries and timeouts in CI ·
 [Heatlot](https://github.com/shmindmaster/heatlot) checks supplier certs with cited verdicts ·
 [Torq](https://github.com/shmindmaster/torq) keeps SAP and Maximo in step with human approval ·
-[ask-before-write](https://github.com/shmindmaster/agenthub/tree/main/packages/security/ask-before-write) ·
-[approval-capsule](https://github.com/shmindmaster/agenthub/tree/main/packages/product/kits/execution-controls) ·
 [replyonce](https://github.com/shmindmaster/faultplane/tree/main/packages/replyonce) ·
 [subtext-scan](https://github.com/shmindmaster/faultplane/tree/main/packages/subtext-scan) ·
 [prompt-safeguards](https://github.com/shmindmaster/faultplane/tree/main/packages/safeguards)
