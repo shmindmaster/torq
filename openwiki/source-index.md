@@ -72,7 +72,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 23 | [`docs/API.md`](../docs/API.md) · [`docs/devto-post.md`](../docs/devto-post.md) · [`docs/SCENARIOS_LIVE.md`](../docs/SCENARIOS_LIVE.md) · [`docs/devpost-submission.md`](../docs/devpost-submission.md) · [`docs/05_Configuration_Guide.md`](../docs/05_Configuration_Guide.md) | `3b4acf2fe74c20b6` |
+| Documentation | 28 | [`docs/API.md`](../docs/API.md) · [`docs/devto-post.md`](../docs/devto-post.md) · [`docs/SCENARIOS_LIVE.md`](../docs/SCENARIOS_LIVE.md) · [`docs/devpost-submission.md`](../docs/devpost-submission.md) · [`docs/05_Configuration_Guide.md`](../docs/05_Configuration_Guide.md) | `afc099f89df40dc2` |
 | Project files | 1 | [`docs/integration/README.md`](../docs/integration/README.md) | `525874b9028d8e21` |
 
 ## maximo_connector
