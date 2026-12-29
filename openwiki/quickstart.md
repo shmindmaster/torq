@@ -7,6 +7,16 @@ tags: [architecture, operations]
 
 # torq repository map
 
+## From inventory proposal to reconciliation
+
+Follow the CLI, web or MCP request into the orchestrator. Compare the proposed change with the approved action before tracing the SAP and Maximo outcomes. Reconcile both systems before closing the operation.
+
+### How to verify the change
+
+Simulate success in one system and failure in the other. Inspect retry identity and compensation before replaying the original request.
+
+[Implementation and test locations](source-index.md)
+
 CLI, web console and MCP requests converge on the orchestrator. Follow the proposed inventory action through approval, SAP and Maximo execution, reconciliation and compensation. Use simulated systems for verification.
 
 ## Source guide
