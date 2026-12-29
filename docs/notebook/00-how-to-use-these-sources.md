@@ -8,7 +8,7 @@ Torq is a working product built by Sarosh Hussain. All examples use made-up data
 
 - **Maintenance and storeroom leaders.** They care about jobs that start on time and parts that turn up.
 - **SAP and Maximo teams.** They care about correct postings, retries and clean reversals.
-- **Engineers and hiring managers.** They care about how an agent can act safely across two systems that share no transaction.
+- **Engineers.** They care about how an agent can act safely across two systems that share no transaction.
 - **General audience.** The story of one seal.
 
 ## Tone
@@ -45,7 +45,7 @@ Calm and practical, like a good maintenance planner. Explain a system term once,
 2. **Explainer video, whiteboard style, maintenance leaders.** "Explain why on-hand stock is not available stock, using the belt with eight on the shelf and seven reserved. No app screens or charts."
 3. **Immersive audio, SAP and Maximo teams.** "Discuss how Torq keeps two systems in step when they share no transaction. Spend most of the time on the undo."
 4. **Brief audio, busy executives.** "In two minutes, explain move before you buy and why a person still approves."
-5. **Slide deck, hiring managers.** "Present Torq as an engineering case study: the problem, the approval gate, idempotency, compensation, and where AI is and is not used."
+5. **Slide deck, engineers.** "Present Torq as an engineering case study: the problem, the approval gate, idempotency, compensation, and where AI is and is not used."
 6. **Infographic, storeroom teams.** "Show the path of one approved transfer from shortage to matching balances. Use words, not invented figures."
 7. **Comic, general audience.** "Four people, one seal: planner Dana, manager Marcus, storeroom lead Luis and controller Elaine. Show each doing their part."
 8. **Quiz, new SAP and Maximo analysts.** "Test the difference between on hand, reserved and available, and which kind of fix Torq proposes for each situation."
