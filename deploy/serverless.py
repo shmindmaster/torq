@@ -48,7 +48,7 @@ class Hosted:
 
         os.environ.setdefault("USER", "torq")  # Lambda runs as a user with no name; the audit log asks for one
         self.store, self.root, self.invoke, self.reset_seconds = store, root, invoke, reset_minutes * 60
-        self.service, self.etag, self.writing = service, None, False
+        self.service, self.etag, self.writing, self.stepping = service, None, False, False
         self.mutex = threading.RLock()
         runtime = os.path.join(root, "runtime")
         os.makedirs(runtime, exist_ok=True)
@@ -65,17 +65,18 @@ class Hosted:
         self.orch = Orchestrator(cfg, allow_real_execute=False)
         update = self.orch.executor.on_update
 
-        def checkpoint(p):  # pollers on other copies see each step as it happens
+        def checkpoint(p):  # pollers on other copies see each step of a live run; other changes are saved once, at the end
             update(p)
-            if self.writing:
+            if self.stepping:
                 self.save()
         self.orch.executor.on_update = checkpoint
         self.orch.hosted = self
         service.SPAWN = lambda orch, *a: orch.hosted.spawn(orch, *a)
         self.console = self._console(console_port)
-        with Lock(self.store, wait=60):
-            if not self.load():
-                self.reset()
+        if not self.load():  # no lock when there is a state: a new copy must be able to start during another copy's long run
+            with Lock(self.store, wait=60):
+                if not self.load():
+                    self.reset()
 
     # ------------------------------------------------------------ state
     def _shared(self):
@@ -100,6 +101,7 @@ class Hosted:
         """Take the shared copy when it is newer than ours. False when there is none yet."""
         body, etag = self.store.get(STATE_KEY, self.etag)
         if etag is None:
+            self.etag = None  # expired: the next save creates it again
             return False
         if body is None:
             return True
@@ -152,16 +154,24 @@ class Hosted:
         self.invoke({**job, "tries": tries})
         return True
 
+    def registered(self, body):
+        """The run a visitor's request registered under this one-time code, or None."""
+        runner, nonce = self.service.RUNS.get(str(body.get("pid"))), str(body.get("nonce"))
+        return runner if runner and runner.get("active") and runner.get("nonce") == nonce else None
+
     def work(self, body):
         """The asynchronous call. Only a run that a visitor's request registered, and only once."""
-        pid, nonce = str(body.get("pid")), str(body.get("nonce"))
-        runner = self.service.RUNS.get(pid)
-        if not runner or not runner.get("active") or not nonce or runner.get("nonce") != nonce:
+        pid, runner = str(body.get("pid")), self.registered(body)
+        if not runner:
             return False
         del runner["nonce"]
         args = runner.pop("args", {})
         self.save()
-        self.service.run_work(self.orch, pid, runner, args.get("pace_ms", 0), args.get("reason", ""))
+        self.stepping = True
+        try:
+            self.service.run_work(self.orch, pid, runner, args.get("pace_ms", 0), args.get("reason", ""))
+        finally:
+            self.stepping = False
         self.save()
         return True
 
@@ -201,7 +211,8 @@ class Hosted:
                                 hosted.writing = False
                     except Conflict:
                         if job is not None:
-                            return self.jsend(200, {"ran": False, "queued": hosted.requeue(job)})
+                            hosted.load()  # the path is public: only a registered run may cause another call
+                            return self.jsend(200, {"ran": False, "queued": bool(hosted.registered(job)) and hosted.requeue(job)})
                         return self.jsend(503, {"error": "The demo is busy with another change. Try again in a moment."})
                     # Saved and unlocked: the copy may be paused as soon as this is sent.
                     if self.held:

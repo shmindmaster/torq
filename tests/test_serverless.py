@@ -90,10 +90,17 @@ class Serverless(unittest.TestCase):
         real = serverless.Lock
         self.addCleanup(setattr, serverless, "Lock", real)
         serverless.Lock = lambda store, **kw: real(store, wait=0)
+        pid = next(r["id"] for r in requests.get(a.url + "/api/live", timeout=60).json()["proposals"] if r["status"] == "proposed")
+        self.assertEqual(requests.post(f"{a.url}/api/live/{pid}/run", json={"approver": "Marcus Bell"}, timeout=60).status_code, 202)
+        job = calls.pop()
         with real(self.store):
-            r = requests.post(a.url + serverless.WORKER_PATH, json={"pid": "P-1", "nonce": "n"}, timeout=60)
+            guess = requests.post(a.url + serverless.WORKER_PATH, json={"pid": pid, "nonce": "guess"}, timeout=60)
+            self.assertEqual((guess.json(), calls), ({"ran": False, "queued": False}, []))  # a visitor cannot cause more calls
+            r = requests.post(a.url + serverless.WORKER_PATH, json=job, timeout=60)
             self.assertEqual(r.json(), {"ran": False, "queued": True})
-            self.assertEqual(calls, [{"pid": "P-1", "nonce": "n", "tries": 1}])
+            self.assertEqual(calls, [{**job, "tries": 1}])
+            b = self.copy(calls)  # a new copy starts and reads while another one writes
+            self.assertTrue(requests.get(f"{b.url}/api/live/{pid}", timeout=60).ok)
             self.assertEqual(requests.post(a.url + "/api/reset", json={}, timeout=60).status_code, 503)
         self.assertEqual(requests.post(a.url + "/api/reset", json={}, timeout=60).status_code, 200)
         self.assertNotIn("lock", self.store.objects)
