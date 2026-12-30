@@ -45,6 +45,7 @@ class Hosted:
         from agent.orchestrator import Orchestrator
         from console.live import service
 
+        os.environ.setdefault("USER", "torq")  # Lambda runs as a user with no name; the audit log asks for one
         self.store, self.root, self.invoke, self.reset_seconds = store, root, invoke, reset_minutes * 60
         self.service, self.etag, self.writing = service, None, False
         self.mutex = threading.RLock()
