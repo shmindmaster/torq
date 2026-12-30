@@ -1,0 +1,99 @@
+"""Two copies of the Lambda build sharing one state: what one changes, the other shows. No AWS: the store is in memory.
+
+Run:  python -I tests/test_serverless.py"""
+import hashlib
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+
+import requests
+
+LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(LAB, "deploy"))
+sys.path.insert(0, LAB)
+import serverless  # noqa: E402
+from shared_state import Conflict, Lock  # noqa: E402
+
+
+class MemoryStore:
+    def __init__(self):
+        self.objects, self.guard = {}, threading.Lock()
+
+    def _tag(self, body):
+        return hashlib.sha256(body).hexdigest()
+
+    def get(self, key, etag=None):
+        body = self.objects.get(key)
+        if body is None:
+            return None, None
+        return (None, etag) if etag == self._tag(body) else (body, self._tag(body))
+
+    def put(self, key, body, match=None, absent=False):
+        with self.guard:
+            old = self.objects.get(key)
+            if absent and old is not None or match and (old is None or self._tag(old) != match):
+                raise Conflict(key)
+            self.objects[key] = body
+            return self._tag(body)
+
+    def delete(self, key):
+        self.objects.pop(key, None)
+
+
+class Serverless(unittest.TestCase):
+    def copy(self, calls):
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        for d in ("data", "config", "sap_connector", "maximo_connector", "console"):
+            shutil.copytree(os.path.join(LAB, d), os.path.join(root, d), ignore=shutil.ignore_patterns("state.json", "__pycache__"))
+        h = serverless.Hosted(self.store, 0, 0, 0, invoke=calls.append, root=root)
+        threading.Thread(target=h.console.serve_forever, daemon=True).start()
+        self.addCleanup(lambda: [s.shutdown() for s in (h.console, h.sap_srv, h.maximo_srv)])
+        h.url = f"http://127.0.0.1:{h.console.server_address[1]}"
+        return h
+
+    def test_two_copies_share_one_state(self):
+        self.store, calls = MemoryStore(), []
+        a, b = self.copy(calls), self.copy(calls)
+        ids = lambda h: {p["id"]: p["status"] for p in requests.get(h.url + "/api/proposals", timeout=60).json()["proposals"]}  # noqa: E731
+        before = ids(a)
+        self.assertEqual(before, ids(b))
+        pid = next(r["id"] for r in requests.get(a.url + "/api/live", timeout=60).json()["proposals"] if r["status"] == "proposed" and r["type"] == "transfer")
+
+        r = requests.post(f"{a.url}/api/live/{pid}/run", json={"approver": "Marcus Bell", "dry_run": False}, timeout=60)
+        self.assertEqual(r.status_code, 202, r.text)
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(b.load() and b.service.RUNS[pid]["active"])
+
+        wrong = requests.post(b.url + serverless.WORKER_PATH, json={"pid": pid, "nonce": "guess"}, timeout=60)
+        self.assertEqual(wrong.json(), {"ran": False})
+        done = requests.post(b.url + serverless.WORKER_PATH, json=calls[0], timeout=120)
+        self.assertEqual(done.json(), {"ran": True}, done.text)
+        again = requests.post(a.url + serverless.WORKER_PATH, json=calls[0], timeout=60)
+        self.assertEqual(again.json(), {"ran": False})
+
+        snap = requests.get(f"{a.url}/api/live/{pid}", timeout=60).json()
+        self.assertEqual(snap["run"]["state"], "completed", snap["run"])
+        self.assertTrue(all(s["now"] is not None for s in snap["stock"]))
+        self.assertNotEqual(ids(a)[pid], before[pid])
+
+        self.assertEqual(requests.post(b.url + "/api/reset", json={}, timeout=60).status_code, 200)
+        self.assertEqual(requests.post(b.url + "/api/scan", json={}, timeout=120).status_code, 200)
+        self.assertEqual(ids(a)[pid], before[pid])
+
+    def test_a_dead_writers_lock_is_taken_over(self):
+        store, now = MemoryStore(), [1000.0]
+        Lock(store, clock=lambda: now[0]).__enter__()
+        with self.assertRaises(Conflict):
+            Lock(store, wait=0, clock=lambda: now[0], sleep=lambda s: None).__enter__()
+        now[0] += 200
+        with Lock(store, wait=0, clock=lambda: now[0]):
+            pass
+        self.assertNotIn("lock", store.objects)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,134 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Torq hosted demo on AWS Lambda behind an HTTP API. Costs cents a month while idle.
+
+Parameters:
+  ImageUri:
+    Type: String
+    Description: The image built from deploy/Dockerfile, in ECR in this account and region.
+  ReservedConcurrency:
+    Type: Number
+    Default: 30
+    MinValue: 0
+    Description: Most copies running at once. A page asks for many files at once, and each needs a copy. 0 sets no reservation.
+  KeepWarm:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+  DomainName:
+    Type: String
+    Default: ""
+    Description: Optional own host name. Needs CertificateArn. Leave empty to keep the existing CloudFront distribution in front.
+  CertificateArn:
+    Type: String
+    Default: ""
+    Description: ACM certificate for DomainName, in this region.
+
+Conditions:
+  HasConcurrency: !Not [!Equals [!Ref ReservedConcurrency, 0]]
+  HasDomain: !Not [!Equals [!Ref DomainName, ""]]
+  KeepsWarm: !Equals [!Ref KeepWarm, "true"]
+
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 20
+        ThrottlingBurstLimit: 100
+
+  HostName:
+    Type: AWS::ApiGatewayV2::DomainName
+    Condition: HasDomain
+    Properties:
+      DomainName: !Ref DomainName
+      DomainNameConfigurations:
+        - CertificateArn: !Ref CertificateArn
+          EndpointType: REGIONAL
+          SecurityPolicy: TLS_1_2
+
+  HostMapping:
+    Type: AWS::ApiGatewayV2::ApiMapping
+    Condition: HasDomain
+    DependsOn: ApiApiGatewayDefaultStage
+    Properties:
+      ApiId: !Ref Api
+      DomainName: !Ref HostName
+      Stage: $default
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  # The one shared demo state. It is made-up data, reset every 30 minutes.
+  State:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-idle-state
+            Status: Enabled
+            ExpirationInDays: 7
+
+  Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-app
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Architectures: [x86_64]
+      MemorySize: 1536
+      # A live run is a second, asynchronous call and may take longer than a page request.
+      Timeout: 120
+      ReservedConcurrentExecutions: !If [HasConcurrency, !Ref ReservedConcurrency, !Ref AWS::NoValue]
+      LoggingConfig:
+        LogGroup: !Ref Logs
+      EventInvokeConfig:
+        # A live run posts documents to the mocks: never repeat one.
+        MaximumRetryAttempts: 0
+      Environment:
+        Variables:
+          AWS_LWA_PORT: "3000"
+          AWS_LWA_READINESS_CHECK_PATH: /api/overview
+          AWS_LWA_ASYNC_INIT: "true"
+          TORQ_STATE_BUCKET: !Ref State
+          RESET_MINUTES: "30"
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+              Resource: !Sub ${State.Arn}/*
+            - Effect: Allow
+              Action: s3:ListBucket
+              Resource: !GetAtt State.Arn
+            - Effect: Allow
+              Action: lambda:InvokeFunction
+              Resource: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-app
+      Events:
+        Warm:
+          Type: ScheduleV2
+          Properties:
+            Name: !Sub ${AWS::StackName}-warm
+            ScheduleExpression: rate(5 minutes)
+            State: !If [KeepsWarm, ENABLED, DISABLED]
+            RetryPolicy: {MaximumRetryAttempts: 0}
+        Any:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+
+Outputs:
+  Url:
+    Value: !GetAtt Api.ApiEndpoint
+  StateBucket:
+    Value: !Ref State

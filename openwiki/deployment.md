@@ -45,6 +45,19 @@ Live on 2026-12-29: commit `b2047c27011a1ce0677ecf38c842123693fb4b91`, task defi
 
 `aws ecs update-service --cluster torq --service torq --task-definition torq:<previous>`. For the 2026-12-29 release the previous revision is `torq:3` (image tag `6934cd232401df2aefca553b9866eecbc9be989f`), which still allows the shared-state writes.
 
+## Lambda (prepared, not deployed)
+
+[`deploy/aws/template.yaml`](../deploy/aws/template.yaml) runs the same image on Lambda behind an HTTP API; the existing CloudFront distribution can keep the host name by changing its origin. The stack takes `ImageUri`.
+
+On Lambda the entrypoint starts [`deploy/serverless.py`](../deploy/serverless.py): console and both mocks in one process, plus Next.js. A copy can be paused or replaced at any time, so:
+
+- runtime files, data files and mock state are one S3 object, read before each request ([`deploy/shared_state.py`](../deploy/shared_state.py));
+- a writer holds a lock object and saves before it answers; a second writer waits up to 20 s, then gets 503;
+- the live-execution run is an asynchronous call of the same function, guarded by a one-time code, and saves after each step;
+- the 30-minute reset happens on the first request after it is due.
+
+Configuration names: `TORQ_STATE_BUCKET`, `RESET_MINUTES`, `AWS_LWA_PORT`, `AWS_LWA_READINESS_CHECK_PATH`, `AWS_LWA_ASYNC_INIT`. Tests: [`tests/test_serverless.py`](../tests/test_serverless.py). Without `AWS_LAMBDA_FUNCTION_NAME` the image behaves as before.
+
 ## Real systems
 
 Export the SAP and Maximo variables, install the ABAP wrappers ([`sap_wrappers.py`](../agent/sap_wrappers.py)), dry-run, run `POST /api/suite/precheck`, then start the console with `--allow-real-execute`. See [SCENARIOS_LIVE](../docs/SCENARIOS_LIVE.md).

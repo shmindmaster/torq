@@ -201,26 +201,36 @@ def start_run(orch, pid, who, dry_run=True, pace_ms=0, reason="", confirm_real=F
     runner = {"active": True, "started_at": clock.iso(), "dry_run": bool(dry_run), "who": who, "error": None}
     RUNS[pid] = runner
 
-    def work():
-        patched = []
-        try:
-            if pace_ms:
-                for client in (orch.sap, orch.maximo):
-                    client.call = _paced(client.call, pace_ms)
-                    patched.append(client)
-            fresh = orch.store.load()[pid]
-            if fresh["decisions"] and fresh["decisions"][-1]["decision"] == "approve":
-                orch.execute(pid, who, dry_run)
-            else:
-                orch.approve(pid, who, reason or "approved in mission control", execute=True, dry_run=dry_run)
-        except Exception as e:  # noqa: BLE001  shown on the page; the audit log already has the refusal
-            runner["error"] = str(e)[:300]
-        finally:
-            for client in patched:
-                vars(client).pop("call", None)
-            runner["active"] = False
-    threading.Thread(target=work, daemon=True, name=f"live-run-{pid}").start()
+    SPAWN(orch, pid, runner, pace_ms, reason)
     return runner
+
+
+def run_work(orch, pid, runner, pace_ms=0, reason=""):
+    """The execution itself. `runner` is this run's entry in RUNS."""
+    who, dry_run, patched = runner["who"], runner["dry_run"], []
+    try:
+        if pace_ms:
+            for client in (orch.sap, orch.maximo):
+                client.call = _paced(client.call, pace_ms)
+                patched.append(client)
+        fresh = orch.store.load()[pid]
+        if fresh["decisions"] and fresh["decisions"][-1]["decision"] == "approve":
+            orch.execute(pid, who, dry_run)
+        else:
+            orch.approve(pid, who, reason or "approved in mission control", execute=True, dry_run=dry_run)
+    except Exception as e:  # noqa: BLE001  shown on the page; the audit log already has the refusal
+        runner["error"] = str(e)[:300]
+    finally:
+        for client in patched:
+            vars(client).pop("call", None)
+        runner["active"] = False
+
+
+def _in_thread(orch, pid, runner, pace_ms, reason):
+    threading.Thread(target=run_work, args=(orch, pid, runner, pace_ms, reason), daemon=True, name=f"live-run-{pid}").start()
+
+
+SPAWN = _in_thread  # the Lambda build replaces this: a thread stops when its function copy is paused (deploy/serverless.py)
 
 
 def inject(orch, system, op):
