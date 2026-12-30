@@ -48,15 +48,16 @@ class S3Store:
 
 
 class Lock:
-    """A lock object in the store. One left by a copy that died is taken over after `stale` seconds."""
+    """A lock object in the store. One left by a copy that died is taken over after `stale` seconds, which must be
+    longer than the function's timeout so that a writer still running never loses it."""
 
-    def __init__(self, store, key="lock", wait=20, stale=90, clock=time.time, sleep=time.sleep):
+    def __init__(self, store, key="lock", wait=20, stale=150, clock=time.time, sleep=time.sleep):
         self.store, self.key, self.wait, self.stale, self.clock, self.sleep = store, key, wait, stale, clock, sleep
 
     def __enter__(self):
         end = self.clock() + self.wait
         while True:
-            mine = f"{self.clock()} {uuid.uuid4().hex}".encode()
+            mine = self.mine = f"{self.clock()} {uuid.uuid4().hex}".encode()
             try:
                 self.store.put(self.key, mine, absent=True)
                 return self
@@ -73,7 +74,8 @@ class Lock:
                 self.sleep(0.2)
 
     def __exit__(self, *exc):
-        self.store.delete(self.key)
+        if self.store.get(self.key)[0] == self.mine:  # never remove a successor's lock
+            self.store.delete(self.key)
 
 
 def pack(root, paths):

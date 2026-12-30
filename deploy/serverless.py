@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 from shared_state import Conflict, Lock, S3Store, pack, unpack  # noqa: E402
 
 WORKER_PATH = "/api/_worker"
+WORKER_TRIES = 15  # each waits up to 20 s for the lock
 STATE_KEY = "state.tar.gz"
 SHARED = "runtime/_shared.json"
 STATE_PATHS = ("runtime", "data", "sap_connector/state.json", "maximo_connector/state.json")
@@ -69,7 +70,8 @@ class Hosted:
             if self.writing:
                 self.save()
         self.orch.executor.on_update = checkpoint
-        service.SPAWN = self.spawn
+        self.orch.hosted = self
+        service.SPAWN = lambda orch, *a: orch.hosted.spawn(orch, *a)
         self.console = self._console(console_port)
         with Lock(self.store, wait=60):
             if not self.load():
@@ -91,7 +93,8 @@ class Hosted:
         for s in (self.sap_srv, self.maximo_srv):
             with s.state.lock:
                 s.state.save()
-        self.etag = self.store.put(STATE_KEY, pack(self.root, STATE_PATHS))
+        # Conditional as well as locked: a save never silently replaces a copy this one has not seen.
+        self.etag = self.store.put(STATE_KEY, pack(self.root, STATE_PATHS), match=self.etag, absent=not self.etag)
 
     def load(self):
         """Take the shared copy when it is newer than ours. False when there is none yet."""
@@ -141,6 +144,14 @@ class Hosted:
         self.save()  # the worker must find the run before it is called
         self.invoke({"pid": pid, "nonce": runner["nonce"]})
 
+    def requeue(self, job):
+        """Another writer held the lock: call the worker again, so a registered run is not left waiting."""
+        tries = int(job.get("tries", 0)) + 1
+        if tries >= WORKER_TRIES:
+            return False
+        self.invoke({**job, "tries": tries})
+        return True
+
     def work(self, body):
         """The asynchronous call. Only a run that a visitor's request registered, and only once."""
         pid, nonce = str(body.get("pid")), str(body.get("nonce"))
@@ -160,10 +171,13 @@ class Hosted:
         hosted = self
 
         class Handler(server.Handler):
+            held = None  # a writer's response, kept back until the change is saved and the lock released
+
             def send(self, status, raw, ctype="application/json", headers=None):
                 if hosted.writing:
-                    hosted.save()  # before the response: the copy may be paused as soon as it is sent
-                super().send(status, raw, ctype, headers)
+                    self.held = (status, raw, ctype, headers)
+                else:
+                    super().send(status, raw, ctype, headers)
 
             def route(self, method):
                 path = urllib.parse.urlparse(self.path).path
@@ -171,18 +185,27 @@ class Hosted:
                     if method == "GET":
                         hosted.refresh()
                         return super().route(method)
+                    self.held = None
+                    job = self.body() if path == WORKER_PATH else None
                     try:
                         with Lock(hosted.store):
                             hosted.load()
                             hosted.writing = True
                             try:
-                                if path == WORKER_PATH:
-                                    return self.jsend(200, {"ran": hosted.work(self.body())})
-                                return super().route(method)
+                                if job is None:
+                                    super().route(method)
+                                else:
+                                    self.jsend(200, {"ran": hosted.work(job)})
+                                hosted.save()
                             finally:
                                 hosted.writing = False
                     except Conflict:
+                        if job is not None:
+                            return self.jsend(200, {"ran": False, "queued": hosted.requeue(job)})
                         return self.jsend(503, {"error": "The demo is busy with another change. Try again in a moment."})
+                    # Saved and unlocked: the copy may be paused as soon as this is sent.
+                    if self.held:
+                        self.send(*self.held)
 
         srv = server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
         srv.orch, srv.daemon_threads = self.orch, True

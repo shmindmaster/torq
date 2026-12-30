@@ -84,14 +84,31 @@ class Serverless(unittest.TestCase):
         self.assertEqual(requests.post(b.url + "/api/scan", json={}, timeout=120).status_code, 200)
         self.assertEqual(ids(a)[pid], before[pid])
 
+    def test_a_busy_lock_requeues_the_worker_and_answers_wait_for_the_save(self):
+        self.store, calls = MemoryStore(), []
+        a = self.copy(calls)
+        real = serverless.Lock
+        self.addCleanup(setattr, serverless, "Lock", real)
+        serverless.Lock = lambda store, **kw: real(store, wait=0)
+        with real(self.store):
+            r = requests.post(a.url + serverless.WORKER_PATH, json={"pid": "P-1", "nonce": "n"}, timeout=60)
+            self.assertEqual(r.json(), {"ran": False, "queued": True})
+            self.assertEqual(calls, [{"pid": "P-1", "nonce": "n", "tries": 1}])
+            self.assertEqual(requests.post(a.url + "/api/reset", json={}, timeout=60).status_code, 503)
+        self.assertEqual(requests.post(a.url + "/api/reset", json={}, timeout=60).status_code, 200)
+        self.assertNotIn("lock", self.store.objects)
+
     def test_a_dead_writers_lock_is_taken_over(self):
         store, now = MemoryStore(), [1000.0]
         Lock(store, clock=lambda: now[0]).__enter__()
         with self.assertRaises(Conflict):
             Lock(store, wait=0, clock=lambda: now[0], sleep=lambda s: None).__enter__()
+        first = Lock(store, clock=lambda: now[0])
+        first.mine = store.objects["lock"]
         now[0] += 200
         with Lock(store, wait=0, clock=lambda: now[0]):
-            pass
+            first.__exit__(None, None, None)
+            self.assertIn("lock", store.objects)
         self.assertNotIn("lock", store.objects)
 
 
