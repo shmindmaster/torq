@@ -21,7 +21,29 @@ docker run --rm -p 3000:3000 torq
 
 ## Hosted demo
 
-On 2026-12-29 `https://torq.mahumtech.com` answered through CloudFront and `/api/connections` reported both systems in stand-in mode with real execution off. The repository holds no infrastructure definition or deploy workflow, so the origin, the served commit and the publish step are not recorded here.
+`https://torq.mahumtech.com` runs on AWS in `us-east-2`. The repository holds no infrastructure definition or deploy workflow; these names were read from the live account on 2026-12-29.
+
+| Part | Name |
+|---|---|
+| Edge | CloudFront distribution with alias `torq.mahumtech.com`, VPC origin |
+| Load balancer | internal `lawli-recovery-alb` (shared with Lawli), host routing to target group `torq-shared-tg` |
+| Service | ECS cluster `torq`, service `torq`, container `torq` port 3000, rolling deploy with circuit-breaker rollback |
+| Image | ECR repository `torq`, tag = full commit SHA |
+| Build | CodeBuild project `torq-image`, source `source/torq-<sha>-src.zip` in the bucket `torq-recovery-artifacts-<account>-us-east-2` |
+
+Live on 2026-12-29: commit `b2047c27011a1ce0677ecf38c842123693fb4b91`, task definition `torq:4`.
+
+### Publish
+
+1. `git archive --format=zip -o torq-src.zip <sha>` and upload it to the source key above.
+2. Start `torq-image` with `--source-location-override` for that key and `--buildspec-override`: the project's buildspec with its hard-coded `COMMIT` value replaced by `<sha>`. Without the override the project rebuilds the old commit.
+3. Register a new `torq` task definition revision from the running one, changing only the image tag.
+4. `aws ecs update-service --cluster torq --service torq --task-definition torq:<new>` and wait for the rollout to complete.
+5. Check `/` returns 200; `/api/connections` shows both systems in stand-in mode with `execute_allowed_real` false; saving a workflow, alert rule or guardrail change returns 400; approving a proposal works. Then `POST /api/reset` and `POST /api/scan`.
+
+### Roll back
+
+`aws ecs update-service --cluster torq --service torq --task-definition torq:<previous>`. For the 2026-12-29 release the previous revision is `torq:3` (image tag `6934cd232401df2aefca553b9866eecbc9be989f`), which still allows the shared-state writes.
 
 ## Real systems
 
