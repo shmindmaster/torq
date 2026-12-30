@@ -97,7 +97,7 @@ flowchart LR
 | Path | What |
 |---|---|
 | `agent/` | Orchestrator, analysis, harmonization, executor, guardrails, documents, assistant, personas, onboarding |
-| `console/` | Approval console and JSON API (`docs/API.md` lists every route) |
+| `console/` | Approval console and JSON API (routes in `openwiki/api.md`, samples in `docs/API.md`) |
 | `web/` | Next.js product UI |
 | `*_sap/`, `*_maximo/` | Bundled SAP and Maximo servers with realistic validation, CSRF, sessions and error codes |
 | `connectors/`, `mcp_server/` | Connector registry, notifications (drafted, never sent), MCP server |
