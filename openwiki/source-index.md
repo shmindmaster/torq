@@ -31,7 +31,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 |---|---:|---|---|
 | Documentation | 1 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `73ed238182e71998` |
 | Implementation | 6 | [`run_lab.py`](../run_lab.py) · [`run_lab.sh`](../run_lab.sh) · [`run_lab.ps1`](../run_lab.ps1) · [`sap_align.py`](../sap_align.py) · [`sto_agent.py`](../sto_agent.py) | `ac896358e3d9d371` |
-| Project files | 3 | [`README.md`](../README.md) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `cf6ef056d3c838dd` |
+| Project files | 3 | [`README.md`](../README.md) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `e6f805ee0963b5d9` |
 
 ## agent
 
