@@ -58,15 +58,15 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 20 | [`console/server.py`](../console/server.py) · [`console/index.html`](../console/index.html) · [`console/shell.py`](../console/shell.py) · [`console/product_views.py`](../console/product_views.py) · [`console/assistant_view.py`](../console/assistant_view.py) | `cdd1873cf9619fad` |
+| Implementation | 20 | [`console/server.py`](../console/server.py) · [`console/index.html`](../console/index.html) · [`console/shell.py`](../console/shell.py) · [`console/product_views.py`](../console/product_views.py) · [`console/assistant_view.py`](../console/assistant_view.py) | `87b83550f4f1b5a1` |
 | Interfaces | 4 | [`console/site_routes.py`](../console/site_routes.py) · [`console/eam/routes.py`](../console/eam/routes.py) · [`console/live/routes.py`](../console/live/routes.py) · [`console/onboarding/routes.py`](../console/onboarding/routes.py) | `fac8068f1b7d6bcc` |
 
 ## deploy
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Operations | 1 | [`deploy/entrypoint.sh`](../deploy/entrypoint.sh) | `62f0299bcddd778f` |
-| Project files | 2 | [`deploy/README.md`](../deploy/README.md) · [`deploy/Dockerfile`](../deploy/Dockerfile) | `f4e351c4c9595a65` |
+| Operations | 3 | [`deploy/entrypoint.sh`](../deploy/entrypoint.sh) · [`deploy/serverless.py`](../deploy/serverless.py) · [`deploy/shared_state.py`](../deploy/shared_state.py) | `dc3a02be4cdf8b84` |
+| Project files | 2 | [`deploy/README.md`](../deploy/README.md) · [`deploy/Dockerfile`](../deploy/Dockerfile) | `cb480a1d8f054637` |
 
 ## docs
 
@@ -110,14 +110,14 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Tests | 48 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) · [`tests/test_drift.py`](../tests/test_drift.py) | `cc1cd71a36561a92` |
+| Tests | 49 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) · [`tests/test_drift.py`](../tests/test_drift.py) | `c4f7d817ecf03fca` |
 
 ## web
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
 | Documentation | 1 | [`web/docs/COMPONENTS.md`](../web/docs/COMPONENTS.md) | `229f68c03521460d` |
-| Implementation | 227 | [`web/next.config.ts`](../web/next.config.ts) · [`web/eslint.config.mjs`](../web/eslint.config.mjs) · [`web/postcss.config.mjs`](../web/postcss.config.mjs) · [`web/playwright.config.ts`](../web/playwright.config.ts) · [`web/playwright.record.config.ts`](../web/playwright.record.config.ts) | `d03c2c3b232ec65a` |
+| Implementation | 227 | [`web/next.config.ts`](../web/next.config.ts) · [`web/eslint.config.mjs`](../web/eslint.config.mjs) · [`web/postcss.config.mjs`](../web/postcss.config.mjs) · [`web/playwright.config.ts`](../web/playwright.config.ts) · [`web/playwright.record.config.ts`](../web/playwright.record.config.ts) | `00126c0f6b56396b` |
 | Interfaces | 20 | [`web/lib/api/core.ts`](../web/lib/api/core.ts) · [`web/lib/api/live.ts`](../web/lib/api/live.ts) · [`web/lib/api/audit.ts`](../web/lib/api/audit.ts) · [`web/lib/api/drift.ts`](../web/lib/api/drift.ts) · [`web/lib/api/hooks.ts`](../web/lib/api/hooks.ts) | `fe574201de246c8a` |
 | Project files | 4 | [`web/README.md`](../web/README.md) · [`web/package.json`](../web/package.json) · [`web/AGENTS.md`](../web/AGENTS.md) · [`web/CLAUDE.md`](../web/CLAUDE.md) | `89df629a8254556e` |
 | Tests | 8 | [`web/e2e/helpers.ts`](../web/e2e/helpers.ts) · [`web/e2e/run-e2b.sh`](../web/e2e/run-e2b.sh) · [`web/e2e/screens.spec.ts`](../web/e2e/screens.spec.ts) · [`web/e2e/record/cursor.ts`](../web/e2e/record/cursor.ts) · [`web/e2e/record/episodes.ts`](../web/e2e/record/episodes.ts) | `95baafd835d77ac8` |
