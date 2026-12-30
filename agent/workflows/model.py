@@ -4,6 +4,7 @@ import os
 import re
 import tempfile
 
+from ..onboarding.netguard import refuse_demo_write
 from . import validator
 
 LAB = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -93,6 +94,7 @@ class WorkflowStore:
 
     def save(self, workflow):
         """Validates first; an invalid workflow is refused and nothing is written."""
+        refuse_demo_write("workflows", WorkflowError)
         wid = workflow.get("id") if isinstance(workflow, dict) else None
         if wid in RESERVED_IDS:
             raise WorkflowError(f"'{wid}' is the name of an API route and cannot be a workflow id")

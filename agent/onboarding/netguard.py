@@ -49,6 +49,12 @@ def hosted_demo():
     return os.environ.get("TORQ_HOSTED_DEMO", "").strip().lower() in ("1", "true", "yes")
 
 
+def refuse_demo_write(what, error=ValueError):
+    """Raise `error` on the hosted demo: it has no sign-in and one shared state, so a visitor's change would reach everyone."""
+    if hosted_demo():
+        raise error(f"This is the hosted demo: saving {what} is turned off so every visitor sees the same example. Run Torq locally to change them.")
+
+
 def has_userinfo(url):
     """True when the URL embeds credentials (http://user:secret@host). Such a URL is never used and never stored."""
     try:

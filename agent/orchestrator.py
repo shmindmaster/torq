@@ -11,6 +11,7 @@ from .analysis import Snapshot, analyze, cluster_inputs, find_clusters
 from .clients import Maximo, Sap
 from .config import Config
 from .executor import ExecError, Executor
+from .onboarding.netguard import refuse_demo_write
 from .store import Audit, Ledger, ProposalStore
 
 KEEP = ("approved", "rejected", "executed", "dry_run_done", "failed", "compensated")
@@ -237,6 +238,7 @@ class Orchestrator:
         return {**res, "values_before": guardrails.values(self.cfg.policy), "values_after": guardrails.values(alt)}
 
     def guardrails_save(self, changes, who, reason):
+        refuse_demo_write("guardrails", AgentError)
         if not (reason or "").strip():
             raise AgentError("A reason is required to change a guardrail")
         alt = self._merged(changes)
