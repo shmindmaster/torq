@@ -19,6 +19,7 @@ import re
 import threading
 
 from .. import clock
+from ..onboarding.netguard import refuse_demo_write
 from . import metrics, stats
 from . import runs as runs_mod
 from .operations import classify
@@ -120,6 +121,7 @@ def validate_rule(rule, profile=None):
 
 def upsert_rule(change, profile=None, path=None):
     """Create a rule (full definition) or change one (any subset of the known fields; params are merged). Returns the saved rule."""
+    refuse_demo_write("alert rules")
     if not isinstance(change, dict):
         raise ValueError("A rule must be a JSON object")
     _known_fields(change)
@@ -142,6 +144,7 @@ def upsert_rule(change, profile=None, path=None):
 
 
 def delete_rule(rule_id, path=None):
+    refuse_demo_write("alert rules")
     with _lock:
         cfg = load_config(path)
         keep = [r for r in cfg["rules"] if r["id"] != rule_id]

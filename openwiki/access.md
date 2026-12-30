@@ -37,4 +37,4 @@ Tests: [`test_onboarding_security.py`](../tests/test_onboarding_security.py), [`
 
 ## Hosted demo
 
-`TORQ_HOSTED_DEMO=1` limits connection tests to loopback and blocks onboarding save. It does not block `POST /api/workflows/save`, the alert rule routes or `POST /api/guardrails`. Guardrails return to default on `/api/reset`; saved workflow files and alert rules are not restored by reset, only by replacing the container.
+`TORQ_HOSTED_DEMO=1` limits connection tests to loopback and blocks onboarding save. It also refuses every shared-configuration write with a 400 that says why: `POST /api/workflows/save`, `POST /api/analyze/alerts/rules`, `.../rules/{id}/delete` and `POST /api/guardrails`. The refusal sits in the store functions (`refuse_demo_write` in [`netguard.py`](../agent/onboarding/netguard.py)). Preview, validate, simulate, replay and alert evaluation still work, as do proposal decisions on the stand-ins, which `/api/reset` restores. Tests: [`test_hosted_demo_writes.py`](../tests/test_hosted_demo_writes.py).
