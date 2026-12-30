@@ -32,7 +32,7 @@ One code path serves stand-in and real systems; environment variables are the on
 | Workflow builder | Graph files, validator, read-only simulator | [`agent/workflows/`](../agent/workflows/model.py), [`config/workflows/`](../config/workflows/cross_plant_sto.json) |
 | Analytics | Metrics, runs, alerts from store and audit | [`agent/analytics/`](../agent/analytics/metrics.py) |
 | Onboarding | Connection test, mapping, materials, policy, dry-run scan, save | [`agent/onboarding/`](../agent/onboarding/save.py) |
-| Product UI | Renders API results only | [`web/lib/api/`](../web/lib/api/core.ts), [`web/app/`](../web/app/(app)/page.tsx) |
+| Product UI | Renders API results only | [`web/lib/api/`](../web/lib/api/core.ts), [`web/app/`](../web/app/%28app%29/page.tsx) |
 
 ## Connectors
 
