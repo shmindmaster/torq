@@ -21,7 +21,7 @@ docker run --rm -p 3000:3000 torq
 
 ## Hosted demo
 
-`https://torq.mahumtech.com` runs on AWS in `us-east-2`. The repository holds no infrastructure definition or deploy workflow; these names were read from the live account on 2026-12-29.
+`https://torq.mahumtech.com` runs on AWS in `us-east-2`. The repository holds no definition of this running setup and no deploy workflow; these names were read from the live account on 2026-12-29.
 
 | Part | Name |
 |---|---|
@@ -44,6 +44,24 @@ Live on 2026-12-29: commit `b2047c27011a1ce0677ecf38c842123693fb4b91`, task defi
 ### Roll back
 
 `aws ecs update-service --cluster torq --service torq --task-definition torq:<previous>`. For the 2026-12-29 release the previous revision is `torq:3` (image tag `6934cd232401df2aefca553b9866eecbc9be989f`), which still allows the shared-state writes.
+
+## Lambda (prepared, not deployed)
+
+[`deploy/aws/template.yaml`](../deploy/aws/template.yaml) runs the same image on Lambda behind an HTTP API; the existing CloudFront distribution can keep the host name by changing its origin. The stack takes `ImageUri`.
+
+On Lambda the entrypoint starts [`deploy/serverless.py`](../deploy/serverless.py): console and both mocks in one process, plus Next.js. A copy can be paused or replaced at any time, so:
+
+- runtime files, data files and mock state are one S3 object, read before each request ([`deploy/shared_state.py`](../deploy/shared_state.py));
+- a writer holds a lock object and saves before it answers; a second writer waits up to 20 s, then gets 503;
+- the live-execution run is an asynchronous call of the same function, guarded by a one-time code, and saves after each step; other changes save once, at the end. The Next.js proxy limit ([`web/next.config.ts`](../web/next.config.ts)) is above the function timeout, so a slow run is not cut off;
+- while a live run holds the lock, other visitors can read but their changes wait or get 503;
+- the 30-minute reset happens on the first request after it is due.
+
+At cut-over, give CloudFront a cache behavior for `/_next/static/*` with the managed `CachingOptimized` policy. A page loads about 28 of these files at once; uncached, each needs its own copy, and one cold page nearly fills the limit of 30 copies. Everything else stays uncached.
+
+API Gateway stops waiting after 30 seconds. The longest request, `POST /api/suite/run`, took 19.5 s in an emulated copy with 0.87 CPU; it has not been timed on AWS.
+
+Configuration names: `TORQ_STATE_BUCKET`, `RESET_MINUTES`, `AWS_LWA_PORT`, `AWS_LWA_READINESS_CHECK_PATH`, `AWS_LWA_ASYNC_INIT`. Tests: [`tests/test_serverless.py`](../tests/test_serverless.py). Without `AWS_LAMBDA_FUNCTION_NAME` the image behaves as before.
 
 ## Real systems
 

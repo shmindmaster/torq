@@ -11,4 +11,6 @@ docker build -f deploy/Dockerfile -t torq .
 docker run --rm -p 3000:3000 torq      # http://localhost:3000
 ```
 
+The same image runs on AWS Lambda with `deploy/aws/template.yaml`; see [openwiki/deployment.md](../openwiki/deployment.md).
+
 Without Docker: `./run_lab.sh`, then `cd web && npm ci && npm run dev`.
