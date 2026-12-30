@@ -37,7 +37,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 73 | [`agent/cli.py`](../agent/cli.py) · [`agent/align.py`](../agent/align.py) · [`agent/clock.py`](../agent/clock.py) · [`agent/drift.py`](../agent/drift.py) · [`agent/store.py`](../agent/store.py) | `cc7577d3b9c11740` |
+| Implementation | 73 | [`agent/cli.py`](../agent/cli.py) · [`agent/align.py`](../agent/align.py) · [`agent/clock.py`](../agent/clock.py) · [`agent/drift.py`](../agent/drift.py) · [`agent/store.py`](../agent/store.py) | `80daa454010e3620` |
 | Interfaces | 3 | [`agent/assistant/router.py`](../agent/assistant/router.py) · [`agent/workflows/routes.py`](../agent/workflows/routes.py) · [`agent/personas/controller.py`](../agent/personas/controller.py) | `ec41a7926c91c2f9` |
 | Models | 1 | [`agent/assistant/llm.py`](../agent/assistant/llm.py) | `a7bf675c98c9cfc9` |
 | Operations | 1 | [`agent/runbooks.py`](../agent/runbooks.py) | `cbbe2cc482db2497` |
@@ -66,7 +66,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
 | Operations | 1 | [`deploy/entrypoint.sh`](../deploy/entrypoint.sh) | `62f0299bcddd778f` |
-| Project files | 2 | [`deploy/README.md`](../deploy/README.md) · [`deploy/Dockerfile`](../deploy/Dockerfile) | `f164cc977893a776` |
+| Project files | 2 | [`deploy/README.md`](../deploy/README.md) · [`deploy/Dockerfile`](../deploy/Dockerfile) | `f4e351c4c9595a65` |
 
 ## docs
 
@@ -110,7 +110,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Tests | 47 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) · [`tests/test_drift.py`](../tests/test_drift.py) | `f1f1328d79d08f05` |
+| Tests | 48 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) · [`tests/test_drift.py`](../tests/test_drift.py) | `cc1cd71a36561a92` |
 
 ## web
 
