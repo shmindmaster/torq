@@ -30,8 +30,8 @@ Use the area and test links together. Categories follow path names. Fingerprints
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
 | Documentation | 1 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `73ed238182e71998` |
-| Implementation | 6 | [`run_lab.py`](../run_lab.py) · [`run_lab.sh`](../run_lab.sh) · [`run_lab.ps1`](../run_lab.ps1) · [`sap_align.py`](../sap_align.py) · [`sto_agent.py`](../sto_agent.py) | `ac896358e3d9d371` |
-| Project files | 3 | [`README.md`](../README.md) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `e6f805ee0963b5d9` |
+| Implementation | 6 | [`run_lab.py`](../run_lab.py) · [`run_lab.sh`](../run_lab.sh) · [`run_lab.ps1`](../run_lab.ps1) · [`sap_align.py`](../sap_align.py) · [`sto_agent.py`](../sto_agent.py) | `d44b9658f5dbec3e` |
+| Project files | 3 | [`README.md`](../README.md) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `850b47386a828529` |
 
 ## agent
 
@@ -58,7 +58,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 20 | [`console/server.py`](../console/server.py) · [`console/index.html`](../console/index.html) · [`console/shell.py`](../console/shell.py) · [`console/product_views.py`](../console/product_views.py) · [`console/assistant_view.py`](../console/assistant_view.py) | `87b83550f4f1b5a1` |
+| Implementation | 20 | [`console/server.py`](../console/server.py) · [`console/index.html`](../console/index.html) · [`console/shell.py`](../console/shell.py) · [`console/product_views.py`](../console/product_views.py) · [`console/assistant_view.py`](../console/assistant_view.py) | `79b1b8bc9a266fcd` |
 | Interfaces | 4 | [`console/site_routes.py`](../console/site_routes.py) · [`console/eam/routes.py`](../console/eam/routes.py) · [`console/live/routes.py`](../console/live/routes.py) · [`console/onboarding/routes.py`](../console/onboarding/routes.py) | `fac8068f1b7d6bcc` |
 
 ## deploy
@@ -72,7 +72,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 28 | [`docs/API.md`](../docs/API.md) · [`docs/devto-post.md`](../docs/devto-post.md) · [`docs/SCENARIOS_LIVE.md`](../docs/SCENARIOS_LIVE.md) · [`docs/devpost-submission.md`](../docs/devpost-submission.md) · [`docs/05_Configuration_Guide.md`](../docs/05_Configuration_Guide.md) | `afc099f89df40dc2` |
+| Documentation | 28 | [`docs/API.md`](../docs/API.md) · [`docs/devto-post.md`](../docs/devto-post.md) · [`docs/SCENARIOS_LIVE.md`](../docs/SCENARIOS_LIVE.md) · [`docs/devpost-submission.md`](../docs/devpost-submission.md) · [`docs/05_Configuration_Guide.md`](../docs/05_Configuration_Guide.md) | `489c2d55737c2797` |
 | Project files | 1 | [`docs/integration/README.md`](../docs/integration/README.md) | `525874b9028d8e21` |
 
 ## maximo_connector
@@ -110,7 +110,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Tests | 49 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) · [`tests/test_drift.py`](../tests/test_drift.py) | `c4f7d817ecf03fca` |
+| Tests | 50 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) · [`tests/test_drift.py`](../tests/test_drift.py) | `c6a3839bd6aa8247` |
 
 ## web
 
