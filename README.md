@@ -34,7 +34,9 @@ The body parts do not match, and that is the point:
 
 One proposal flows through all of them: **scan** (Maximo + SAP) -> **detect** -> **propose** -> **govern** (`config/policy.json`) -> **human approve or
 reject with a reason** -> **execute** (SAP leg, then Maximo leg) -> **reconcile** -> **audit**. On a mismatch or a failed leg the executor compensates in
-reverse order (such as SAP 311 cancelled, STO receipt 102 and issue 642 reversed, the Maximo INVUSE cancelled).
+reverse order (such as SAP 311 cancelled, STO receipt 102 and issue 642 reversed, the Maximo INVUSE cancelled). Each proposal detail page includes a
+server-derived job view showing who owns each step (Torq agent, planner, storeroom, purchasing or technician), its state, recorded audit time and person, and whose
+turn it is next.
 
 ## Quick start
 

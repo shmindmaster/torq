@@ -2,11 +2,12 @@
 The CLI and the web console both call these methods."""
 import copy
 import datetime as dt
+import logging
 import os
 import shutil
 import threading
 
-from . import clock, episodes, exceptions, guardrails, harmonize, runbooks, trace, value
+from . import clock, episodes, exceptions, guardrails, harmonize, job, runbooks, trace, value
 from .analysis import Snapshot, analyze, cluster_inputs, find_clusters
 from .clients import Maximo, Sap
 from .config import Config
@@ -14,6 +15,7 @@ from .executor import ExecError, Executor
 from .onboarding.netguard import refuse_demo_write
 from .store import Audit, Ledger, ProposalStore
 
+log = logging.getLogger(__name__)
 KEEP = ("approved", "rejected", "executed", "dry_run_done", "failed", "compensated")
 
 
@@ -51,8 +53,20 @@ class Orchestrator:
         from .fulfilment import chain
         return chain(p, lambda i: self.store.load().get(i)) if p.get("type") == "transfer" else None
 
+    def job(self, p):
+        """Job view: every real step with owner type, state, recorded audit time/person, and whose turn it is.
+        None when it cannot be built: the view is read-only and must never turn a proposal, approve or execute response into an error."""
+        try:
+            return job.build(p, self.audit.events(), policy=self.cfg.policy, profile=self.cfg.profile)
+        except Exception:  # noqa: BLE001
+            log.exception("job view for proposal %s could not be built", (p or {}).get("id"))
+            return None
+
     def with_chain(self, p):
-        return {**p, "chain": self.chain(p)} if p.get("type") == "transfer" else p
+        out = {**p, "job": self.job(p)}
+        if p.get("type") == "transfer":
+            out["chain"] = self.chain(p)
+        return out
 
     def proposals(self):
         rows = sorted(self.store.load().values(), key=lambda p: (-p["risk"]["score"], p["type"], p["item"]))

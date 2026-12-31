@@ -36,7 +36,7 @@ All proposals, highest risk first, with counts.
 Proposal `type`: `transfer`, `requisition`, `duplicate_item`, `reconciliation_drift`, `eo_review`, `covered_by_in_transit`, `rebook`. `status`: `proposed`, `auto_approvable`, `approved`, `dry_run_done`, `executed`, `rejected`, `compensated`, `blocked`, `info`.
 
 ### GET /api/proposals/{id}
-One proposal plus its transfer chain strip (`chain`), fulfilment pack (`fulfilment`), `documents` (printable delivery note and label), `valuation`, `merge_valuation` for merges, and `execution.notifications`.
+One proposal plus its derived job view (`job`: `turn` one-line status, state `counts`, and ordered `steps` with `owner_type` in `torq_agent`, `planner`, `storeroom`, `purchasing`, `technician`, `state` in `done`, `now`, `waiting`, `failed`, `undone`, `left_open`, and recorded audit `ts`/`person`; unrecorded steps stay waiting and not recorded in Torq — `storeroom_release` unless the storeroom lead started a successful live run, `purchasing` after an executed requisition, and `physical_issue` which is omitted on rejected, failed or compensated proposals — the `turn` line also names any document an earlier live run left open; and `job` is `null` if building the view fails so proposal, approve, reject and execute responses are never broken), its transfer chain strip (`chain`), fulfilment pack (`fulfilment`), `documents` (printable delivery note and label), `valuation`, `merge_valuation` for merges, and `execution.notifications`.
 
 ### POST /api/proposals/{id}/approve
 Body `{"approver": "Marcus Bell", "reason": "outage window", "execute": true, "dry_run": true}`. Records the decision and, with `execute`, runs it. Returns the proposal.

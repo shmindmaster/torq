@@ -23,7 +23,7 @@ There is no database. State is files under `runtime/` (`LAB_RUNTIME`), written b
 
 `id` (`P-` plus 8 hex of the key), `key`, `type` (`transfer`, `requisition`, `duplicate_item`, `reconciliation_drift`, `eo_review`, `covered_by_in_transit`, `rebook`), `scope`, `item`, `qty`, `value`, `criticality`, `risk`, `from`, `to`, `approval`, `decisions`, `status`, `execution` (attempt, steps, reconcile). Built in [`analysis.py`](../agent/analysis.py).
 
-Statuses: `proposed`, `auto_approvable`, `approved`, `dry_run_done`, `executed`, `rejected`, `compensated`, `failed`, `blocked`, `info`. A rescan keeps acted-on proposals and drops stale open ones.
+Statuses: `proposed`, `auto_approvable`, `approved`, `dry_run_done`, `executed`, `rejected`, `compensated`, `failed`, `blocked`, `info`. A rescan keeps acted-on proposals and drops stale open ones. `GET /api/proposals/{id}` (and approve/reject/execute) attaches a derived `job` view (`agent/job.py`, computed from the proposal and non-HTTP rows returned by `Audit.events()` in `agent/store.py`, not persisted; returns `null` and logs on error) alongside `chain` for transfers.
 
 ## Flow
 

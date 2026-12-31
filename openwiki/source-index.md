@@ -31,13 +31,13 @@ Use the area and test links together. Categories follow path names. Fingerprints
 |---|---:|---|---|
 | Documentation | 1 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | `73ed238182e71998` |
 | Implementation | 6 | [`run_lab.py`](../run_lab.py) · [`run_lab.sh`](../run_lab.sh) · [`run_lab.ps1`](../run_lab.ps1) · [`sap_align.py`](../sap_align.py) · [`sto_agent.py`](../sto_agent.py) | `d44b9658f5dbec3e` |
-| Project files | 3 | [`README.md`](../README.md) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `850b47386a828529` |
+| Project files | 3 | [`README.md`](../README.md) · [`AGENTS.md`](../AGENTS.md) · [`CLAUDE.md`](../CLAUDE.md) | `4d6d7554601c9292` |
 
 ## agent
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 73 | [`agent/cli.py`](../agent/cli.py) · [`agent/align.py`](../agent/align.py) · [`agent/clock.py`](../agent/clock.py) · [`agent/drift.py`](../agent/drift.py) · [`agent/store.py`](../agent/store.py) | `80daa454010e3620` |
+| Implementation | 75 | [`agent/cli.py`](../agent/cli.py) · [`agent/job.py`](../agent/job.py) · [`agent/align.py`](../agent/align.py) · [`agent/clock.py`](../agent/clock.py) · [`agent/drift.py`](../agent/drift.py) | `431e90cd0157f29b` |
 | Interfaces | 3 | [`agent/assistant/router.py`](../agent/assistant/router.py) · [`agent/workflows/routes.py`](../agent/workflows/routes.py) · [`agent/personas/controller.py`](../agent/personas/controller.py) | `ec41a7926c91c2f9` |
 | Models | 1 | [`agent/assistant/llm.py`](../agent/assistant/llm.py) | `a7bf675c98c9cfc9` |
 | Operations | 1 | [`agent/runbooks.py`](../agent/runbooks.py) | `cbbe2cc482db2497` |
@@ -58,7 +58,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 20 | [`console/server.py`](../console/server.py) · [`console/index.html`](../console/index.html) · [`console/shell.py`](../console/shell.py) · [`console/product_views.py`](../console/product_views.py) · [`console/assistant_view.py`](../console/assistant_view.py) | `79b1b8bc9a266fcd` |
+| Implementation | 20 | [`console/server.py`](../console/server.py) · [`console/index.html`](../console/index.html) · [`console/shell.py`](../console/shell.py) · [`console/product_views.py`](../console/product_views.py) · [`console/assistant_view.py`](../console/assistant_view.py) | `89dd9a00d55bfeef` |
 | Interfaces | 4 | [`console/site_routes.py`](../console/site_routes.py) · [`console/eam/routes.py`](../console/eam/routes.py) · [`console/live/routes.py`](../console/live/routes.py) · [`console/onboarding/routes.py`](../console/onboarding/routes.py) | `fac8068f1b7d6bcc` |
 
 ## deploy
@@ -72,7 +72,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Documentation | 28 | [`docs/API.md`](../docs/API.md) · [`docs/devto-post.md`](../docs/devto-post.md) · [`docs/SCENARIOS_LIVE.md`](../docs/SCENARIOS_LIVE.md) · [`docs/devpost-submission.md`](../docs/devpost-submission.md) · [`docs/05_Configuration_Guide.md`](../docs/05_Configuration_Guide.md) | `489c2d55737c2797` |
+| Documentation | 28 | [`docs/API.md`](../docs/API.md) · [`docs/devto-post.md`](../docs/devto-post.md) · [`docs/SCENARIOS_LIVE.md`](../docs/SCENARIOS_LIVE.md) · [`docs/devpost-submission.md`](../docs/devpost-submission.md) · [`docs/05_Configuration_Guide.md`](../docs/05_Configuration_Guide.md) | `552dd640b5fd24a3` |
 | Project files | 1 | [`docs/integration/README.md`](../docs/integration/README.md) | `525874b9028d8e21` |
 
 ## maximo_connector
@@ -110,17 +110,17 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Tests | 50 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) · [`tests/test_drift.py`](../tests/test_drift.py) | `c6a3839bd6aa8247` |
+| Tests | 51 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_job.py`](../tests/test_job.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) | `7ff89c059ab44e4a` |
 
 ## web
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
 | Documentation | 1 | [`web/docs/COMPONENTS.md`](../web/docs/COMPONENTS.md) | `229f68c03521460d` |
-| Implementation | 227 | [`web/next.config.ts`](../web/next.config.ts) · [`web/eslint.config.mjs`](../web/eslint.config.mjs) · [`web/postcss.config.mjs`](../web/postcss.config.mjs) · [`web/playwright.config.ts`](../web/playwright.config.ts) · [`web/playwright.record.config.ts`](../web/playwright.record.config.ts) | `00126c0f6b56396b` |
-| Interfaces | 20 | [`web/lib/api/core.ts`](../web/lib/api/core.ts) · [`web/lib/api/live.ts`](../web/lib/api/live.ts) · [`web/lib/api/audit.ts`](../web/lib/api/audit.ts) · [`web/lib/api/drift.ts`](../web/lib/api/drift.ts) · [`web/lib/api/hooks.ts`](../web/lib/api/hooks.ts) | `fe574201de246c8a` |
+| Implementation | 228 | [`web/next.config.ts`](../web/next.config.ts) · [`web/eslint.config.mjs`](../web/eslint.config.mjs) · [`web/postcss.config.mjs`](../web/postcss.config.mjs) · [`web/playwright.config.ts`](../web/playwright.config.ts) · [`web/playwright.record.config.ts`](../web/playwright.record.config.ts) | `fb15ce2bd3a50e89` |
+| Interfaces | 20 | [`web/lib/api/core.ts`](../web/lib/api/core.ts) · [`web/lib/api/live.ts`](../web/lib/api/live.ts) · [`web/lib/api/audit.ts`](../web/lib/api/audit.ts) · [`web/lib/api/drift.ts`](../web/lib/api/drift.ts) · [`web/lib/api/hooks.ts`](../web/lib/api/hooks.ts) | `29744731b2018351` |
 | Project files | 4 | [`web/README.md`](../web/README.md) · [`web/package.json`](../web/package.json) · [`web/AGENTS.md`](../web/AGENTS.md) · [`web/CLAUDE.md`](../web/CLAUDE.md) | `89df629a8254556e` |
-| Tests | 8 | [`web/e2e/helpers.ts`](../web/e2e/helpers.ts) · [`web/e2e/run-e2b.sh`](../web/e2e/run-e2b.sh) · [`web/e2e/screens.spec.ts`](../web/e2e/screens.spec.ts) · [`web/e2e/record/cursor.ts`](../web/e2e/record/cursor.ts) · [`web/e2e/record/episodes.ts`](../web/e2e/record/episodes.ts) | `95baafd835d77ac8` |
+| Tests | 9 | [`web/e2e/helpers.ts`](../web/e2e/helpers.ts) · [`web/e2e/run-e2b.sh`](../web/e2e/run-e2b.sh) · [`web/e2e/screens.spec.ts`](../web/e2e/screens.spec.ts) · [`web/e2e/job-view.spec.ts`](../web/e2e/job-view.spec.ts) · [`web/e2e/record/cursor.ts`](../web/e2e/record/cursor.ts) | `ac52ef2ff37a5a56` |
 
 ## Maintenance
 

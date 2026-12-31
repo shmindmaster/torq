@@ -5,6 +5,7 @@ Step states:  pending -> calling -> posted        (simulated in a dry run, skipp
 Phases:       forward (the plan), failure (the step that broke the run), compensation (the reversals, in the order the executor undid them)
 
 "calling" is inferred: the executor records a step only once it has finished, so while a run is going the first step not yet recorded is the one in flight."""
+from agent import compensation
 
 LABELS = {
     "PRECHECK": "Re-read live balances in both systems", "SAP_PO_CREATE": "Create the stock transfer order (PO type UB)", "SAP_DELIVERY": "Create the outbound delivery",
@@ -19,19 +20,22 @@ LABELS = {
 DONE_STATES = ("dry_run", "completed", "failed", "compensated")
 STATUS_OF = {"ok": "posted", "dry_run": "simulated", "failed": "failed", "compensated": "reversed"}
 
-# chain nodes: id, label, system, forward step codes, compensation step codes
+def _node(node_id, label, system, *forward_codes):
+    """One chain node: id, label, system, forward step codes, and the compensation codes that undo them (shared mapping in agent/compensation.py)."""
+    return (node_id, label, system, list(forward_codes), compensation.undo_codes(*forward_codes))
+
+
+_INVUSE = _node("invuse", "Inventory usage", "MAXIMO", "MX_INVUSE_CREATE", "MX_INVUSE_COMPLETE")
 CHAINS = {
-    "cross_two_step": [("po", "Purchase order UB", "SAP", ["SAP_PO_CREATE"], ["SAP_PO_DELETE"]), ("delivery", "Outbound delivery", "SAP", ["SAP_DELIVERY"], ["SAP_DELIVERY_NOTE"]),
-                       ("gi641", "Goods issue 641", "SAP", ["SAP_GI_641"], ["SAP_REVERSE_641"]), ("gr101", "Goods receipt 101", "SAP", ["SAP_GR_101"], ["SAP_REVERSE_101"]),
-                       ("invuse", "Inventory usage", "MAXIMO", ["MX_INVUSE_CREATE", "MX_INVUSE_COMPLETE"], ["MX_INVUSE_CANCEL", "MX_REVERSE_TRANSFER"])],
-    "cross_one_step": [("po", "Purchase order UB", "SAP", ["SAP_PO_CREATE"], ["SAP_PO_DELETE"]), ("one647", "One-step transfer 647", "SAP", ["SAP_647"], ["SAP_REVERSE_647"]),
-                       ("invuse", "Inventory usage", "MAXIMO", ["MX_INVUSE_CREATE", "MX_INVUSE_COMPLETE"], ["MX_INVUSE_CANCEL", "MX_REVERSE_TRANSFER"])],
-    "intra": [("m311", "Transfer 311", "SAP", ["SAP_311"], ["SAP_REVERSE_311"]), ("invuse", "Inventory usage", "MAXIMO", ["MX_INVUSE_CREATE", "MX_INVUSE_COMPLETE"], ["MX_INVUSE_CANCEL", "MX_REVERSE_TRANSFER"])],
-    "rebook": [("m311", "Transfer 311", "SAP", ["SAP_311"], ["SAP_REVERSE_311"])],
-    "requisition": [("pr", "Purchase requisition", "SAP", ["SAP_PR_CREATE"], [])],
-    "drift": [("adj", "Initial entry 561/562", "SAP", ["SAP_561", "SAP_562"], ["SAP_REVERSE_561", "SAP_REVERSE_562"])],
-    "merge": [("m309", "Transfer 309", "SAP", ["SAP_309"], ["SAP_REVERSE_309"]), ("balances", "Maximo balances", "MAXIMO", ["MX_ADJUST"], ["MX_ADJUST_BACK"]),
-              ("itemstatus", "Item status PENDOBS", "MAXIMO", ["MX_ITEM_PENDOBS"], ["MX_ITEM_ACTIVE"])],
+    "cross_two_step": [_node("po", "Purchase order UB", "SAP", "SAP_PO_CREATE"), _node("delivery", "Outbound delivery", "SAP", "SAP_DELIVERY"),
+                       _node("gi641", "Goods issue 641", "SAP", "SAP_GI_641"), _node("gr101", "Goods receipt 101", "SAP", "SAP_GR_101"), _INVUSE],
+    "cross_one_step": [_node("po", "Purchase order UB", "SAP", "SAP_PO_CREATE"), _node("one647", "One-step transfer 647", "SAP", "SAP_647"), _INVUSE],
+    "intra": [_node("m311", "Transfer 311", "SAP", "SAP_311"), _INVUSE],
+    "rebook": [_node("m311", "Transfer 311", "SAP", "SAP_311")],
+    "requisition": [_node("pr", "Purchase requisition", "SAP", "SAP_PR_CREATE")],
+    "drift": [_node("adj", "Initial entry 561/562", "SAP", "SAP_561", "SAP_562")],
+    "merge": [_node("m309", "Transfer 309", "SAP", "SAP_309"), _node("balances", "Maximo balances", "MAXIMO", "MX_ADJUST"),
+              _node("itemstatus", "Item status PENDOBS", "MAXIMO", "MX_ITEM_PENDOBS")],
 }
 
 
@@ -139,7 +143,7 @@ def build_chain(kind, rows, state):
         if comp:
             last = comp[-1]
             reversal = last["doc"]
-            st = "unwind_failed" if last["status"] == "failed" else "left_open" if "left open" in str((last["doc"] or {}).get("type", "")) else "reversed"
+            st = compensation.outcome(last["status"], last["doc"])
         nodes.append({"id": node_id, "label": label, "system": system, "state": st, "doc": (docs[0]["number"] if docs else None), "year": (docs[0].get("year") if docs else None),
                       "docs": [d["number"] for d in docs], "reversal": reversal})
     if any(r["phase"] == "failure" for r in rows):  # the first posting that never happened is where the run broke

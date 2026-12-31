@@ -33,7 +33,7 @@ Transfer: re-read live balances (pre-check), post SAP, post Maximo, compare both
 
 ## Compensation
 
-On any failure the completed steps reverse in reverse order: 102 before 642, then delete the STO; 312 for a 311; cancel or reverse-transfer the INVUSE. An outbound delivery is left open for manual deletion in VL02N. A failed reversal sets `manual_cleanup` in the ledger. Tests: [`test_e2e.py`](../tests/test_e2e.py), [`test_merge.py`](../tests/test_merge.py), [`test_runbooks.py`](../tests/test_runbooks.py).
+On any failure the completed steps reverse in reverse order: 102 before 642, then delete the STO; 312 for a 311; cancel or reverse-transfer the INVUSE. An outbound delivery is left open for manual deletion in VL02N (shown as `left_open` via the shared mapping in [`compensation.py`](../agent/compensation.py), used by both [`job.py`](../agent/job.py) and [`console/live/model.py`](../console/live/model.py)). A failed reversal sets `manual_cleanup` in the ledger. Tests: [`test_e2e.py`](../tests/test_e2e.py), [`test_merge.py`](../tests/test_merge.py), [`test_runbooks.py`](../tests/test_runbooks.py).
 
 ## Fulfilment
 
@@ -41,7 +41,7 @@ After a live transfer: delivery note, label, three notification drafts and valua
 
 ## Harmonization and views
 
-[`harmonize.py`](../agent/harmonize.py) clusters duplicates with deterministic rules (merge 0.9, block 0.75) and gates new material requests. Read-only views: [`drift.py`](../agent/drift.py), [`exceptions.py`](../agent/exceptions.py), [`value.py`](../agent/value.py), [`trace.py`](../agent/trace.py). Tests: [`test_harmonize.py`](../tests/test_harmonize.py), [`test_value.py`](../tests/test_value.py), [`test_trace.py`](../tests/test_trace.py).
+[`harmonize.py`](../agent/harmonize.py) clusters duplicates with deterministic rules (merge 0.9, block 0.75) and gates new material requests. Read-only views: [`drift.py`](../agent/drift.py), [`exceptions.py`](../agent/exceptions.py), [`job.py`](../agent/job.py) (per-proposal step ownership, state including `left_open`, audit time/person, and current turn; `storeroom_release` is done only when the storeroom lead started a successful live run, executed requisitions wait on `purchasing` with only the requisition-number check claimed, and technician/purchasing steps are never invented and are omitted on rejected, failed or compensated proposals), [`value.py`](../agent/value.py), [`trace.py`](../agent/trace.py). Tests: [`test_harmonize.py`](../tests/test_harmonize.py), [`test_job.py`](../tests/test_job.py), [`test_value.py`](../tests/test_value.py), [`test_trace.py`](../tests/test_trace.py).
 
 ## Workflow builder
 

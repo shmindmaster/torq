@@ -4,6 +4,7 @@ import getpass
 import hashlib
 import json
 import os
+import re
 import threading
 import uuid
 
@@ -17,6 +18,19 @@ def idem_key(*parts):
     return hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12].upper()
 
 
+_HTTP_EVENT_RE = re.compile(rb'^\s*\{"ts":\s*"[^"]*",\s*"run":\s*"[^"]*",\s*"actor":\s*"[^"]*",\s*"event":\s*"http"\s*[,}]')
+
+
+def _parse_row(line):
+    if not line.strip() or _HTTP_EVENT_RE.match(line):
+        return None
+    try:
+        row = json.loads(line)
+    except (ValueError, UnicodeDecodeError):
+        return None
+    return row if isinstance(row, dict) and row.get("event") != "http" else None
+
+
 class Audit:
     def __init__(self, path, run=None):
         self.path, self.run = path, run or uuid.uuid4().hex[:10]
@@ -28,6 +42,14 @@ class Audit:
         with _lock, open(self.path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, default=str) + "\n")
         return rec
+
+    def events(self):
+        """Every row except HTTP calls, for the job view. A broken or half-written line is skipped, not raised."""
+        try:
+            with _lock, open(self.path, "rb") as f:
+                return [r for r in map(_parse_row, f) if r is not None]
+        except FileNotFoundError:
+            return []
 
     def read(self, limit=500, proposal=None, event=None):
         if not os.path.exists(self.path):
