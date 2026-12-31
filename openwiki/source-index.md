@@ -37,7 +37,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Implementation | 75 | [`agent/cli.py`](../agent/cli.py) · [`agent/job.py`](../agent/job.py) · [`agent/align.py`](../agent/align.py) · [`agent/clock.py`](../agent/clock.py) · [`agent/drift.py`](../agent/drift.py) | `a2640ff6bd2c75de` |
+| Implementation | 75 | [`agent/cli.py`](../agent/cli.py) · [`agent/job.py`](../agent/job.py) · [`agent/align.py`](../agent/align.py) · [`agent/clock.py`](../agent/clock.py) · [`agent/drift.py`](../agent/drift.py) | `431e90cd0157f29b` |
 | Interfaces | 3 | [`agent/assistant/router.py`](../agent/assistant/router.py) · [`agent/workflows/routes.py`](../agent/workflows/routes.py) · [`agent/personas/controller.py`](../agent/personas/controller.py) | `ec41a7926c91c2f9` |
 | Models | 1 | [`agent/assistant/llm.py`](../agent/assistant/llm.py) | `a7bf675c98c9cfc9` |
 | Operations | 1 | [`agent/runbooks.py`](../agent/runbooks.py) | `cbbe2cc482db2497` |
@@ -110,7 +110,7 @@ Use the area and test links together. Categories follow path names. Fingerprints
 
 | Area | Files | Entry points | Fingerprint |
 |---|---:|---|---|
-| Tests | 51 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_job.py`](../tests/test_job.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) | `ecdf0cdb93ae9f21` |
+| Tests | 51 | [`tests/test_e2e.py`](../tests/test_e2e.py) · [`tests/test_eam.py`](../tests/test_eam.py) · [`tests/test_job.py`](../tests/test_job.py) · [`tests/test_live.py`](../tests/test_live.py) · [`tests/test_seed.py`](../tests/test_seed.py) | `7ff89c059ab44e4a` |
 
 ## web
 
