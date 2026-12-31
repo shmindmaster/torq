@@ -57,7 +57,7 @@ class Orchestrator:
         """Job view: every real step with owner type, state, recorded audit time/person, and whose turn it is.
         None when it cannot be built: the view is read-only and must never turn a proposal, approve or execute response into an error."""
         try:
-            return job.build(p, self.audit.rows_since_start(), policy=self.cfg.policy, profile=self.cfg.profile)
+            return job.build(p, self.audit.events(), policy=self.cfg.policy, profile=self.cfg.profile)
         except Exception:  # noqa: BLE001
             log.exception("job view for proposal %s could not be built", (p or {}).get("id"))
             return None

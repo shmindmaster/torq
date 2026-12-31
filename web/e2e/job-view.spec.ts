@@ -130,6 +130,7 @@ test.describe("job view ownership and turns", () => {
     await expect(page.locator('[data-step-id="storeroom_release"]')).toHaveAttribute("data-step-state", "done")
     await expect(page.locator('[data-step-id="storeroom_release"]')).toContainText("Luis Ortega")
     await expect(page.getByTestId("job-turn-banner")).toContainText(/waiting on technician, not recorded in torq/i)
+    await expect(page.getByTestId("job-turn-banner")).toContainText("VL02N") // the first run's delivery is still open
     await expect(page.locator('[data-step-id="SAP_PO_CREATE"]')).toHaveAttribute("data-step-state", "done")
     await expect(page.locator('[data-step-id="RECONCILE"]')).toHaveAttribute("data-step-state", "done")
     await expect(page.locator('[data-step-id="physical_issue"]')).toHaveAttribute("data-step-state", "waiting")

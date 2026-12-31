@@ -279,8 +279,67 @@ def _turn(line, owner_type=None, person=None, role=None, step_id=None, recorded_
     }
 
 
+def _earlier_open_items(prop_events, has_current_run):
+    """What earlier live runs left open in SAP or Maximo, read from their audit rows.
+
+    The proposal keeps only its latest run, so a dry run or a retry would otherwise hide a document that is still open."""
+    runs = []
+    for r in prop_events:
+        if r.get("event") == "execution_started":
+            runs.append([r])
+        elif runs and r.get("event") in ("step", "execution_finished"):
+            runs[-1].append(r)
+    if has_current_run and runs:
+        runs.pop()  # the latest run is in the proposal itself
+    items = []
+    for run in runs:
+        if run[0].get("dry_run") is not False:
+            continue
+        rows = [r for r in run if r.get("event") == "step"]
+        failed_at = next((i for i, r in enumerate(rows) if r.get("step") == "FAILED"), None)
+        posted = [r for r in rows[:failed_at] if r.get("status") == "ok" and r.get("system") in ("SAP", "MAXIMO")]
+        if failed_at is None:
+            if not any(r.get("event") == "execution_finished" for r in run):  # the run was cut off, so nothing was undone
+                items += [f"{_doc_label(r.get('doc'))} is still open" for r in posted if _doc_label(r.get("doc"))]
+            continue
+        for c in rows[failed_at + 1:]:
+            result = outcome(c.get("status"), c.get("doc"))
+            fwd = next((r for r in reversed(posted) if c.get("step") in UNDO.get(r.get("step"), ())), None)
+            if fwd:
+                posted.remove(fwd)
+            name = _doc_label((fwd or c).get("doc")) or c.get("action") or str(c.get("step"))
+            if result == "unwind_failed":
+                items.append(f"{name} was not undone")
+            elif result == "left_open":
+                items.append(c.get("action") or f"{name} left open")
+    return list(dict.fromkeys(items))
+
+
 def _build_turn(p, steps, profile, ctx):
-    """One line saying whose turn it is now. ctx holds what build() found in the record."""
+    """One line saying whose turn it is now, plus anything an earlier live run left open."""
+    turn = _current_turn(p, steps, profile, ctx)
+    if p.get("status") == "rejected" or p.get("actionable") is False:
+        return turn  # a rejection already names every open item
+    left = list(ctx["earlier_open"])
+    if turn["step_id"] and any(s["id"] == turn["step_id"] and s["state"] == "now" for s in steps):
+        left += ctx["open_items"]  # approved again: the recorded run is an earlier one too
+    if left:
+        turn["line"] += f" Still to clean up from an earlier live run: {'; '.join(dict.fromkeys(left))}. Torq does not record that cleanup."
+    return turn
+
+
+def _mismatch_line(kind):
+    """Name only the check the executor makes for this proposal type."""
+    return {"rebook": "SAP balances do not match", "requisition": "SAP returned no requisition number"}.get(kind, "SAP and Maximo reconcile mismatch")
+
+
+def _mismatch_detail(kind):
+    return "SAP returned no requisition number." if kind == "requisition" else \
+        "SAP balances disagree after posting." if kind == "rebook" else "Balances disagree after posting."
+
+
+def _current_turn(p, steps, profile, ctx):
+    """Whose turn it is from the latest run. ctx holds what build() found in the record."""
     status = p.get("status")
     ex = p.get("execution") or {}
     if p.get("actionable") is False:
@@ -294,6 +353,8 @@ def _build_turn(p, steps, profile, ctx):
         return _turn(line, PLANNER, planner.get("name"), planner.get("title"), step_id)
 
     if status == "rejected":
+        open_items = list(dict.fromkeys(ctx["earlier_open"] + open_items))
+        cleanup = f" Manual cleanup needed: {'; '.join(open_items)}." if open_items else ""
         who, role = ctx["decision_person"], ctx["decision_role"]
         who_txt = (f" by {who}" + (f" ({role})" if role else "")) if who else ""
         if open_items or ctx["comp_failed"]:
@@ -328,12 +389,13 @@ def _build_turn(p, steps, profile, ctx):
         return _turn(line, otype, aname, atitle, sid)
 
     if ctx["reconcile_failed"]:
+        mismatch = _mismatch_line(p.get("type"))
         if ctx["comp_failed"] or not ctx["compensated"]:
-            line = "Planner's turn: SAP and Maximo reconcile mismatch; manual balance check required." + (cleanup if open_items else "")
+            line = f"Planner's turn: {mismatch}; manual balance check required." + (cleanup if open_items else "")
         elif open_items:
-            line = f"Planner's turn: SAP and Maximo reconcile mismatch; other posted legs were undone.{cleanup}"
+            line = f"Planner's turn: {mismatch}; other posted legs were undone.{cleanup}"
         else:
-            line = "Planner's turn: SAP and Maximo reconcile mismatch; posted legs were undone. Review balances before retrying."
+            line = f"Planner's turn: {mismatch}; posted legs were undone. Review balances before retrying."
         return planner_turn(line, "RECONCILE")
 
     failed_step = next((s for s in steps if s["state"] == "failed"), None)
@@ -685,7 +747,7 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
             if code == "RECONCILE" and (rec_st == "failed" or reconcile_mismatch):
                 reconcile_mismatch = True
                 summary = _mismatch_summary(reconcile_rec)
-                det = rec.get("detail") or "Balances disagree after posting."
+                det = rec.get("detail") or _mismatch_detail(kind)
                 if summary and summary not in det:
                     det = f"{det} ({summary})"
                 add(code, phase, title, AGENT, "failed", ts=sts, person=sper, role=srole, system=sys_name, doc=rec.get("doc"), detail=det)
@@ -727,7 +789,7 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
         # Unrecorded planned step: check failure, running, non-transfer ready, or waiting.
         if code == "RECONCILE" and reconcile_mismatch:
             summary = _mismatch_summary(reconcile_rec)
-            det = f"Balances disagree after posting ({summary})." if summary else "Balances disagree after posting."
+            det = f"{_mismatch_detail(kind)[:-1]} ({summary})." if summary else _mismatch_detail(kind)
             add(code, phase, title, AGENT, "failed", ts=failed_ts, person=failed_person, role=failed_role, system=sys_name, detail=det)
         elif failed_rec is not None and not already_has_failed_fwd and idx == first_unrecorded_idx:
             already_has_failed_fwd = True
@@ -785,7 +847,8 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
         "reconcile_failed": reconcile_mismatch,
         "comp_failed": comp_failed,
         "compensated": compensated,
-        "open_items": open_items,
+        "open_items": list(dict.fromkeys(open_items)),
+        "earlier_open": _earlier_open_items(prop_events, ex_status != "none"),
     }
     return _finish(pid, status, _build_turn(p, steps, profile, ctx), steps)
 

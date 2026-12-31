@@ -8,6 +8,7 @@ Run:  python -I tests/test_job.py"""
 import copy
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -392,7 +393,7 @@ def _exec_audit(pid, actor, steps, status, decision=None, dry_run=False, finishe
         rows.append({"ts": decision["ts"], "actor": decision["who"], "event": "decision", "proposal": pid,
                      "decision": decision["decision"], "reason": decision.get("reason", "")})
     rows.append({"ts": "2026-12-02T12:00:00+00:00", "actor": actor, "event": "execution_started", "proposal": pid, "dry_run": dry_run, "attempt": 1})
-    rows += [{"ts": s.get("ts"), "actor": actor, "event": "step", "proposal": pid, "n": s["n"], "step": s["step"], "status": s["status"]} for s in steps]
+    rows += [{"actor": actor, "event": "step", "proposal": pid, "dry_run": dry_run, **s} for s in steps]
     if finished:
         rows.append({"ts": "2026-12-02T12:00:30+00:00", "actor": actor, "event": "execution_finished", "proposal": pid, "status": status, "dry_run": dry_run})
     return rows
@@ -462,6 +463,12 @@ class TestJobReviewFixes(unittest.TestCase):
 
     def test_job_and_live_model_share_one_compensation_mapping(self):
         self.assertIs(job.UNDO, compensation.UNDO)
+        # Every reversal the executor can record is in the mapping.
+        with open(os.path.join(LAB, "agent", "executor.py"), encoding="utf-8") as f:
+            source = f.read()
+        codes = set(re.findall(r'comps\.append\(\("\w+", "(\w+)"', source))
+        self.assertGreater(len(codes), 8)
+        self.assertLessEqual(codes, {c for undo in compensation.UNDO.values() for c in undo})
         for nodes in live_model.CHAINS.values():
             for _id, _label, _sys, fwd, comp in nodes:
                 self.assertEqual(comp, compensation.undo_codes(*fwd))
@@ -513,6 +520,63 @@ class TestJobReviewFixes(unittest.TestCase):
         self.assertEqual(by3["SAP_DELIVERY"]["state"], "left_open")
         self.assertEqual(j3["turn"]["owner_type"], "planner")
         self.assertIn("VL02N", j3["turn"]["line"])
+
+    def _rerun(self, p, audit, steps, run_status, dry_run, status):
+        """The same proposal after one more run: the executor replaces p["execution"], and the audit log keeps both."""
+        q = copy.deepcopy(p)
+        q["status"] = status
+        q["execution"] = {"status": run_status, "dry_run": dry_run, "attempt": 2, "steps": steps, "reconcile": None}
+        more = _exec_audit(p["id"], "Marcus Bell", steps, run_status, dry_run=dry_run)[len(_base_audit(p["id"])):]
+        return q, audit + more
+
+    def test_dry_run_reapproval_and_retry_keep_an_earlier_open_posting(self):
+        p = _transfer_proposal(status="compensated", decisions=[APPROVE_MB],
+                               execution={"status": "compensated", "dry_run": False, "attempt": 1, "steps": CROSS_COMP_STEPS, "reconcile": None})
+        audit = _exec_audit(p["id"], "Marcus Bell", CROSS_COMP_STEPS, "compensated", APPROVE_MB)
+
+        # Approved again: the storeroom may release, and the open delivery stays named.
+        j, _ = self.build({**p, "status": "approved"}, audit)
+        self.assertEqual(j["turn"]["owner_type"], "storeroom")
+        self.assertEqual(j["turn"]["line"].count("VL02N"), 1)
+
+        # A dry run replaces the recorded run; then it is rejected.
+        check = _steps(("PRECHECK", "AGENT", "ok", None, None, None))
+        dry, dry_audit = self._rerun(p, audit, check, "dry_run", True, status="dry_run_done")
+        j, _ = self.build(dry, dry_audit)
+        self.assertIn("80000101", j["turn"]["line"])
+        j, _ = self.build({**dry, "status": "rejected"}, dry_audit)
+        self.assertEqual(j["turn"]["owner_type"], "planner")
+        self.assertIn("VL02N", j["turn"]["line"])
+        self.assertNotIn("No one's turn", j["turn"]["line"])
+
+        # A later live run that succeeds does not close the first delivery.
+        good = _steps(("SAP_PO_CREATE", "SAP", "ok", "PurchaseOrder UB", "4500000102", None), ("SAP_DELIVERY", "SAP", "ok", "OutboundDelivery", "80000102", None))
+        j, _ = self.build(*self._rerun(p, audit, good, "completed", False, status="executed"))
+        self.assertIn("Delivery 80000101 left open", j["turn"]["line"])
+        self.assertNotIn("80000102", j["turn"]["line"])
+
+    def test_earlier_failed_reversal_and_cut_off_run_stay_named_after_a_dry_run(self):
+        posted = (("SAP_311", "SAP", "ok", "MaterialDocument 311", "5000000601", None), ("MX_INVUSE_CREATE", "MAXIMO", "ok", "INVUSE", "INVU-601", None))
+        failed = _steps(*posted, ("FAILED", "AGENT", "failed", None, None, None), ("MX_INVUSE_CANCEL", "MAXIMO", "compensated", "INVUSE cancelled", "INVU-601", None),
+                        ("SAP_REVERSE_311", "SAP", "failed", None, None, {"detail": "SAP timeout"}))
+        for steps, finished, said, unsaid in ((failed, True, "5000000601 was not undone", "INVU-601"), (_steps(*posted), False, "5000000601 is still open", "not undone")):
+            p = _transfer_proposal(status="failed", scope="intra_plant", decisions=[APPROVE_MB],
+                                   execution={"status": "failed", "dry_run": False, "attempt": 1, "steps": steps, "reconcile": None})
+            audit = _exec_audit(p["id"], "Marcus Bell", steps, "failed", APPROVE_MB, finished=finished)
+            dry, dry_audit = self._rerun(p, audit, _steps(("PRECHECK", "AGENT", "ok", None, None, None)), "dry_run", True, status="rejected")
+            j, _ = self.build(dry, dry_audit)
+            self.assertEqual(j["turn"]["owner_type"], "planner")
+            self.assertIn(said, j["turn"]["line"])
+            self.assertNotIn(unsaid, j["turn"]["line"])
+
+    def test_failed_check_names_only_what_was_compared(self):
+        for kind, said in (("rebook", "SAP balances do not match"), ("requisition", "SAP returned no requisition number")):
+            p = {**_transfer_proposal(status="failed", decisions=[APPROVE_MB]), "type": kind}
+            steps = _steps(("RECONCILE", "AGENT", "failed", None, None, None), ("FAILED", "AGENT", "failed", None, None, None))
+            p["execution"] = {"status": "failed", "dry_run": False, "attempt": 1, "steps": steps, "reconcile": {"ok": False, "checks": []}}
+            j, by = self.build(p, _exec_audit(p["id"], "Marcus Bell", steps, "failed", APPROVE_MB))
+            self.assertIn(said, j["turn"]["line"], kind)
+            self.assertNotIn("Maximo", j["turn"]["line"] + by["RECONCILE"]["detail"], kind)
 
     def test_rejection_after_unreversed_live_posting_keeps_step_and_planner_turn(self):
         steps = _steps(
@@ -700,50 +764,29 @@ class TestJobReviewFixes(unittest.TestCase):
         self.assertIsNone(ap["assigned_to"], "a completed approval must not read 'Holds step: <policy approver>'")
 
 
-class TestAuditTail(unittest.TestCase):
-    def test_reads_only_new_rows_and_skips_http_and_broken_lines(self):
+class TestAuditEvents(unittest.TestCase):
+    def test_skips_http_and_broken_lines(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "audit.jsonl")
             a = Audit(path)
-            self.assertEqual(a.rows_since_start(), [])
+            self.assertEqual(a.events(), [])
             a.log("scan_started")
             a.log("http", method="GET")
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["scan_started"])
+            self.assertEqual([r["event"] for r in a.events()], ["scan_started"])
             with open(path, "a", encoding="utf-8") as f:
                 f.write('{"ts": "x", "event": "decis\n')  # truncated line from a crash
             a.log("decision", proposal="P-1")
             with open(path, "a", encoding="utf-8") as f:
-                f.write(json.dumps({"event": "step"}))  # still being written: no newline yet
+                f.write('{"event": "st')  # still being written
             with mock.patch("agent.store.json.loads", wraps=json.loads) as loads:
-                self.assertEqual([r["event"] for r in a.rows_since_start()], ["scan_started", "decision"])
-                self.assertEqual(loads.call_count, 2, "only the new, non-http lines are parsed")
+                self.assertEqual([r["event"] for r in a.events()], ["scan_started", "decision"])
+                self.assertEqual(loads.call_count, 4, "http lines are not parsed")
             with open(path, "a", encoding="utf-8") as f:
-                f.write("\n")
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["scan_started", "decision", "step"])
+                f.write('ep"}\n')
+            self.assertEqual([r["event"] for r in a.events()], ["scan_started", "decision", "step"])
             open(path, "w").close()  # truncated: start over
             a.log("demo_reset")
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["demo_reset"])
-
-    def test_in_place_rewrite_same_or_larger_size_resets_tail(self):
-        with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, "audit.jsonl")
-            a = Audit(path)
-            first = json.dumps({"ts": "2026-12-02T09:00:00+00:00", "run": "r1", "actor": "a", "event": "ev_one", "pad": "x" * 20}) + "\n"
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(first)
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["ev_one"])
-            # Exact same byte length, different event name (same inode).
-            same = json.dumps({"ts": "2026-12-02T09:00:00+00:00", "run": "r1", "actor": "a", "event": "ev_two", "pad": "y" * 20}) + "\n"
-            self.assertEqual(len(first), len(same))
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(same)
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["ev_two"])
-            # Larger in-place rewrite (same inode, different content).
-            larger = json.dumps({"ts": "2026-12-02T09:00:00+00:00", "run": "r1", "actor": "a", "event": "ev_big", "pad": "z" * 60}) + "\n"
-            self.assertGreater(len(larger), len(same))
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(larger)
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["ev_big"])
+            self.assertEqual([r["event"] for r in a.events()], ["demo_reset"])
 
     def test_atomic_replace_and_deletion(self):
         with tempfile.TemporaryDirectory() as d:
@@ -751,13 +794,13 @@ class TestAuditTail(unittest.TestCase):
             tmp = os.path.join(d, "audit.jsonl.new")
             a = Audit(path)
             a.log("before_replace")
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["before_replace"])
+            self.assertEqual([r["event"] for r in a.events()], ["before_replace"])
             with open(tmp, "w", encoding="utf-8") as f:
                 f.write(json.dumps({"ts": "2026-12-02T09:00:00+00:00", "run": "r2", "actor": "a", "event": "after_replace"}) + "\n")
             os.replace(tmp, path)
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["after_replace"])
+            self.assertEqual([r["event"] for r in a.events()], ["after_replace"])
             os.remove(path)
-            self.assertEqual(a.rows_since_start(), [])
+            self.assertEqual(a.events(), [])
 
     def test_non_http_event_mentioning_http_in_detail_is_kept(self):
         with tempfile.TemporaryDirectory() as d:
@@ -765,7 +808,7 @@ class TestAuditTail(unittest.TestCase):
             a = Audit(path)
             a.log("decision", detail='saw text "event": "http" in note')
             a.log("http", method="GET")
-            rows = a.rows_since_start()
+            rows = a.events()
             self.assertEqual([r["event"] for r in rows], ["decision"])
             self.assertIn('"event": "http"', rows[0]["detail"])
 
@@ -777,7 +820,7 @@ class TestAuditTail(unittest.TestCase):
             with open(path, "ab") as f:
                 f.write(b"\xff\xfe\x80invalid\n")
             a.log("second_ok")
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["first_ok", "second_ok"])
+            self.assertEqual([r["event"] for r in a.events()], ["first_ok", "second_ok"])
 
     def test_concurrent_readers_and_writer(self):
         with tempfile.TemporaryDirectory() as d:
@@ -800,7 +843,7 @@ class TestAuditTail(unittest.TestCase):
                 try:
                     prev = -1
                     while not stop.is_set():
-                        rows = a.rows_since_start()
+                        rows = a.events()
                         idx = [r["i"] for r in rows]
                         if idx != list(range(len(idx))) or len(idx) < prev:
                             raise AssertionError(f"bad snapshot: {idx!r}")
@@ -814,21 +857,21 @@ class TestAuditTail(unittest.TestCase):
             for t in threads:
                 t.join(timeout=15)
             self.assertEqual(errors, [])
-            self.assertEqual([r["i"] for r in a.rows_since_start()], list(range(total)))
+            self.assertEqual([r["i"] for r in a.events()], list(range(total)))
 
     def test_external_process_append_is_seen(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "audit.jsonl")
             a = Audit(path)
             a.log("parent_event")
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["parent_event"])
+            self.assertEqual([r["event"] for r in a.events()], ["parent_event"])
             script = (
                 "import json, sys\n"
                 "with open(sys.argv[1], 'a', encoding='utf-8') as f:\n"
                 "    f.write(json.dumps({'ts':'2026-12-02T10:00:00+00:00','run':'ext','actor':'other','event':'child_event'}) + '\\n')\n"
             )
             subprocess.run([sys.executable, "-c", script, path], check=True)
-            self.assertEqual([r["event"] for r in a.rows_since_start()], ["parent_event", "child_event"])
+            self.assertEqual([r["event"] for r in a.events()], ["parent_event", "child_event"])
 
 
 class TestJobIntegrationAndApi(Lab):
@@ -869,6 +912,7 @@ class TestJobIntegrationAndApi(Lab):
         d3a = self.http.post(f"{base}/api/proposals/{seal['id']}/approve", json={"approver": "Marcus Bell", "reason": "retry"}).json()
         self.assertEqual(d3a["status"], "approved")
         self.assertEqual(_by_id(d3a["job"])["storeroom_release"]["state"], "now")
+        self.assertIn("VL02N", d3a["job"]["turn"]["line"])
         conf = self.http.post(f"{base}/api/personas/storeroom/{seal['id']}/confirm", json={"person": "Luis Ortega"})
         self.assertEqual(conf.status_code, 200, conf.text)
         d3 = self.http.get(f"{base}/api/proposals/{seal['id']}").json()
@@ -882,6 +926,7 @@ class TestJobIntegrationAndApi(Lab):
         self.assertEqual((by3["physical_issue"]["owner_type"], by3["physical_issue"]["state"]), ("technician", "waiting"))
         self.assertFalse(by3["physical_issue"]["recorded_in_torq"])
         self.assertIn("waiting on technician, not recorded in torq", d3["job"]["turn"]["line"].lower())
+        self.assertIn("VL02N", d3["job"]["turn"]["line"])
 
         # 4. Failed and compensated (armed fault on Maximo complete for intra-plant BRG-6204).
         brg = self.pick(props, "BRG-6204")

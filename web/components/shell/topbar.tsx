@@ -76,7 +76,8 @@ export function Topbar({ onOpenPalette, onOpenAssistant }: { onOpenPalette: () =
     <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur sm:px-4">
       <SidebarTrigger className="-ml-1 shrink-0" />
       <Separator orientation="vertical" className="mx-0.5 h-5 shrink-0 sm:mx-1" />
-      <div className="min-w-0 overflow-hidden">
+      {/* No room for it on a phone, where each page has its own title and back link. */}
+      <div className="hidden min-w-0 overflow-hidden sm:block">
         <Crumbs />
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
