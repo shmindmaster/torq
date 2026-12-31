@@ -5,6 +5,8 @@ The console (`python -I console/server.py`, default `http://127.0.0.1:8765`) ser
 Conventions
 
 - Bodies are JSON. Errors are `{"error": "message"}` with status 400 (the request or the state refused it), 404 (no such route or file) or 500.
+- A `POST` carrying an `Origin` that is neither local nor the console's own is refused with 403 (the hosted demo excepted).
+- When the console was started with `--allow-real-execute`, points at a real SAP or Maximo, or is bound beyond loopback, every `POST` except the signed webhook needs this run's token, or it is refused with 401. Send it as `X-Console-Token`, or open the printed sign-in link (`/?token=...`) once so the browser keeps it in a cookie.
 - `approver` in a POST body is the acting person (default `console-user`). Names that match `data/customer_profile.json` get their role recorded in decisions and the audit log.
 - Executions are dry runs unless `dry_run` is `false`. A console pointed at a real SAP or Maximo refuses real execution unless it was started with `--allow-real-execute`.
 - Samples are trimmed (`"..."` marks removed items) and come from the mock systems with the synthetic data set.

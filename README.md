@@ -115,6 +115,7 @@ flowchart LR
 - **The bundled servers are the only default.** Real systems are used only when you export `SAP_BASE_URL`/`SAP_USER`/`SAP_PASSWORD` (`SAP_MODE=real`) or
   `MAXIMO_BASE_URL`/`MAXIMO_APIKEY`. There are no built-in real hosts or users. A non-loopback URL without credentials is refused.
 - **Dry run by default.** The console never writes to a real system unless started with `--allow-real-execute`, and even then only after a named approval.
+- **Sign-in link when it counts.** With `--allow-real-execute`, a real SAP or Maximo, or a `--host` other than loopback, every change needs a token made for that run: open the link the console prints. Pages from other websites can never change anything.
 - **Policy gate:** value over $5,000 or criticality A needs a human; only small same-plant criticality-C transfers can auto-approve (`config/policy.json`).
 - **Idempotency:** one key per proposal and attempt, written into the SAP reference document and the Maximo INVUSE, so a retry never double-posts.
 - **Pre-check and reconcile:** live balances are re-read before any write and compared after; a mismatch triggers compensation.

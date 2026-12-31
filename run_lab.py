@@ -94,6 +94,8 @@ def main():
     console = [os.path.join("console", "server.py"), "--port", str(a.port), "--host", a.host]
     if a.allow_real_execute:
         console.append("--allow-real-execute")
+    log = os.path.join(RUNTIME, "console.out.log")
+    before = os.path.getsize(log) if os.path.exists(log) else 0
     procs["console"] = start("console", console, a.foreground)
     okc = wait(f"http://127.0.0.1:{a.port}/", "console")
     json.dump({k: p.pid for k, p in procs.items()}, open(PIDS, "w"))
@@ -101,6 +103,10 @@ def main():
     print("local Maximo: http://127.0.0.1:8701/_admin/health  " + ("up" if okm else "DOWN"))
     print("local SAP   : http://127.0.0.1:8702/_admin/health  " + ("up" if oks else "DOWN"))
     print(f"console     : http://127.0.0.1:{a.port}/  " + ("up" if okc else "DOWN"))
+    if not a.foreground:  # in the foreground the console prints its own sign-in link
+        with open(log, encoding="utf-8", errors="replace") as f:
+            f.seek(before)
+            print("".join(line for line in f if "token=" in line), end="")
     print("CLI         : python3 -I agent/cli.py scan | review | auto      Stop: python3 run_lab.py --stop")
     if a.foreground:
         try:

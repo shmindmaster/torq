@@ -19,18 +19,24 @@ Orchestrator the CLI uses, so the UI and the CLI cannot disagree.
   POST /api/scan  /api/materials/check (create gate: block/warn/allow)  /api/reset  /api/proposals/<id>/approve  /reject  /execute
 
 Run: python -I server.py [--port 8765] [--allow-real-execute]
-Without --allow-real-execute, a console pointed at a real SAP or Maximo can only dry-run."""
+Without --allow-real-execute, a console pointed at a real SAP or Maximo can only dry-run.
+
+No POST is accepted from another website's page. With --allow-real-execute, a real SAP or Maximo, or a --host other than
+loopback, every POST also needs this run's token: open the sign-in link the console prints, or send it as X-Console-Token."""
 import argparse
+import hmac
 import json
 import os
 import re
+import secrets
 import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+from agent.onboarding import netguard  # noqa: E402
 from agent.orchestrator import AgentError, Orchestrator  # noqa: E402
 from console import integration_views as views  # noqa: E402
 from console import site_routes  # noqa: E402
@@ -41,6 +47,9 @@ from agent.workflows import routes as workflow_routes  # noqa: E402
 
 
 LOCAL_ORIGIN = re.compile(r"^http://(localhost|127\.0\.0\.1)(:\d+)?$")  # the separate product UI runs on a local dev port; no other origin may call the API from a browser
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+TOKEN_HEADER = "X-Console-Token"
+MAX_REFUSED_BODY = 1024 * 1024  # how much of a refused request is read, so the client sees the answer and not a reset
 views.VIEWS.append(("/workflows", "Workflow Builder"))
 
 
@@ -90,10 +99,46 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", "0")
         self.end_headers()
 
+    def cookie_name(self):  # cookies are shared across ports, so the name carries this console's port
+        return f"torq_console_{self.server.server_address[1]}"
+
+    def token_matches(self, value):
+        token = getattr(self.server, "token", None)
+        return bool(token and value) and hmac.compare_digest(value.encode(), token.encode())
+
+    def refusal(self):
+        """(status, message) when this POST must not run, else None."""
+        token = getattr(self.server, "token", None)
+        origin = self.headers.get("Origin")
+        # The hosted demo has no token and is served from its own public origin, behind the product UI's proxy.
+        if origin is not None and not (token is None and netguard.hosted_demo()):
+            own = token is not None and urlparse(origin).netloc == self.headers.get("Host")
+            if not (own or LOCAL_ORIGIN.match(origin)):
+                return 403, "This origin may not change anything on the console."
+        if token is None or urlparse(self.path).path == connectors_page.WEBHOOK_PATH:  # the webhook checks its sender's signature
+            return None
+        cookies = dict(c.strip().partition("=")[::2] for c in (self.headers.get("Cookie") or "").split(";"))
+        if self.token_matches(self.headers.get(TOKEN_HEADER)) or self.token_matches(cookies.get(self.cookie_name())):
+            return None
+        return 401, "Not signed in. Open the sign-in link printed by the console when it started."
+
     def do_GET(self):
+        u = urlparse(self.path)
+        if self.token_matches(parse_qs(u.query).get("token", [""])[0]):  # the sign-in link: keep the token in a cookie, drop it from the address
+            rest = urlencode([(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True) if k != "token"])
+            path = "/" if u.path.startswith("/api/") else "/" + u.path.lstrip("/")  # /api/... is the way in through the product UI's proxy
+            return self.send(303, b"", "text/plain", {"Location": path + ("?" + rest if rest else ""),
+                                                      "Set-Cookie": f"{self.cookie_name()}={self.server.token}; Path=/; HttpOnly; SameSite=Strict"})
         self.route("GET")
 
     def do_POST(self):
+        refused = self.refusal()
+        if refused:
+            n = self.headers.get("Content-Length") or "0"
+            if n.isdigit():
+                self.rfile.read(min(int(n), MAX_REFUSED_BODY))
+            self.close_connection = True
+            return self.send(refused[0], json.dumps({"error": refused[1]}).encode(), headers={"Connection": "close"})
         self.route("POST")
 
     def route(self, method):
@@ -218,6 +263,8 @@ def make_server(port=8765, orch=None, host="127.0.0.1", allow_real_execute=False
     srv = ThreadingHTTPServer((host, port), Handler)
     srv.orch = orch or Orchestrator(allow_real_execute=allow_real_execute)
     srv.daemon_threads = True
+    exposed = allow_real_execute or host not in LOOPBACK_HOSTS or "real" in (srv.orch.cfg.mode("sap"), srv.orch.cfg.mode("maximo"))
+    srv.token = secrets.token_urlsafe(32) if exposed else None
     return srv
 
 
@@ -230,6 +277,10 @@ if __name__ == "__main__":
     s = make_server(a.port, None, a.host, a.allow_real_execute)
     c = s.orch.cfg
     print(f"console on http://{a.host}:{a.port}  SAP={c.mode('sap')} Maximo={c.mode('maximo')}", flush=True)
+    if s.token:
+        host = "127.0.0.1" if a.host == "0.0.0.0" else a.host
+        print(f"sign in (this run only): http://{host}:{a.port}/?token={s.token}", flush=True)
+        print(f"product UI:              http://localhost:3000/api/session?token={s.token}", flush=True)
     try:
         s.serve_forever()
     except KeyboardInterrupt:

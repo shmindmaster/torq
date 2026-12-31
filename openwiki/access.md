@@ -8,9 +8,9 @@ description: "What protects writes and what does not."
 
 [Wiki home](index.md)
 
-## No authentication
+## Sign-in
 
-The console has no login or session. `approver` in a POST body is self-asserted and defaults to `console-user`; names in `customer_profile.json` add a role to the record. It binds `127.0.0.1` by default. Anyone who can reach the console, or the product UI proxy in front of it, can call every route.
+The console has no user accounts. `approver` in a POST body is self-asserted and defaults to `console-user`; names in `customer_profile.json` add a role to the record. It binds `127.0.0.1` by default. With `--allow-real-execute`, a real SAP or Maximo, or a non-loopback `--host`, every `POST` needs a token made for that run (sign-in link or `X-Console-Token`); the signed webhook is excepted. Without those, anyone who can reach the console, or the product UI proxy in front of it, can call every route. A `POST` from another website's origin is refused (the hosted demo excepted). `GET` routes need no token. Tests: [`test_console_auth.py`](../tests/test_console_auth.py).
 
 ## Write gates
 
