@@ -558,16 +558,41 @@ class TestJobReviewFixes(unittest.TestCase):
     def test_earlier_failed_reversal_and_cut_off_run_stay_named_after_a_dry_run(self):
         posted = (("SAP_311", "SAP", "ok", "MaterialDocument 311", "5000000601", None), ("MX_INVUSE_CREATE", "MAXIMO", "ok", "INVUSE", "INVU-601", None))
         failed = _steps(*posted, ("FAILED", "AGENT", "failed", None, None, None), ("MX_INVUSE_CANCEL", "MAXIMO", "compensated", "INVUSE cancelled", "INVU-601", None),
-                        ("SAP_REVERSE_311", "SAP", "failed", None, None, {"detail": "SAP timeout"}))
-        for steps, finished, said, unsaid in ((failed, True, "5000000601 was not undone", "INVU-601"), (_steps(*posted), False, "5000000601 is still open", "not undone")):
+                        ("SAP_REVERSE_311", "SAP", "failed", None, None, {"action": "Reverse 311 document 5000000601 (312)", "detail": "SAP timeout"}))
+        half = failed[:4]  # cut off after the first reversal
+        for steps, finished, said, unsaid in ((failed, True, "this failed: Reverse 311 document 5000000601 (312)", "INVU-601"),
+                                             (half, False, "5000000601 is still open", "INVU-601"), (_steps(*posted), False, "5000000601 is still open", "this failed")):
             p = _transfer_proposal(status="failed", scope="intra_plant", decisions=[APPROVE_MB],
                                    execution={"status": "failed", "dry_run": False, "attempt": 1, "steps": steps, "reconcile": None})
             audit = _exec_audit(p["id"], "Marcus Bell", steps, "failed", APPROVE_MB, finished=finished)
             dry, dry_audit = self._rerun(p, audit, _steps(("PRECHECK", "AGENT", "ok", None, None, None)), "dry_run", True, status="rejected")
-            j, _ = self.build(dry, dry_audit)
+            j, by = self.build(dry, dry_audit)
             self.assertEqual(j["turn"]["owner_type"], "planner")
             self.assertIn(said, j["turn"]["line"])
             self.assertNotIn(unsaid, j["turn"]["line"])
+            self.assertIn("earlier live run", by["SAP_311"]["detail"])
+
+    def test_failed_merge_reversal_names_the_exact_reversal(self):
+        adjust = [("MX_ADJUST", "MAXIMO", "ok", None, None, {"action": f"Adjust line {n}"}) for n in (1, 2)]
+        back = [("MX_ADJUST_BACK", "MAXIMO", "failed" if n == 1 else "compensated", None, None, {"action": f"Reversal {n}"}) for n in range(4)]
+        steps = _steps(*adjust, ("FAILED", "AGENT", "failed", None, None, None), *back)
+        p = {**_transfer_proposal(status="failed", decisions=[APPROVE_MB]), "type": "duplicate_item"}
+        p["execution"] = {"status": "failed", "dry_run": False, "attempt": 1, "steps": steps, "reconcile": None}
+        audit = _exec_audit(p["id"], "Marcus Bell", steps, "failed", APPROVE_MB)
+        dry, dry_audit = self._rerun(p, audit, _steps(("PRECHECK", "AGENT", "ok", None, None, None)), "dry_run", True, status="rejected")
+        for q, rows in ((p, audit), (dry, dry_audit)):
+            j, _ = self.build(q, rows)
+            self.assertIn("this failed: Reversal 1", j["turn"]["line"])
+            self.assertEqual(j["turn"]["line"].count("this failed"), 1)
+
+    def test_retry_that_is_finishing_or_undoing_is_the_agents_turn(self):
+        p = _transfer_proposal(status="compensated", decisions=[APPROVE_MB])
+        done = [(code, system, "ok", None, None, None) for code, _t, system in job._plan_steps(p, None)]
+        for steps, said in ((_steps(*done), "finishing the run"), (_steps(*done, ("FAILED", "AGENT", "failed", None, None, None)), "undoing what was posted")):
+            p["execution"] = {"status": "running", "dry_run": False, "attempt": 2, "steps": steps, "reconcile": None}
+            j, _ = self.build(p, _exec_audit(p["id"], "Marcus Bell", steps, "running", APPROVE_MB, finished=False))
+            self.assertEqual(j["turn"]["owner_type"], "torq_agent")
+            self.assertIn(said, j["turn"]["line"])
 
     def test_failed_check_names_only_what_was_compared(self):
         for kind, said in (("rebook", "SAP balances do not match"), ("requisition", "SAP returned no requisition number")):

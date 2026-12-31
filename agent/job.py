@@ -279,6 +279,13 @@ def _turn(line, owner_type=None, person=None, role=None, step_id=None, recorded_
     }
 
 
+def _open_note(c):
+    """What one recorded reversal left open, in the executor's own words, or None when it worked."""
+    name = c.get("action") or _doc_label(c.get("doc")) or STEP_TITLES.get(c.get("step"), str(c.get("step")))
+    result = outcome(c.get("status"), c.get("doc"))
+    return f"this failed: {name}" if result == "unwind_failed" else name if result == "left_open" else None
+
+
 def _earlier_open_items(prop_events, has_current_run):
     """What earlier live runs left open in SAP or Maximo, read from their audit rows.
 
@@ -296,22 +303,19 @@ def _earlier_open_items(prop_events, has_current_run):
         if run[0].get("dry_run") is not False:
             continue
         rows = [r for r in run if r.get("event") == "step"]
-        failed_at = next((i for i, r in enumerate(rows) if r.get("step") == "FAILED"), None)
-        posted = [r for r in rows[:failed_at] if r.get("status") == "ok" and r.get("system") in ("SAP", "MAXIMO")]
-        if failed_at is None:
-            if not any(r.get("event") == "execution_finished" for r in run):  # the run was cut off, so nothing was undone
-                items += [f"{_doc_label(r.get('doc'))} is still open" for r in posted if _doc_label(r.get("doc"))]
+        failed_at = next((i for i, r in enumerate(rows) if r.get("step") == "FAILED"), len(rows))
+        posted = [r for r in rows[:failed_at] if r.get("status") == "ok" and (r.get("step") in UNDO or r.get("step") in ("MX_REUSE", "SAP_PR_CREATE"))]
+        reversals = rows[failed_at + 1:]
+        items += [note for note in map(_open_note, reversals) if note]
+        if any(r.get("event") == "execution_finished" for r in run):
             continue
-        for c in rows[failed_at + 1:]:
-            result = outcome(c.get("status"), c.get("doc"))
-            fwd = next((r for r in reversed(posted) if c.get("step") in UNDO.get(r.get("step"), ())), None)
-            if fwd:
-                posted.remove(fwd)
-            name = _doc_label((fwd or c).get("doc")) or c.get("action") or str(c.get("step"))
-            if result == "unwind_failed":
-                items.append(f"{name} was not undone")
-            elif result == "left_open":
-                items.append(c.get("action") or f"{name} left open")
+        for r in reversed(posted):  # the run was cut off: whatever has no recorded reversal is still open
+            code = "MX_INVUSE_CREATE" if r.get("step") == "MX_REUSE" else r.get("step")
+            hits = [c for c in reversals if c.get("step") in UNDO.get(code, ())][:2 if code == "MX_ADJUST" else 1]
+            # One reversed transfer covers both the create and the complete step.
+            reversals = [c for c in reversals if not any(c is h for h in hits) or c.get("step") == "MX_REVERSE_TRANSFER"]
+            if len(hits) < (2 if code == "MX_ADJUST" else 1):
+                items.append(f"{_doc_label(r.get('doc')) or r.get('action') or code} is still open")
     return list(dict.fromkeys(items))
 
 
@@ -323,6 +327,7 @@ def _build_turn(p, steps, profile, ctx):
     left = list(ctx["earlier_open"])
     if turn["step_id"] and any(s["id"] == turn["step_id"] and s["state"] == "now" for s in steps):
         left += ctx["open_items"]  # approved again: the recorded run is an earlier one too
+    left = [item for item in left if item not in turn["line"]]
     if left:
         turn["line"] += f" Still to clean up from an earlier live run: {'; '.join(dict.fromkeys(left))}. Torq does not record that cleanup."
     return turn
@@ -387,6 +392,11 @@ def _current_turn(p, steps, profile, ctx):
         else:
             line = f"Torq agent's turn: approved and ready to run {now_step['title']}{dry_note}."
         return _turn(line, otype, aname, atitle, sid)
+
+    if ex.get("status") == "running":  # every planned step is recorded, but the run has not finished
+        if any(s.get("step") == "FAILED" for s in ex.get("steps") or []):
+            return _turn("Torq agent's turn: a step failed; undoing what was posted.", AGENT)
+        return _turn("Torq agent's turn: finishing the dry run (nothing posted)." if ex.get("dry_run") else "Torq agent's turn: finishing the run.", AGENT)
 
     if ctx["reconcile_failed"]:
         mismatch = _mismatch_line(p.get("type"))
@@ -707,12 +717,16 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
     )
     dry_running = ex_dry and ex_status == "running"
     now_assigned_in_exec = False
-    open_items = []  # live documents a compensation left open or failed to undo: named in the turn line
+    # Live documents a compensation left open or failed to undo, named in the turn line. First any reversal that matches no
+    # recorded step: a posting can succeed without its step being saved.
+    open_items = [note for note in map(_open_note, comp_pool) if note]
+    earlier_open = _earlier_open_items(prop_events, ex_status != "none")
+    rejected_detail = "Not run in the latest attempt. An earlier live run left something open." if earlier_open else "Not run: proposal was rejected."
 
     for idx, ((code, title, sys_name), rec) in enumerate(matched_fwd):
         phase = "reconcile" if code == "RECONCILE" else ("sap" if sys_name == "SAP" else "maximo" if sys_name == "MAXIMO" else "execute")
         if rejected_before_live:
-            add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Not run: proposal was rejected.")
+            add(code, phase, title, AGENT, "waiting", system=sys_name, detail=rejected_detail)
             continue
 
         if ex_dry:
@@ -763,7 +777,7 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
                 if "unwind_failed" in outcomes:
                     bad_c = comps[outcomes.index("unwind_failed")]
                     det = bad_c.get("detail") or f"Compensation failed for {orig_doc or title}; manual cleanup needed."
-                    open_items.append(f"{orig_doc or title} was not undone")
+                    open_items += [note for note in map(_open_note, comps) if note]
                     add(code, phase, title, AGENT, "failed", ts=cts or sts, person=cper or sper, role=crole or srole,
                         system=sys_name, doc=rec.get("doc"), detail=det)
                 elif "left_open" in outcomes:
@@ -804,7 +818,7 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
         elif failed_rec is not None or status in ("failed", "compensated"):
             add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Not run: execution stopped after an earlier failure.")
         elif status == "rejected":
-            add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Not run: proposal was rejected.")
+            add(code, phase, title, AGENT, "waiting", system=sys_name, detail=rejected_detail)
         else:
             add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Waiting for earlier steps.")
 
@@ -848,7 +862,7 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
         "comp_failed": comp_failed,
         "compensated": compensated,
         "open_items": list(dict.fromkeys(open_items)),
-        "earlier_open": _earlier_open_items(prop_events, ex_status != "none"),
+        "earlier_open": earlier_open,
     }
     return _finish(pid, status, _build_turn(p, steps, profile, ctx), steps)
 
