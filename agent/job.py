@@ -1,17 +1,25 @@
 """Job view for one proposal: every real step with its owner type, state, and recorded audit time and person.
 
 Pure, read-only function over already-recorded data (proposal dict, audit rows, optional policy and profile).
-Never writes to SAP, Maximo, or disk, never bypasses approval, and never invents a technician action."""
+Never writes to SAP, Maximo, or disk, never bypasses approval, and never invents a technician action.
+
+A step is "done" or "undone" only when the record proves that exact thing. Anything Torq does not record (the storeroom
+pick when no storeroom lead ran the transfer, purchasing, the technician's issue and fit) is shown as waiting and not
+recorded in Torq."""
+
+from .compensation import UNDO, outcome
 
 AGENT = "torq_agent"
 PLANNER = "planner"
 STOREROOM = "storeroom"
+PURCHASING = "purchasing"
 TECHNICIAN = "technician"
 
 OWNER_LABELS = {
     AGENT: "Torq agent",
     PLANNER: "Planner",
     STOREROOM: "Storeroom",
+    PURCHASING: "Purchasing",
     TECHNICIAN: "Technician",
 }
 
@@ -21,9 +29,12 @@ STATE_LABELS = {
     "waiting": "Waiting",
     "failed": "Failed",
     "undone": "Undone",
+    "left_open": "Left open",
 }
 
 TECH_WAITING_DETAIL = "Waiting on technician, not recorded in Torq."
+STOREROOM_WAITING_DETAIL = "Waiting on storeroom, pick not recorded in Torq."
+PURCHASING_WAITING_DETAIL = "Waiting on purchasing, purchase order and goods receipt not recorded in Torq."
 
 STEP_TITLES = {
     "PRECHECK": "Pre-check live balances",
@@ -44,21 +55,10 @@ STEP_TITLES = {
     "RECONCILE": "Reconcile SAP and Maximo balances",
 }
 
-# Forward execution step code -> matching compensation step codes recorded by agent/executor.py.
-COMP_CODES = {
-    "SAP_PO_CREATE": ("SAP_PO_DELETE",),
-    "SAP_DELIVERY": ("SAP_DELIVERY_NOTE",),
-    "SAP_GI_641": ("SAP_REVERSE_641",),
-    "SAP_GR_101": ("SAP_REVERSE_101",),
-    "SAP_647": ("SAP_REVERSE_647",),
-    "SAP_311": ("SAP_REVERSE_311",),
-    "SAP_561": ("SAP_REVERSE_561",),
-    "SAP_562": ("SAP_REVERSE_562",),
-    "SAP_309": ("SAP_REVERSE_309",),
-    "MX_INVUSE_CREATE": ("MX_INVUSE_CANCEL", "MX_REVERSE_TRANSFER"),
-    "MX_INVUSE_COMPLETE": ("MX_REVERSE_TRANSFER",),
-    "MX_ADJUST": ("MX_ADJUST_BACK",),
-    "MX_ITEM_PENDOBS": ("MX_ITEM_ACTIVE",),
+# The reconcile step checks different things per proposal type (agent/executor.py); the title says which.
+RECONCILE_TITLES = {
+    "requisition": "Check SAP returned a requisition number",
+    "rebook": "Reconcile SAP balances",
 }
 
 DRY_RUN_MAP = {
@@ -95,44 +95,36 @@ PROPOSE_TITLES = {
 }
 
 PHYSICAL_TYPES = ("transfer", "requisition", "rebook")
+# After these outcomes no part is coming, so there is no purchasing or technician step.
+NO_PART_STATUSES = ("rejected", "failed", "compensated")
 
 
 def _person_by_name(profile, name):
-    if not profile or not name:
-        return None
-    if hasattr(profile, "who"):
-        return profile.who(name)
-    low = str(name).strip().lower()
-    for p in (profile.get("people") or []):
-        if p.get("name", "").lower() == low or p.get("id", "").lower() == low:
-            return p
-    return None
+    return profile.who(name) if profile and name else None
 
 
 def _person_by_role(profile, role, site=None):
-    if not profile or not role:
-        return None
-    if hasattr(profile, "person"):
-        return profile.person(role, site)
-    hits = [p for p in (profile.get("people") or []) if p.get("role") == role]
-    return next((p for p in hits if site and p.get("site") == site), hits[0] if hits else None)
+    return profile.person(role, site) if profile and role else None
 
 
 def _plant_name(profile, plant):
     if not plant:
         return ""
-    if profile and hasattr(profile, "plant_name"):
-        return profile.plant_name(plant)
-    if isinstance(profile, dict):
-        return ((profile.get("plants") or {}).get(str(plant)) or {}).get("name", str(plant))
-    return str(plant)
+    return profile.plant_name(plant) if profile else str(plant)
+
+
+def _is_policy(actor):
+    return str(actor or "").startswith("policy:")
 
 
 def _owner_for_role(role_id, actor=None, role_title=None):
-    if actor and str(actor).startswith("policy:"):
+    if _is_policy(actor):
         return AGENT
     if role_id == "storeroom_lead" or (role_title and "storeroom" in str(role_title).lower()):
         return STOREROOM
+    title_l = str(role_title or "").lower()
+    if role_id == "buyer" or "buyer" in title_l or "purchasing" in title_l:
+        return PURCHASING
     return PLANNER
 
 
@@ -171,6 +163,10 @@ def _step_dict(n, step_id, phase, title, owner_type, state, *, ts=None, person=N
     }
 
 
+def _assignee(rec):
+    return {"name": rec["name"], "title": rec.get("title")} if rec and rec.get("name") else None
+
+
 def _plan_steps(p, policy):
     """Ordered real execution steps for an actionable proposal, matching agent/executor.py."""
     kind = p.get("type")
@@ -204,7 +200,8 @@ def _plan_steps(p, policy):
     out = []
     for c in codes:
         sys_name = "AGENT" if c in ("PRECHECK", "RECONCILE") else ("MAXIMO" if c.startswith("MX_") else "SAP")
-        out.append((c, STEP_TITLES.get(c, c), sys_name))
+        title = RECONCILE_TITLES.get(kind, STEP_TITLES[c]) if c == "RECONCILE" else STEP_TITLES.get(c, c)
+        out.append((c, title, sys_name))
     return out
 
 
@@ -215,17 +212,31 @@ def _doc_label(doc):
     return " ".join(b for b in bits if b)
 
 
-def _reconcile_summary(rec):
+def _mismatch_summary(rec):
+    """The failed reconcile checks, or "" when none are recorded."""
     if not isinstance(rec, dict):
         return ""
-    checks = rec.get("checks") or []
-    bad = [c for c in checks if isinstance(c, dict) and not c.get("ok")]
-    if bad:
-        parts = [f"{c.get('name') or 'check'}: expected {c.get('expected')}, actual {c.get('actual')}" for c in bad[:3]]
-        return "; ".join(parts)
-    if rec.get("ok") is True:
-        return "Both systems match after posting."
-    return ""
+    bad = [c for c in rec.get("checks") or [] if isinstance(c, dict) and not c.get("ok")]
+    return "; ".join(f"{c.get('name') or 'check'}: expected {c.get('expected')}, actual {c.get('actual')}" for c in bad[:3])
+
+
+def _pr_number(ex_steps):
+    rec = next((s for s in ex_steps if s.get("step") == "SAP_PR_CREATE" and s.get("status") == "ok"), None)
+    return str(((rec or {}).get("doc") or {}).get("number") or "") or None
+
+
+def _reconcile_done_detail(kind, rec, reconcile, ex_steps):
+    """State only the check the executor really made for this proposal type (agent/executor.py)."""
+    if kind == "requisition":
+        num = _pr_number(ex_steps)
+        return (f"Only check made: SAP returned purchase requisition {num}." if num else "Only check made: SAP returned a requisition number.") \
+            + " No stock has moved and Maximo was not compared."
+    if kind == "rebook":
+        return "Only SAP balances were compared (both storage locations); Maximo was not compared."
+    if rec.get("detail"):
+        return rec["detail"]
+    names = [str(c.get("name")) for c in (reconcile or {}).get("checks") or [] if isinstance(c, dict) and c.get("ok") and c.get("name")]
+    return ("Checked: " + "; ".join(names) + ".") if names else ""
 
 
 def _detect_detail(p):
@@ -256,146 +267,111 @@ def _match_audit_step(step_rec, audit_step_by_n, audit_step_by_code):
     return None
 
 
-def _build_turn(p, steps, profile, approver_assigned, decision_person, decision_role, reconcile_failed, comp_failed, compensated):
-    status = p.get("status")
-    actionable = p.get("actionable") is not False
+def _turn(line, owner_type=None, person=None, role=None, step_id=None, recorded_in_torq=True):
+    return {
+        "line": line,
+        "owner_type": owner_type,
+        "owner_label": OWNER_LABELS[owner_type] if owner_type else None,
+        "person": person,
+        "role": role,
+        "step_id": step_id,
+        "recorded_in_torq": recorded_in_torq,
+    }
 
-    if not actionable:
-        return {
-            "line": "No action required in Torq: informational proposal (no write proposed).",
-            "owner_type": None,
-            "owner_label": None,
-            "person": None,
-            "role": None,
-            "step_id": None,
-            "recorded_in_torq": True,
-        }
+
+def _build_turn(p, steps, profile, ctx):
+    """One line saying whose turn it is now. ctx holds what build() found in the record."""
+    status = p.get("status")
+    ex = p.get("execution") or {}
+    if p.get("actionable") is False:
+        return _turn("No action required in Torq: informational proposal (no write proposed).")
+
+    planner = ctx["approver_assigned"] or {}
+    open_items = ctx["open_items"]
+    cleanup = f" Manual cleanup needed: {'; '.join(open_items)}." if open_items else ""
+
+    def planner_turn(line, step_id):
+        return _turn(line, PLANNER, planner.get("name"), planner.get("title"), step_id)
 
     if status == "rejected":
-        who = decision_person or ((p.get("decisions") or [{}])[-1].get("who"))
-        role = decision_role or ((p.get("decisions") or [{}])[-1].get("role"))
-        who_txt = f" by {who}" + (f" ({role})" if role else "") if who else ""
-        return {
-            "line": f"No one's turn: rejected{who_txt} and closed.",
-            "owner_type": None,
-            "owner_label": None,
-            "person": who,
-            "role": role,
-            "step_id": "approval",
-            "recorded_in_torq": True,
-        }
+        who, role = ctx["decision_person"], ctx["decision_role"]
+        who_txt = (f" by {who}" + (f" ({role})" if role else "")) if who else ""
+        if open_items or ctx["comp_failed"]:
+            if not open_items:
+                cleanup = " Manual cleanup needed: a compensation failed in SAP or Maximo."
+            return planner_turn(f"Planner's turn: rejected{who_txt}, but a live posting is still open.{cleanup}",
+                                next((s["id"] for s in steps if s["state"] in ("left_open", "failed") and s["id"] != "approval"), "approval"))
+        return _turn(f"No one's turn: rejected{who_txt} and closed.", None, who, role, "approval")
 
     now_step = next((s for s in steps if s["state"] == "now"), None)
     if now_step:
-        sid = now_step["id"]
-        otype = now_step["owner_type"]
-        olabel = now_step["owner_label"]
+        sid, otype, olabel = now_step["id"], now_step["owner_type"], now_step["owner_label"]
         ass = now_step.get("assigned_to") or {}
         aname, atitle = ass.get("name"), ass.get("title")
-        who_part = f"{aname}" + (f" ({atitle})" if atitle else "") if aname else ""
+        who_part = (f"{aname}" + (f" ({atitle})" if atitle else "")) if aname else ""
+        dry_note = " (dry run passed, nothing posted)" if status == "dry_run_done" else ""
         if sid == "approval":
-            if otype == AGENT:
-                line = f"Torq agent's turn: eligible for policy auto-approval" + (f", or {who_part} can approve." if who_part else ".")
+            if ctx["auto_eligible"]:
+                line = (f"{olabel}'s turn: eligible for policy auto-approval, which runs only when someone starts it"
+                        + (f"; {who_part} can also approve or reject." if who_part else "; a named person can also approve or reject."))
             else:
                 line = f"{olabel}'s turn: {who_part + ' ' if who_part else ''}to approve or reject."
         elif sid == "storeroom_release":
             plant = _plant_name(profile, (p.get("from") or {}).get("plant"))
             place = f" from {plant}" if plant else ""
-            dry_note = " (dry run passed, nothing posted)" if status == "dry_run_done" else ""
             line = f"Storeroom's turn: {who_part + ' ' if who_part else ''}to confirm pick and release{place}{dry_note}."
-        elif (p.get("execution") or {}).get("status") == "running":
-            line = f"Torq agent's turn: running {now_step['title']}."
+        elif ex.get("status") == "running":
+            line = (f"Torq agent's turn: dry run running {now_step['title']} (nothing posted)." if ex.get("dry_run")
+                    else f"Torq agent's turn: running {now_step['title']}.")
         else:
-            dry_note = " (dry run passed, nothing posted)" if status == "dry_run_done" else ""
             line = f"Torq agent's turn: approved and ready to run {now_step['title']}{dry_note}."
-        return {
-            "line": line,
-            "owner_type": otype,
-            "owner_label": olabel,
-            "person": aname,
-            "role": atitle,
-            "step_id": sid,
-            "recorded_in_torq": True,
-        }
+        return _turn(line, otype, aname, atitle, sid)
 
-    if reconcile_failed:
-        if comp_failed or not compensated:
-            line = "Planner's turn: SAP and Maximo reconcile mismatch; manual balance check required."
+    if ctx["reconcile_failed"]:
+        if ctx["comp_failed"] or not ctx["compensated"]:
+            line = "Planner's turn: SAP and Maximo reconcile mismatch; manual balance check required." + (cleanup if open_items else "")
+        elif open_items:
+            line = f"Planner's turn: SAP and Maximo reconcile mismatch; other posted legs were undone.{cleanup}"
         else:
             line = "Planner's turn: SAP and Maximo reconcile mismatch; posted legs were undone. Review balances before retrying."
-        return {
-            "line": line,
-            "owner_type": PLANNER,
-            "owner_label": OWNER_LABELS[PLANNER],
-            "person": approver_assigned.get("name") if approver_assigned else None,
-            "role": approver_assigned.get("title") if approver_assigned else None,
-            "step_id": "RECONCILE",
-            "recorded_in_torq": True,
-        }
+        return planner_turn(line, "RECONCILE")
 
+    failed_step = next((s for s in steps if s["state"] == "failed"), None)
+    what = failed_step["title"] if failed_step else "Execution"
     if status == "compensated":
-        failed_step = next((s for s in steps if s["state"] == "failed"), None)
-        what = failed_step["title"] if failed_step else "Execution"
-        return {
-            "line": f"Planner's turn: {what} failed and posted legs were undone; review before retrying.",
-            "owner_type": PLANNER,
-            "owner_label": OWNER_LABELS[PLANNER],
-            "person": approver_assigned.get("name") if approver_assigned else None,
-            "role": approver_assigned.get("title") if approver_assigned else None,
-            "step_id": failed_step["id"] if failed_step else None,
-            "recorded_in_torq": True,
-        }
+        if open_items:
+            line = f"Planner's turn: {what} failed; other posted legs were undone.{cleanup}"
+        else:
+            line = f"Planner's turn: {what} failed and posted legs were undone; review before retrying."
+        return planner_turn(line, failed_step["id"] if failed_step else None)
 
-    if status == "failed" or (p.get("execution") or {}).get("status") == "failed":
-        failed_step = next((s for s in steps if s["state"] == "failed"), None)
-        if comp_failed:
-            line = "Planner's turn: compensation failed; manual cleanup required in SAP and Maximo."
-        elif (p.get("execution") or {}).get("dry_run"):
+    if status == "failed" or ex.get("status") == "failed":
+        if ctx["comp_failed"]:
+            line = "Planner's turn: compensation failed; manual cleanup required in SAP and Maximo." + (cleanup if open_items else "")
+        elif ex.get("dry_run"):
             line = "Planner's turn: dry run failed (nothing posted); review before executing."
         else:
-            what = failed_step["title"] if failed_step else "Execution"
             line = f"Planner's turn: {what} failed before completion; review and re-scan."
-        return {
-            "line": line,
-            "owner_type": PLANNER,
-            "owner_label": OWNER_LABELS[PLANNER],
-            "person": approver_assigned.get("name") if approver_assigned else None,
-            "role": approver_assigned.get("title") if approver_assigned else None,
-            "step_id": failed_step["id"] if failed_step else None,
-            "recorded_in_torq": True,
-        }
+        return planner_turn(line, failed_step["id"] if failed_step else None)
 
     if status == "executed":
-        tech_step = next((s for s in steps if s["id"] == "physical_issue"), None)
-        if tech_step:
-            return {
-                "line": TECH_WAITING_DETAIL,
-                "owner_type": TECHNICIAN,
-                "owner_label": OWNER_LABELS[TECHNICIAN],
-                "person": None,
-                "role": None,
-                "step_id": "physical_issue",
-                "recorded_in_torq": False,
-            }
-        return {
-            "line": "Complete: all steps done and recorded in Torq.",
-            "owner_type": None,
-            "owner_label": None,
-            "person": None,
-            "role": None,
-            "step_id": None,
-            "recorded_in_torq": True,
-        }
+        by_id = {s["id"]: s for s in steps}
+        sr = by_id.get("storeroom_release")
+        if sr and sr["state"] != "done":
+            ass = sr.get("assigned_to") or {}
+            return _turn(STOREROOM_WAITING_DETAIL, STOREROOM, ass.get("name"), ass.get("title"), "storeroom_release", False)
+        buy = by_id.get("purchasing")
+        if buy:
+            ass = buy.get("assigned_to") or {}
+            num = _pr_number((p.get("execution") or {}).get("steps") or [])
+            line = (f"Waiting on purchasing: purchase requisition {num} created in SAP; purchase order and goods receipt not recorded in Torq."
+                    if num else "Waiting on purchasing: purchase order and goods receipt not recorded in Torq.")
+            return _turn(line, PURCHASING, ass.get("name"), ass.get("title"), "purchasing", False)
+        if "physical_issue" in by_id:
+            return _turn(TECH_WAITING_DETAIL, TECHNICIAN, step_id="physical_issue", recorded_in_torq=False)
+        return _turn("Complete: all steps done and recorded in Torq.")
 
-    return {
-        "line": f"Status: {status or 'unknown'}.",
-        "owner_type": None,
-        "owner_label": None,
-        "person": None,
-        "role": None,
-        "step_id": None,
-        "recorded_in_torq": True,
-    }
+    return _turn(f"Status: {status or 'unknown'}.")
 
 
 def build(proposal, audit_rows=(), policy=None, profile=None):
@@ -421,13 +397,27 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
 
     created_idx = max((i for i, r in enumerate(active_rows) if r.get("event") == "proposal_created" and (not pid or r.get("proposal") == pid)), default=None)
     created_ev = active_rows[created_idx] if created_idx is not None else None
+    parent = p.get("parent") or (created_ev or {}).get("parent")
+    from_exec = bool(parent or kind == "rebook")
     scan_ev = None
-    if created_ev is not None:
+    if created_ev is not None and not from_exec:
+        # The scan that created the proposal logs proposal_created between its scan_started and scan_completed. The audit
+        # run id covers the whole process, so stop at the next scan_started rather than pick a later, unrelated scan.
         run_id = created_ev.get("run")
-        # Prefer the scan_completed immediately following this proposal_created in the same run, or scan_started right before it.
-        scan_ev = next((r for r in active_rows[created_idx:] if r.get("event") == "scan_completed" and (not run_id or r.get("run") == run_id)), None)
+        same_run = lambda r: not run_id or r.get("run") == run_id  # noqa: E731
+        for r in active_rows[created_idx + 1:]:
+            if r.get("event") == "scan_started" and same_run(r):
+                break
+            if r.get("event") == "scan_completed" and same_run(r):
+                scan_ev = r
+                break
         if scan_ev is None:
-            scan_ev = next((r for r in reversed(active_rows[:created_idx + 1]) if r.get("event") == "scan_started" and (not run_id or r.get("run") == run_id)), None)
+            for r in reversed(active_rows[:created_idx]):
+                if r.get("event") == "scan_completed" and same_run(r):
+                    break
+                if r.get("event") == "scan_started" and same_run(r):
+                    scan_ev = r
+                    break
     if scan_ev is None:
         scan_ev = created_ev
 
@@ -451,13 +441,18 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
     def add(step_id, phase, title, owner_type, state, **kw):
         steps.append(_step_dict(len(steps) + 1, step_id, phase, title, owner_type, state, **kw))
 
-    # 1-4: Scan, detect, propose, govern (always Torq agent; done because the proposal exists).
+    # 1-4: Scan (or the execution that created it), detect, propose, govern. Torq agent; done because the proposal exists.
     scan_ts, scan_person, scan_role = _audit_info(scan_ev, profile)
     cr_ts, cr_person, cr_role = _audit_info(created_ev, profile)
     as_of = p.get("as_of")
-    add("scan", "analyze", "Scan SAP and Maximo", AGENT, "done",
-        ts=scan_ts, person=scan_person, role=scan_role, system="AGENT",
-        detail=f"Read SAP and Maximo stock, reservations and work orders{f' (as of {as_of})' if as_of else ''}.")
+    if from_exec:
+        add("scan", "analyze", "Created by transfer execution", AGENT, "done",
+            ts=cr_ts, person=cr_person, role=cr_role, system="AGENT",
+            detail=f"Created when {parent} was executed, not by a scan." if parent else "Created by transfer execution, not by a scan.")
+    else:
+        add("scan", "analyze", "Scan SAP and Maximo", AGENT, "done",
+            ts=scan_ts, person=scan_person, role=scan_role, system="AGENT",
+            detail=f"Read SAP and Maximo stock, reservations and work orders{f' (as of {as_of})' if as_of else ''}.")
     add("detect", "analyze", DETECT_TITLES.get(kind, "Detect parts gap"), AGENT, "done",
         ts=cr_ts, person=cr_person, role=cr_role, system="AGENT", detail=_detect_detail(p))
     add("propose", "analyze", PROPOSE_TITLES.get(kind, "Propose action"), AGENT, "done",
@@ -471,77 +466,97 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
         add("audit", "audit", "Audit record", AGENT, "done",
             ts=a_ts, person=a_person, role=a_role, system="AGENT",
             detail=f"{len(prop_events)} audit event(s) recorded." if prop_events else "No audit events recorded for this proposal.")
-        turn = _build_turn(p, steps, profile, None, None, None, False, False, False)
-        return _finish(pid, status, turn, steps)
+        return _finish(pid, status, _build_turn(p, steps, profile, {}), steps)
 
-    # 5: Human approval (or policy auto-approval).
+    # 5: Approval by a named person, or by the policy rule (shown as such, never as a human approval).
     ap = p.get("approval") or {}
     approver = ap.get("approver") or {}
-    approver_assigned = {"name": approver["name"], "title": approver.get("title")} if approver.get("name") else None
+    approver_assigned = _assignee(approver)
     decisions = p.get("decisions") or []
     last_dec = decisions[-1] if decisions else None
+    # The audit row is preferred when it matches the latest recorded decision; otherwise the stored decision fills in.
+    if decision_ev and last_dec:
+        if (decision_ev.get("decision") != last_dec.get("decision")
+                or (last_dec.get("who") and decision_ev.get("actor") and decision_ev.get("actor") != last_dec.get("who"))):
+            decision_ev = None
     dec_ts, dec_person, dec_role = _audit_info(decision_ev, profile)
+    if last_dec:
+        dec_ts = dec_ts or last_dec.get("ts")
+        dec_person = dec_person or last_dec.get("who")
+        if not dec_role:
+            rec = _person_by_name(profile, dec_person)
+            dec_role = last_dec.get("role") or (rec.get("title") if rec else None)
+    dec_reason = (decision_ev.get("reason") if decision_ev else None) or (last_dec.get("reason") if last_dec else "")
+    auto_eligible = status == "auto_approvable" and bool(ap.get("auto_approvable"))
+
+    def decided_owner():
+        rec_p = _person_by_name(profile, dec_person)
+        return _owner_for_role(rec_p.get("role") if rec_p else approver.get("role"), dec_person, dec_role)
 
     if status == "rejected":
-        dec_actor = dec_person or (last_dec.get("who") if last_dec else None)
-        rec_p = _person_by_name(profile, dec_actor)
-        dec_owner = _owner_for_role(rec_p.get("role") if rec_p else approver.get("role"), dec_actor, dec_role or (last_dec.get("role") if last_dec else None))
-        reason = (decision_ev.get("reason") if decision_ev else None) or (last_dec.get("reason") if last_dec else "")
-        add("approval", "approve", "Human approval", dec_owner, "failed",
-            ts=dec_ts, person=dec_person, role=dec_role, assigned_to=approver_assigned,
-            detail=f"Rejected: {reason}" if reason else "Rejected.")
+        add("approval", "approve", "Policy approval" if _is_policy(dec_person) else "Human approval", decided_owner(), "failed",
+            ts=dec_ts, person=dec_person, role=dec_role, detail=f"Rejected: {dec_reason}" if dec_reason else "Rejected.")
     elif status in ("proposed", "auto_approvable") and not (last_dec and last_dec.get("decision") == "approve"):
-        if status == "auto_approvable" and ap.get("auto_approvable"):
-            ap_owner = AGENT
-            ap_detail = "Eligible for policy auto-approval, or a named person may approve."
+        ap_owner = _owner_for_role(approver.get("role"), role_title=approver.get("title"))
+        named = (f"{approver['name']}" + (f" ({approver['title']})" if approver.get("title") else "")) if approver.get("name") else "a named person"
+        if auto_eligible:
+            title = "Approval: policy rule or named person"
+            ap_detail = f"Eligible for policy auto-approval; nothing runs until someone starts auto-approve. {named[0].upper() + named[1:]} can also approve or reject."
         else:
-            ap_owner = _owner_for_role(approver.get("role"), role_title=approver.get("title"))
-            ap_detail = (f"Awaiting {approver['name']}" + (f" ({approver['title']})" if approver.get("title") else "")
-                         + (f": {ap['reasons'][0]}" if ap.get("reasons") else ".")) if approver.get("name") else "Awaiting named-person approval."
-        add("approval", "approve", "Human approval", ap_owner, "now",
-            assigned_to=approver_assigned, detail=ap_detail)
+            title = "Human approval"
+            ap_detail = (f"Awaiting {named}" + (f": {ap['reasons'][0]}" if ap.get("reasons") else ".")) if approver.get("name") else "Awaiting named-person approval."
+        add("approval", "approve", title, ap_owner, "now", assigned_to=approver_assigned, detail=ap_detail)
+    elif _is_policy(dec_person):
+        add("approval", "approve", "Policy approval", AGENT, "done", ts=dec_ts, person=dec_person, role=dec_role,
+            detail=f"Approved by the policy auto-approve rule, not by a person: {dec_reason}" if dec_reason else "Approved by the policy auto-approve rule, not by a person.")
     else:
-        dec_actor = dec_person or (last_dec.get("who") if last_dec else None)
-        rec_p = _person_by_name(profile, dec_actor)
-        dec_owner = _owner_for_role(rec_p.get("role") if rec_p else approver.get("role"), dec_actor, dec_role or (last_dec.get("role") if last_dec else None))
-        reason = (decision_ev.get("reason") if decision_ev else None) or (last_dec.get("reason") if last_dec else "")
-        add("approval", "approve", "Human approval", dec_owner, "done",
-            ts=dec_ts, person=dec_person, role=dec_role, assigned_to=approver_assigned,
-            detail=f"Approved: {reason}" if reason else "Approved.")
+        add("approval", "approve", "Human approval", decided_owner(), "done", ts=dec_ts, person=dec_person, role=dec_role,
+            detail=f"Approved: {dec_reason}" if dec_reason else "Approved.")
 
-    # 6 (transfers only): Storeroom pick and release.
+    # 6 (transfers only): Storeroom pick and release. Done only when the storeroom lead started a live run that succeeded.
     has_storeroom_release = kind == "transfer"
     from_loc = p.get("from") or {}
-    sr_person = _person_by_role(profile, "storeroom_lead", from_loc.get("site"))
-    sr_assigned = {"name": sr_person["name"], "title": sr_person.get("title")} if sr_person else None
+    sr_assigned = _assignee(_person_by_role(profile, "storeroom_lead", from_loc.get("site")))
     ex_start_ts, ex_start_person, ex_start_role = _audit_info(exec_started_ev, profile)
+    starter = _person_by_name(profile, ex_start_person)
+    started_by_lead = bool(starter and starter.get("role") == "storeroom_lead" and exec_started_ev and exec_started_ev.get("dry_run") is not True)
+    live_run = bool(ex_steps or ex_status == "running") and not ex_dry
+    run_by = f" Live run started by {ex_start_person}" + (f" ({ex_start_role})" if ex_start_role else "") if ex_start_person else " Live run started"
     if has_storeroom_release:
+        sr = dict(assigned_to=sr_assigned)
         if status == "rejected":
-            add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
-                assigned_to=sr_assigned, detail="Not run: proposal was rejected.")
+            if live_run:
+                add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
+                    detail=f"{STOREROOM_WAITING_DETAIL} The live run did not succeed.", recorded_in_torq=False, **sr)
+            else:
+                add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting", detail="Not run: proposal was rejected.", **sr)
         elif status in ("proposed", "auto_approvable"):
             plant = _plant_name(profile, from_loc.get("plant"))
             add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
-                assigned_to=sr_assigned,
-                detail=f"Waiting for approval before pick and release{f' from {plant}' if plant else ''}.")
-        elif status in ("approved", "dry_run_done") and ex_status != "running" and not (ex_dry and ex_status == "failed"):
+                detail=f"Waiting for approval before pick and release{f' from {plant}' if plant else ''}.", **sr)
+        elif ex_status == "running" and ex_dry:
+            add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
+                detail="Dry run running (nothing posted). Pick and release follows a live run.", **sr)
+        elif ex_status == "running":
+            add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
+                detail=f"{run_by.strip()}; done only when it succeeds." if started_by_lead else f"{STOREROOM_WAITING_DETAIL}{run_by}.",
+                recorded_in_torq=started_by_lead, **sr)
+        elif status in ("approved", "dry_run_done") and not (ex_dry and ex_status == "failed"):
             note = "Dry run passed (nothing posted). Ready to confirm pick and release." if status == "dry_run_done" else "Approved: ready to confirm pick and release."
-            add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "now",
-                assigned_to=sr_assigned, detail=note)
+            add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "now", detail=note, **sr)
         elif ex_dry and ex_status == "failed":
             add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
-                assigned_to=sr_assigned, detail="Dry run failed before live pick and release.")
-        else:
-            # Live execution started or finished (executed, running, compensated, failed).
-            actor_rec = _person_by_name(profile, ex_start_person)
-            if actor_rec and actor_rec.get("role") == "storeroom_lead":
-                detail = f"Pick and release confirmed by {ex_start_person}."
-            elif ex_start_person:
-                detail = f"Execution triggered by {ex_start_person}; shipping pack generated on completion."
-            else:
-                detail = "Transfer execution started."
+                detail="Dry run failed before live pick and release.", **sr)
+        elif status == "executed" and live_run and started_by_lead:
             add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "done",
-                ts=ex_start_ts, person=ex_start_person, role=ex_start_role, assigned_to=sr_assigned, detail=detail)
+                ts=ex_start_ts, person=ex_start_person, role=ex_start_role,
+                detail=f"Pick and release confirmed by {ex_start_person}; the live run succeeded.")
+        elif status == "executed":
+            add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
+                detail=f"{STOREROOM_WAITING_DETAIL}{run_by}.", recorded_in_torq=False, **sr)
+        else:  # failed or compensated live run
+            add("storeroom_release", "execute", "Storeroom pick and release", STOREROOM, "waiting",
+                detail=f"{STOREROOM_WAITING_DETAIL} The live run did not succeed.", recorded_in_torq=False, **sr)
 
     # 7-9: Real execution steps (PRECHECK, SAP leg, Maximo leg, RECONCILE).
     plan = _plan_steps(p, policy)
@@ -553,6 +568,8 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
     comp_recorded = ex_steps[failed_idx + 1:] if failed_idx is not None else []
     comp_failed = any(s.get("status") == "failed" for s in comp_recorded)
     compensated = status == "compensated" or (bool(comp_recorded) and not comp_failed)
+    # A rejection after a live run keeps every recorded posting and reversal visible.
+    rejected_before_live = status == "rejected" and (ex_dry or not ex_steps)
 
     # Index dry-run recorded steps separately so a dry run never marks real postings done.
     dry_by_code = {s.get("step"): s for s in ex_steps} if ex_dry else {}
@@ -579,14 +596,14 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
     else:
         matched_fwd = [(item, None) for item in plan]
 
-    # Attach compensation steps back to the forward steps they reversed (in reverse order of posting).
+    # Attach compensation steps back to the forward steps they unwound (in reverse order of posting).
     comp_pool = list(comp_recorded)
     comp_by_fwd_idx = {}
     for idx in range(len(matched_fwd) - 1, -1, -1):
         (code, _title, _sys), rec = matched_fwd[idx]
         if not rec or rec.get("status") != "ok":
             continue
-        wanted = COMP_CODES.get(code, ())
+        wanted = UNDO.get(code, ())
         if not wanted:
             continue
         if code == "MX_ADJUST":
@@ -626,11 +643,13 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
         and ex_status != "running"
         and not (ex_dry and ex_status == "failed")
     )
+    dry_running = ex_dry and ex_status == "running"
     now_assigned_in_exec = False
+    open_items = []  # live documents a compensation left open or failed to undo: named in the turn line
 
     for idx, ((code, title, sys_name), rec) in enumerate(matched_fwd):
         phase = "reconcile" if code == "RECONCILE" else ("sap" if sys_name == "SAP" else "maximo" if sys_name == "MAXIMO" else "execute")
-        if status == "rejected":
+        if rejected_before_live:
             add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Not run: proposal was rejected.")
             continue
 
@@ -646,6 +665,9 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
                 dts, dper, drole = _audit_info(da, profile)
                 add(code, phase, title, AGENT, "failed", ts=dts, person=dper, role=drole, system=sys_name,
                     detail=dry_match.get("detail") or "Dry run check failed (nothing posted).")
+            elif dry_running and dry_match is None and not now_assigned_in_exec:
+                now_assigned_in_exec = True
+                add(code, phase, title, AGENT, "now", system=sys_name, detail="Dry run running now (nothing posted).")
             elif non_transfer_ready_now and not now_assigned_in_exec:
                 now_assigned_in_exec = True
                 add(code, phase, title, AGENT, "now", system=sys_name,
@@ -662,7 +684,7 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
             comps = comp_by_fwd_idx.get(idx) or []
             if code == "RECONCILE" and (rec_st == "failed" or reconcile_mismatch):
                 reconcile_mismatch = True
-                summary = _reconcile_summary(reconcile_rec)
+                summary = _mismatch_summary(reconcile_rec)
                 det = rec.get("detail") or "Balances disagree after posting."
                 if summary and summary not in det:
                     det = f"{det} ({summary})"
@@ -671,32 +693,40 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
                 add(code, phase, title, AGENT, "failed", ts=sts, person=sper, role=srole, system=sys_name, doc=rec.get("doc"),
                     detail=rec.get("detail") or "Step failed.")
             elif comps:
-                any_comp_bad = any(c.get("status") == "failed" for c in comps)
+                outcomes = [outcome(c.get("status"), c.get("doc")) for c in comps]
                 last_comp = comps[-1]
                 ca = _match_audit_step(last_comp, audit_step_by_n, audit_step_by_code)
                 cts, cper, crole = _audit_info(ca, profile)
                 orig_doc = _doc_label(rec.get("doc"))
-                rev_docs = [_doc_label(c.get("doc")) for c in comps if c.get("doc")]
-                if any_comp_bad:
-                    bad_c = next(c for c in comps if c.get("status") == "failed")
+                if "unwind_failed" in outcomes:
+                    bad_c = comps[outcomes.index("unwind_failed")]
+                    det = bad_c.get("detail") or f"Compensation failed for {orig_doc or title}; manual cleanup needed."
+                    open_items.append(f"{orig_doc or title} was not undone")
                     add(code, phase, title, AGENT, "failed", ts=cts or sts, person=cper or sper, role=crole or srole,
+                        system=sys_name, doc=rec.get("doc"), detail=det)
+                elif "left_open" in outcomes:
+                    note = comps[outcomes.index("left_open")].get("action") or f"{orig_doc or title} left open"
+                    open_items.append(note)
+                    add(code, phase, title, AGENT, "left_open", ts=cts or sts, person=cper or sper, role=crole or srole,
                         system=sys_name, doc=rec.get("doc"),
-                        detail=bad_c.get("detail") or f"Compensation failed for {orig_doc or title}; manual cleanup needed.")
+                        detail=f"Posted {orig_doc}; still open in {sys_name}: {note}." if orig_doc else f"Still open in {sys_name}: {note}.")
                 else:
+                    rev_docs = [_doc_label(c.get("doc")) for c in comps if c.get("doc")]
                     rev_note = "; ".join(d for d in rev_docs if d) or (last_comp.get("action") or "reversed")
                     det = f"Posted {orig_doc}, then undone ({rev_note})." if orig_doc else f"Undone ({rev_note})."
                     add(code, phase, title, AGENT, "undone", ts=cts or sts, person=cper or sper, role=crole or srole,
                         system=sys_name, doc=rec.get("doc"), detail=det)
             else:
-                det = rec.get("detail") or ""
-                if code == "RECONCILE" and not det:
-                    det = _reconcile_summary(reconcile_rec)
+                det = _reconcile_done_detail(kind, rec, reconcile_rec, ex_steps) if code == "RECONCILE" else (rec.get("detail") or "")
+                if status == "rejected" and sys_name in ("SAP", "MAXIMO"):
+                    orig_doc = _doc_label(rec.get("doc"))
+                    open_items.append(f"{orig_doc or title} is still open")
                 add(code, phase, title, AGENT, "done", ts=sts, person=sper, role=srole, system=sys_name, doc=rec.get("doc"), detail=det)
             continue
 
         # Unrecorded planned step: check failure, running, non-transfer ready, or waiting.
         if code == "RECONCILE" and reconcile_mismatch:
-            summary = _reconcile_summary(reconcile_rec)
+            summary = _mismatch_summary(reconcile_rec)
             det = f"Balances disagree after posting ({summary})." if summary else "Balances disagree after posting."
             add(code, phase, title, AGENT, "failed", ts=failed_ts, person=failed_person, role=failed_role, system=sys_name, detail=det)
         elif failed_rec is not None and not already_has_failed_fwd and idx == first_unrecorded_idx:
@@ -711,6 +741,8 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
             add(code, phase, title, AGENT, "now", system=sys_name, detail="Approved: ready to execute.")
         elif failed_rec is not None or status in ("failed", "compensated"):
             add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Not run: execution stopped after an earlier failure.")
+        elif status == "rejected":
+            add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Not run: proposal was rejected.")
         else:
             add(code, phase, title, AGENT, "waiting", system=sys_name, detail="Waiting for earlier steps.")
 
@@ -730,16 +762,32 @@ def build(proposal, audit_rows=(), policy=None, profile=None):
             detail=(f"{len(prop_events)} audit event(s) recorded so far; final execution audit pending."
                     if prop_events else "Waiting for execution audit."))
 
-    # 11: Physical issue / fit by technician (never invented, never marked done).
-    if kind in PHYSICAL_TYPES:
+    # 11-12: Purchasing (requisitions) and the technician's issue and fit. Never invented, never marked done, and left out
+    # when no part is coming (rejected, failed, compensated).
+    if kind in PHYSICAL_TYPES and status not in NO_PART_STATUSES:
+        if kind == "requisition":
+            num = _pr_number(ex_steps) if status == "executed" and not ex_dry else None
+            add("purchasing", "field", "Buy and receive part", PURCHASING, "waiting",
+                assigned_to=_assignee(_person_by_role(profile, "buyer", (p.get("to") or {}).get("site"))), system=None,
+                detail=(f"Purchase requisition {num} created in SAP. " if num else "") + PURCHASING_WAITING_DETAIL,
+                recorded_in_torq=False)
         wo = (p.get("risk") or {}).get("wonum")
         tech_title = f"Issue and fit part for {wo}" if wo else "Physical issue and fit part"
         add("physical_issue", "field", tech_title, TECHNICIAN, "waiting",
             ts=None, person=None, role=None, system=None,
             detail=TECH_WAITING_DETAIL, recorded_in_torq=False)
 
-    turn = _build_turn(p, steps, profile, approver_assigned, dec_person, dec_role, reconcile_mismatch, comp_failed, compensated)
-    return _finish(pid, status, turn, steps)
+    ctx = {
+        "approver_assigned": approver_assigned,
+        "decision_person": dec_person,
+        "decision_role": dec_role,
+        "auto_eligible": auto_eligible,
+        "reconcile_failed": reconcile_mismatch,
+        "comp_failed": comp_failed,
+        "compensated": compensated,
+        "open_items": open_items,
+    }
+    return _finish(pid, status, _build_turn(p, steps, profile, ctx), steps)
 
 
 def _finish(pid, status, turn, steps):
