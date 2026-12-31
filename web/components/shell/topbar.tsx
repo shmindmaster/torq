@@ -141,10 +141,13 @@ export function Topbar({ onOpenPalette, onOpenAssistant }: { onOpenPalette: () =
           <TooltipTrigger asChild>
             <Badge
               variant="outline"
-              className={sap?.mode?.toLowerCase() === "mock" ? "hidden gap-1.5 border-amber-500/40 text-amber-700 lg:inline-flex dark:text-amber-300" : "hidden gap-1.5 border-emerald-500/40 text-emerald-700 lg:inline-flex dark:text-emerald-300"}
+              data-testid="sap-mode-badge"
+              className={sap?.mode?.toLowerCase() === "mock" ? "shrink-0 gap-1.5 border-amber-500/40 px-1.5 text-amber-700 sm:px-2 dark:text-amber-300" : "shrink-0 gap-1.5 border-emerald-500/40 px-1.5 text-emerald-700 sm:px-2 dark:text-emerald-300"}
             >
-              <span className={`size-1.5 rounded-full ${sap?.healthy === false ? "bg-red-500" : "bg-emerald-500"}`} />
-              {sap ? (sap.mode.toLowerCase() === "mock" ? "SAP: Mock" : "SAP: Live S/4HANA") : "SAP: checking"}
+              <span aria-hidden="true" className={`size-1.5 rounded-full ${sap?.healthy === false ? "bg-red-500" : "bg-emerald-500"}`} />
+              {/* Compact on small screens, full text from lg up: the live-system signal stays visible at every width. */}
+              <span aria-hidden="true" className="lg:hidden">{sap ? (sap.mode.toLowerCase() === "mock" ? "SAP Mock" : "SAP Live") : "SAP …"}</span>
+              <span className="sr-only lg:not-sr-only">{sap ? (sap.mode.toLowerCase() === "mock" ? "SAP: Mock" : "SAP: Live S/4HANA") : "SAP: checking"}</span>
             </Badge>
           </TooltipTrigger>
           <TooltipContent>{sap ? `${sap.name} in ${sap.mode} mode, ${sap.healthy === false ? "unreachable" : "reachable"}` : "Reading connection status"}</TooltipContent>

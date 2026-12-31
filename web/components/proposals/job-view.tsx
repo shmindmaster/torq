@@ -5,10 +5,12 @@ import {
   ArrowRightCircleIcon,
   BotIcon,
   CheckCircle2Icon,
+  CircleAlertIcon,
   ClipboardCheckIcon,
   ClockIcon,
   PackageIcon,
   RotateCcwIcon,
+  ShoppingCartIcon,
   UserIcon,
   WrenchIcon,
   XCircleIcon,
@@ -35,6 +37,10 @@ const OWNER_STYLE: Record<OwnerType, { badge: string; icon: React.ComponentType<
   storeroom: {
     badge: "border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300",
     icon: PackageIcon,
+  },
+  purchasing: {
+    badge: "border-teal-500/35 bg-teal-500/10 text-teal-800 dark:text-teal-300",
+    icon: ShoppingCartIcon,
   },
   technician: {
     badge: "border-slate-500/35 bg-slate-500/10 text-slate-800 dark:text-slate-300",
@@ -68,6 +74,11 @@ const STATE_STYLE: Record<StepState, { badge: string; row: string; icon: React.C
     row: "border-amber-500/35 border-dashed bg-amber-500/5",
     icon: RotateCcwIcon,
   },
+  left_open: {
+    badge: "border-orange-500/45 bg-orange-500/10 text-orange-800 dark:text-orange-300 font-semibold",
+    row: "border-orange-500/45 border-l-4 border-l-orange-600 bg-orange-500/5 dark:border-l-orange-400",
+    icon: CircleAlertIcon,
+  },
 }
 
 function OwnerChip({ type, label }: { type: OwnerType; label: string }) {
@@ -90,7 +101,7 @@ function StateChip({ state, label }: { state: StepState; label: string }) {
   )
 }
 
-const OWNER_ORDER: OwnerType[] = ["torq_agent", "planner", "storeroom", "technician"]
+const OWNER_ORDER: OwnerType[] = ["torq_agent", "planner", "storeroom", "purchasing", "technician"]
 
 /** Per-proposal job view: whose turn it is now, and every real step with owner type, state, and recorded audit time/person. */
 export function JobView({ job }: { job: JobViewData }) {
@@ -113,6 +124,7 @@ export function JobView({ job }: { job: JobViewData }) {
     job.counts.waiting ? `${job.counts.waiting} waiting` : null,
     job.counts.failed ? `${job.counts.failed} failed` : null,
     job.counts.undone ? `${job.counts.undone} undone` : null,
+    job.counts.left_open ? `${job.counts.left_open} left open` : null,
   ].filter(Boolean)
 
   return (
@@ -128,7 +140,7 @@ export function JobView({ job }: { job: JobViewData }) {
             "flex flex-col gap-2 rounded-lg border px-3.5 py-3 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3",
             job.turn.recorded_in_torq === false
               ? "border-dashed border-slate-500/45 bg-muted/40"
-              : job.counts.failed > 0
+              : job.counts.failed > 0 || (job.counts.left_open ?? 0) > 0
                 ? "border-red-500/40 bg-red-500/5"
                 : job.turn.owner_type
                   ? "border-blue-500/40 bg-blue-500/5"
@@ -189,6 +201,8 @@ export function JobView({ job }: { job: JobViewData }) {
         <ol className="flex flex-col gap-2" aria-label="Proposal job steps">
           {visibleSteps.map((s) => {
             const unrecorded = s.recorded_in_torq === false
+            // "Holds step" names who the step is waiting on, so it is shown only while the step is still open.
+            const holder = s.state === "now" || s.state === "waiting" ? s.assigned_to : null
             const rowStyle = unrecorded ? "border-dashed border-slate-500/40 bg-muted/25" : STATE_STYLE[s.state].row
             return (
               <li
@@ -223,7 +237,7 @@ export function JobView({ job }: { job: JobViewData }) {
 
                 {s.detail ? <p className="min-w-0 break-words text-xs leading-relaxed text-muted-foreground">{s.detail}</p> : null}
 
-                {s.person || s.ts || s.assigned_to?.name ? (
+                {s.person || s.ts || holder?.name ? (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                     {s.person ? (
                       <span className="inline-flex items-center gap-1">
@@ -231,12 +245,12 @@ export function JobView({ job }: { job: JobViewData }) {
                         <span className="font-medium text-foreground">{s.person}</span>
                         {s.role ? <span>({s.role})</span> : null}
                       </span>
-                    ) : s.assigned_to?.name ? (
+                    ) : holder?.name ? (
                       <span className="inline-flex items-center gap-1">
                         <UserIcon className="size-3.5 shrink-0" aria-hidden="true" />
                         <span>
-                          Holds step: <span className="font-medium text-foreground">{s.assigned_to.name}</span>
-                          {s.assigned_to.title ? ` (${s.assigned_to.title})` : ""}
+                          Holds step: <span className="font-medium text-foreground">{holder.name}</span>
+                          {holder.title ? ` (${holder.title})` : ""}
                         </span>
                       </span>
                     ) : null}

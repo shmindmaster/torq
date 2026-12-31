@@ -470,12 +470,13 @@ function viewExecutions(root, tok, id){
 /* ---------- Job view (who owns each step) ---------- */
 function jobCard(job){
   if (!job || !job.steps) return null;
-  var stateClass = {done:"ok", now:"running", waiting:"flag", failed:"failed", undone:"compensated"};
+  var stateClass = {done:"ok", now:"running", waiting:"flag", failed:"failed", undone:"compensated", left_open:"failed"};
   var turn = job.turn || {};
   var banner = h("div",{class:"banner",style:"margin-bottom:10px"},
     "Current turn: " + (turn.owner_label ? "[" + turn.owner_label + "] " : "") + nv(turn.line,""));
   var tbl = simpleTable(["#","State","Owner","Step","Who / When","Detail"], job.steps, function(s){
-    var who = s.person ? (s.person + (s.role ? " (" + s.role + ")" : "")) : (s.assigned_to && s.assigned_to.name ? "Holds: " + s.assigned_to.name : "-");
+    var holder = (s.state === "now" || s.state === "waiting") ? s.assigned_to : null;
+    var who = s.person ? (s.person + (s.role ? " (" + s.role + ")" : "")) : (holder && holder.name ? "Holds: " + holder.name : "-");
     var when = s.ts ? fmtTs(s.ts) : "";
     return [
       String(s.n),

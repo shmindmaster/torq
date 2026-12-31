@@ -55,9 +55,9 @@ export const jobStepSchema = loose({
   id: z.string(),
   phase: z.string().nullish(),
   title: z.string(),
-  owner_type: z.enum(["torq_agent", "planner", "storeroom", "technician"]),
+  owner_type: z.enum(["torq_agent", "planner", "storeroom", "purchasing", "technician"]),
   owner_label: z.string(),
-  state: z.enum(["done", "now", "waiting", "failed", "undone"]),
+  state: z.enum(["done", "now", "waiting", "failed", "undone", "left_open"]),
   state_label: z.string(),
   ts: z.string().nullish(),
   person: z.string().nullish(),
@@ -74,7 +74,7 @@ export const jobSchema = loose({
   status: z.string().nullish(),
   turn: loose({
     line: z.string(),
-    owner_type: z.enum(["torq_agent", "planner", "storeroom", "technician"]).nullish(),
+    owner_type: z.enum(["torq_agent", "planner", "storeroom", "purchasing", "technician"]).nullish(),
     owner_label: z.string().nullish(),
     person: z.string().nullish(),
     role: z.string().nullish(),
@@ -88,6 +88,7 @@ export const jobSchema = loose({
     waiting: z.number(),
     failed: z.number(),
     undone: z.number(),
+    left_open: z.number().nullish(),
   }),
   steps: z.array(jobStepSchema),
 })
