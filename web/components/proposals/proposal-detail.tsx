@@ -17,6 +17,7 @@ import {
   PolicyCard,
   RecommendationPanel,
 } from "@/components/proposals/detail-sections"
+import { JobView } from "@/components/proposals/job-view"
 import { TraceView } from "@/components/proposals/trace-view"
 import { Query } from "@/components/shared/states"
 import { CriticalityBadge, StatusBadge } from "@/components/shared/status-badge"
@@ -80,19 +81,20 @@ export function ProposalDetail() {
   const maxRisk = Math.max(20, ...(all.data?.proposals ?? []).map((x) => x.risk?.score ?? 0))
 
   return (
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 px-6 py-6">
+    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6 px-4 py-4 sm:px-6 sm:py-6">
       <Query q={q} skeleton={<Skeleton className="h-96 w-full" />}>
         {(p) => (
           <>
             <Header p={p} />
             <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_26rem]">
               <Tabs value={tab} onValueChange={setTab} className="min-w-0 gap-4">
-                <TabsList>
+                <TabsList className="max-w-full overflow-x-auto">
                   <TabsTrigger value="overview">Overview</TabsTrigger>
                   <TabsTrigger value="trace">Run trace</TabsTrigger>
                   <TabsTrigger value="audit">Audit{audit.data ? ` (${audit.data.events.filter((e) => e.event !== "http").length})` : ""}</TabsTrigger>
                 </TabsList>
                 <TabsContent value="overview" className="flex flex-col gap-6">
+                  {p.job ? <JobView job={p.job} /> : null}
                   <RecommendationPanel p={p} />
                   {p.chain?.length ? <ChainStrip chain={p.chain} /> : null}
                   <EvidencePanel p={p} />

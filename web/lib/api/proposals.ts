@@ -39,6 +39,61 @@ const chainStep = loose({
   note: z.string().nullish(),
 })
 
+const jobAssignee = loose({
+  name: z.string().nullish(),
+  title: z.string().nullish(),
+}).nullish()
+
+const jobDoc = loose({
+  type: strOrNum.nullish(),
+  number: strOrNum.nullish(),
+  year: strOrNum.nullish(),
+}).nullish()
+
+export const jobStepSchema = loose({
+  n: z.number(),
+  id: z.string(),
+  phase: z.string().nullish(),
+  title: z.string(),
+  owner_type: z.enum(["torq_agent", "planner", "storeroom", "technician"]),
+  owner_label: z.string(),
+  state: z.enum(["done", "now", "waiting", "failed", "undone"]),
+  state_label: z.string(),
+  ts: z.string().nullish(),
+  person: z.string().nullish(),
+  role: z.string().nullish(),
+  assigned_to: jobAssignee,
+  system: z.string().nullish(),
+  doc: jobDoc,
+  detail: z.string().nullish(),
+  recorded_in_torq: z.boolean().nullish(),
+})
+
+export const jobSchema = loose({
+  proposal_id: z.string().nullish(),
+  status: z.string().nullish(),
+  turn: loose({
+    line: z.string(),
+    owner_type: z.enum(["torq_agent", "planner", "storeroom", "technician"]).nullish(),
+    owner_label: z.string().nullish(),
+    person: z.string().nullish(),
+    role: z.string().nullish(),
+    step_id: z.string().nullish(),
+    recorded_in_torq: z.boolean().nullish(),
+  }),
+  counts: loose({
+    total: z.number(),
+    done: z.number(),
+    now: z.number(),
+    waiting: z.number(),
+    failed: z.number(),
+    undone: z.number(),
+  }),
+  steps: z.array(jobStepSchema),
+})
+export type JobViewData = z.infer<typeof jobSchema>
+export type JobStep = z.infer<typeof jobStepSchema>
+
 const valuation = loose({
   qty: z.number().nullish(),
   uom: z.string().nullish(),
@@ -100,6 +155,7 @@ export const proposalSchema = loose({
   }).nullish(),
   planned_documents: loose({ sap: z.array(z.string()).nullish(), maximo: z.array(z.string()).nullish() }).nullish(),
   chain: z.array(chainStep).nullish(),
+  job: jobSchema.nullish(),
   fulfilment: record.nullish(),
   documents: z
     .array(loose({ name: z.string().nullish(), title: z.string().nullish(), file: z.string().nullish(), url: z.string().nullish() }))

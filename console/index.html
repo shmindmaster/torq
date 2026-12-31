@@ -467,6 +467,28 @@ function viewExecutions(root, tok, id){
 }
 
 
+/* ---------- Job view (who owns each step) ---------- */
+function jobCard(job){
+  if (!job || !job.steps) return null;
+  var stateClass = {done:"ok", now:"running", waiting:"flag", failed:"failed", undone:"compensated"};
+  var turn = job.turn || {};
+  var banner = h("div",{class:"banner",style:"margin-bottom:10px"},
+    "Current turn: " + (turn.owner_label ? "[" + turn.owner_label + "] " : "") + nv(turn.line,""));
+  var tbl = simpleTable(["#","State","Owner","Step","Who / When","Detail"], job.steps, function(s){
+    var who = s.person ? (s.person + (s.role ? " (" + s.role + ")" : "")) : (s.assigned_to && s.assigned_to.name ? "Holds: " + s.assigned_to.name : "-");
+    var when = s.ts ? fmtTs(s.ts) : "";
+    return [
+      String(s.n),
+      chip(s.state_label || s.state, stateClass[s.state] || "flag"),
+      chip(s.owner_label || s.owner_type, "flag"),
+      s.title,
+      who + (when ? " - " + when : ""),
+      nv(s.detail, "")
+    ];
+  });
+  return h("div",{class:"card"}, h("h3",null,"Job steps and ownership"), banner, tbl);
+}
+
 /* ---------- Chain strip + fulfilment pack ---------- */
 var STATE_LABEL = {done:"done",active:"running",held:"awaiting approval",dry:"dry run",pending:"waiting"};
 function chainStrip(ch){
@@ -558,6 +580,9 @@ function viewProposal(root, tok, id){
       h("div",null,nv(p.summary,"")),
       h("div",{class:"muted small",style:"margin-top:6px"},"qty " + nv(p.qty) + " " + nv(p.uom,"") + " · value " + money(p.value) + " · " + loc(p.from) + " → " + loc(p.to) + (has(p.manufacturer) ? " · " + p.manufacturer + " " + nv(p.mpn,"") : ""))));
     if (p.actionable === false) root.appendChild(h("div",{class:"banner"},"Informational: no transfer will be made"));
+    var jobBox = h("div");
+    if (p.job) jobBox.appendChild(jobCard(p.job));
+    root.appendChild(jobBox);
     var stripBox = h("div");
     if (p.chain) stripBox.appendChild(chainStrip(p.chain));
     root.appendChild(stripBox);

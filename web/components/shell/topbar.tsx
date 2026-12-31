@@ -73,17 +73,19 @@ export function Topbar({ onOpenPalette, onOpenAssistant }: { onOpenPalette: () =
   const siteLabel = site === "all" ? "All plants" : `${site} ${SITES.find((s) => s.plant === site)?.name ?? ""}`
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur">
-      <SidebarTrigger className="-ml-1" />
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <Crumbs />
-      <div className="ml-auto flex items-center gap-2">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur sm:px-4">
+      <SidebarTrigger className="-ml-1 shrink-0" />
+      <Separator orientation="vertical" className="mx-0.5 h-5 shrink-0 sm:mx-1" />
+      <div className="min-w-0 overflow-hidden">
+        <Crumbs />
+      </div>
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm" aria-label="Switch site">
               <BuildingIcon data-icon="inline-start" />
-              {siteLabel}
-              <ChevronsUpDownIcon data-icon="inline-end" />
+              <span className="hidden md:inline">{siteLabel}</span>
+              <ChevronsUpDownIcon data-icon="inline-end" className="hidden md:inline" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
@@ -139,7 +141,7 @@ export function Topbar({ onOpenPalette, onOpenAssistant }: { onOpenPalette: () =
           <TooltipTrigger asChild>
             <Badge
               variant="outline"
-              className={sap?.mode?.toLowerCase() === "mock" ? "gap-1.5 border-amber-500/40 text-amber-700 dark:text-amber-300" : "gap-1.5 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"}
+              className={sap?.mode?.toLowerCase() === "mock" ? "hidden gap-1.5 border-amber-500/40 text-amber-700 lg:inline-flex dark:text-amber-300" : "hidden gap-1.5 border-emerald-500/40 text-emerald-700 lg:inline-flex dark:text-emerald-300"}
             >
               <span className={`size-1.5 rounded-full ${sap?.healthy === false ? "bg-red-500" : "bg-emerald-500"}`} />
               {sap ? (sap.mode.toLowerCase() === "mock" ? "SAP: Mock" : "SAP: Live S/4HANA") : "SAP: checking"}
@@ -151,11 +153,11 @@ export function Topbar({ onOpenPalette, onOpenAssistant }: { onOpenPalette: () =
         <Button variant="outline" size="sm" onClick={onOpenPalette} aria-label="Open command palette" className="text-muted-foreground">
           <SearchIcon data-icon="inline-start" />
           <span className="hidden lg:inline">Search</span>
-          <Kbd>Ctrl K</Kbd>
+          <Kbd className="hidden lg:inline-flex">Ctrl K</Kbd>
         </Button>
         <Button size="sm" onClick={onOpenAssistant} aria-label="Open assistant">
           <BotIcon data-icon="inline-start" />
-          Assistant
+          <span className="hidden sm:inline">Assistant</span>
         </Button>
         <Button variant="ghost" size="icon" className="size-8" aria-label="Toggle theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
           <SunIcon className="dark:hidden" />
