@@ -36,7 +36,7 @@ All proposals, highest risk first, with counts.
 Proposal `type`: `transfer`, `requisition`, `duplicate_item`, `reconciliation_drift`, `eo_review`, `covered_by_in_transit`, `rebook`. `status`: `proposed`, `auto_approvable`, `approved`, `dry_run_done`, `executed`, `rejected`, `compensated`, `blocked`, `info`.
 
 ### GET /api/proposals/{id}
-One proposal plus its transfer chain strip (`chain`), fulfilment pack (`fulfilment`), `documents` (printable delivery note and label), `valuation`, `merge_valuation` for merges, and `execution.notifications`.
+One proposal plus its derived job view (`job`: `turn` one-line status, state `counts`, and ordered `steps` with `owner_type`, `state`, and recorded audit `ts`/`person`, leaving physical issue/fit as waiting on technician and not recorded in Torq), its transfer chain strip (`chain`), fulfilment pack (`fulfilment`), `documents` (printable delivery note and label), `valuation`, `merge_valuation` for merges, and `execution.notifications`.
 
 ### POST /api/proposals/{id}/approve
 Body `{"approver": "Marcus Bell", "reason": "outage window", "execute": true, "dry_run": true}`. Records the decision and, with `execute`, runs it. Returns the proposal.

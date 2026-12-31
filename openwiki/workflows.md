@@ -41,7 +41,7 @@ After a live transfer: delivery note, label, three notification drafts and valua
 
 ## Harmonization and views
 
-[`harmonize.py`](../agent/harmonize.py) clusters duplicates with deterministic rules (merge 0.9, block 0.75) and gates new material requests. Read-only views: [`drift.py`](../agent/drift.py), [`exceptions.py`](../agent/exceptions.py), [`value.py`](../agent/value.py), [`trace.py`](../agent/trace.py). Tests: [`test_harmonize.py`](../tests/test_harmonize.py), [`test_value.py`](../tests/test_value.py), [`test_trace.py`](../tests/test_trace.py).
+[`harmonize.py`](../agent/harmonize.py) clusters duplicates with deterministic rules (merge 0.9, block 0.75) and gates new material requests. Read-only views: [`drift.py`](../agent/drift.py), [`exceptions.py`](../agent/exceptions.py), [`job.py`](../agent/job.py) (per-proposal step ownership, state, audit time/person, and current turn; physical issue/fit stays waiting on technician and not recorded in Torq), [`value.py`](../agent/value.py), [`trace.py`](../agent/trace.py). Tests: [`test_harmonize.py`](../tests/test_harmonize.py), [`test_job.py`](../tests/test_job.py), [`test_value.py`](../tests/test_value.py), [`test_trace.py`](../tests/test_trace.py).
 
 ## Workflow builder
 

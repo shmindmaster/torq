@@ -14,7 +14,7 @@ Served by [`console/server.py`](../console/server.py). JSON bodies; errors `{"er
 
 | Route | Purpose |
 |---|---|
-| `GET /api/overview`, `/api/proposals`, `/api/proposals/{id}`, `/api/proposals/{id}/trace` | Heat map, inbox, detail, run trace |
+| `GET /api/overview`, `/api/proposals`, `/api/proposals/{id}`, `/api/proposals/{id}/trace` | Heat map, inbox, detail (includes derived `job` view from [`job.py`](../agent/job.py)), run trace |
 | `POST /api/scan` | Re-read both systems and re-propose |
 | `POST /api/proposals/{id}/approve`, `/reject`, `/execute` | Decisions; `dry_run` defaults true |
 | `GET /api/audit`, `/api/connections`, `/api/policy`, `/api/kpis`, `/api/profile` | Audit, health, effective policy |
