@@ -79,5 +79,7 @@ Write-Host ''
 Write-Host ('local Maximo: http://127.0.0.1:8701/_admin/health   ' + $(if ($okM) { 'up' } else { 'DOWN' }))
 if ($NoMockSap) { Write-Host 'local SAP   : not started (-NoMockSap)' } else { Write-Host ('local SAP   : http://127.0.0.1:8702/_admin/health   ' + $(if ($okS) { 'up' } else { 'DOWN' })) }
 Write-Host ('console     : http://127.0.0.1:8765/  ' + $(if ($okC) { 'up' } else { 'DOWN' }))
+# A console that could touch a real system needs this run's token: show the sign-in links it printed.
+Select-String -Path (Join-Path $Runtime 'console.out.log') -Pattern 'token=' -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.Line }
 Write-Host ''
 Write-Host 'CLI  : python -I agent\cli.py scan | review | auto      Stop: run_lab.ps1 -Stop'

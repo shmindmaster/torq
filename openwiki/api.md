@@ -8,7 +8,7 @@ description: "Console HTTP routes and MCP tools."
 
 [Wiki home](index.md)
 
-Served by [`console/server.py`](../console/server.py). JSON bodies; errors `{"error": ...}`. CORS allows only `localhost` and `127.0.0.1` origins. No route authenticates the caller ([access](access.md)). Request and response samples: [docs/API.md](../docs/API.md).
+Served by [`console/server.py`](../console/server.py). JSON bodies; errors `{"error": ...}`. CORS allows only `localhost` and `127.0.0.1` origins. `POST` routes need the run's token only when the console is exposed or can touch a real system ([access](access.md)). Request and response samples: [docs/API.md](../docs/API.md).
 
 ## Proposals and audit
 
