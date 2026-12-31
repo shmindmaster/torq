@@ -31,7 +31,7 @@ docker run --rm -p 3000:3000 torq
 | Image | ECR repository `torq`, tag = full commit SHA |
 | Build | CodeBuild project `torq-image`, source `source/torq-<sha>-src.zip` in the bucket `torq-recovery-artifacts-<account>-us-east-2` |
 
-Live on 2026-12-31: commit `2f29d16f23e8b8329238420691655420104fa1b1`, task definition `torq:5`. To go back, point the service at `torq:4` (commit `b2047c27`).
+Live since 2026-12-31 13:48 CST: commit `a23fdc8dbd45760a06758b551eb9a1a4019b1d9c`, task definition `torq:6`. To go back, point the service at `torq:5` (commit `2f29d16f`).
 
 ### Publish
 
