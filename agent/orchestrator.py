@@ -6,7 +6,7 @@ import os
 import shutil
 import threading
 
-from . import clock, episodes, exceptions, guardrails, harmonize, runbooks, trace, value
+from . import clock, episodes, exceptions, guardrails, harmonize, job, runbooks, trace, value
 from .analysis import Snapshot, analyze, cluster_inputs, find_clusters
 from .clients import Maximo, Sap
 from .config import Config
@@ -51,8 +51,15 @@ class Orchestrator:
         from .fulfilment import chain
         return chain(p, lambda i: self.store.load().get(i)) if p.get("type") == "transfer" else None
 
+    def job(self, p):
+        """Job view: every real step with owner type, state, recorded audit time/person, and whose turn it is."""
+        return job.build(p, self.audit.read(100000), policy=self.cfg.policy, profile=self.cfg.profile)
+
     def with_chain(self, p):
-        return {**p, "chain": self.chain(p)} if p.get("type") == "transfer" else p
+        out = {**p, "job": self.job(p)}
+        if p.get("type") == "transfer":
+            out["chain"] = self.chain(p)
+        return out
 
     def proposals(self):
         rows = sorted(self.store.load().values(), key=lambda p: (-p["risk"]["score"], p["type"], p["item"]))

@@ -247,9 +247,9 @@ class Handler(BaseHTTPRequestHandler):
                 if m and m.group(2) == "approve":
                     return self.jsend(200, o.with_chain(o.approve(m.group(1), who, b.get("reason", ""), bool(b.get("execute")), bool(b.get("dry_run", True)))))
                 if m and m.group(2) == "reject":
-                    return self.jsend(200, o.reject(m.group(1), who, b.get("reason", "")))
+                    return self.jsend(200, o.with_chain(o.reject(m.group(1), who, b.get("reason", ""))))
                 if m and m.group(2) == "execute":
-                    return self.jsend(200, o.execute(m.group(1), who, bool(b.get("dry_run", True))))
+                    return self.jsend(200, o.with_chain(o.execute(m.group(1), who, bool(b.get("dry_run", True)))))
             self.jsend(404, {"error": f"Not found: {method} {u.path}"})
         except AgentError as e:
             self.jsend(400, {"error": str(e)})
